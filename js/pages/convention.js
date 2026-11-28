@@ -23,11 +23,11 @@
     var days = T.days.filter(function (d) { return /^Convention/.test(d.en); });
     return '<section class="section"><div class="section-title"><h2>Shuttle <span class="zh-sub">三天接駁</span></h2></div><div class="card card-pad">' +
       days.map(function (d) {
-        var pick = d.itinerary[0], back = d.itinerary.filter(function (x) { return /Back/.test(x.en); })[0];
+        var pick = d.itinerary[0], back = d.itinerary.filter(function (x) { return x.en === 'Depart for hotel'; })[0];
         var code = pick.code || '';
         return '<div class="list-row" style="align-items:center"><b style="color:var(--purple);width:64px;flex:none">' + U.md(d.date) + ' ' + d.wd + '</b>' +
-          '<span style="flex:1">' + esc(pick.time) + ' 上車 → ' + esc(back ? back.time : '') + ' 回飯店' + (code ? '<br><span class="tiny muted">車次 ' + esc(code) + '</span>' : '') + '</span></div>';
-      }).join('') + '<p class="tiny muted" style="margin:6px 0 0">都在 Mövenpick 大廳上車。</p></div></section>';
+          '<span style="flex:1">' + esc(pick.time) + ' 飯店上車 · ' + esc(back ? back.time : '') + ' 會場回程' + (code ? '<br><span class="tiny muted">活動小組代碼 ' + esc(code) + '</span>' : '') + '</span></div>';
+      }).join('') + '<p class="tiny muted" style="margin:6px 0 0">都在 Mövenpick 大廳上車。JW Hub 行程寫到 19:59，實際回到飯店的時間以現場為準。</p></div></section>';
   }
 
   function lunch() {

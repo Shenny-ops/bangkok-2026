@@ -30,7 +30,7 @@
     var it = ns.item, nav = App.navUrl(it), code = it.code || '';
     return '<section class="next-stop card-dark" aria-label="' + esc(ns.label) + '"><div class="ns-main">' +
       '<span class="label">NEXT · ' + esc(ns.label) + (has(it.time) ? ' · ' + esc(it.time) : '') + '</span>' +
-      '<div class="name">' + esc(it.zh) + '</div><div class="en">' + esc(it.en) + (code ? ' · 車次 ' + esc(code) : '') + '</div>' +
+      '<div class="name">' + esc(it.zh) + '</div><div class="en">' + esc(it.en) + (code ? ' · ' + esc(code) : '') + '</div>' +
       (ns.late ? '<div class="warn">已過預定時間，完成了記得按完成</div>' : '') + '</div>' +
       '<div class="ns-actions">' +
         (nav ? '<a class="ns-btn" href="' + esc(nav) + '" target="_blank" rel="noopener" aria-label="導航到 ' + esc(it.zh) + '">' + ic('nav', 16) + '<span>Map</span></a>' : '') +
@@ -47,7 +47,7 @@
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? '取消完成：' : '標記完成：') + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
         (has(it.note) ? '<p class="tl-note">' + esc(it.note) + '</p>' : '') +
         ((code || it.tbd || map) ? '<div class="tl-foot">' +
-          (code ? '<span class="lock-chip filled">' + ic('bus', 13) + '車次 ' + esc(code) + '</span>' : '') +
+          (code ? '<span class="lock-chip filled">' + ic('bus', 13) + '活動小組代碼 ' + esc(code) + '</span>' : '') +
           (it.tbd ? '<span class="tbd">待確認</span>' : '') +
           (map ? '<a class="map-link" href="' + esc(map) + '" target="_blank" rel="noopener">' + ic('pin', 13) + 'Map</a>' : '') +
         '</div>' : '') +
