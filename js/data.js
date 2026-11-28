@@ -57,7 +57,7 @@ window.TRIP = {
     cancel: '入住前 2 天以前可取消；之後取消或未入住，收一晚房費',
     luggage: '提早到或晚走：可以寄放行李，照常使用飯店設施',
     perks: [
-      { t: '免費嘟嘟車接駁', d: '到 BTS Asoke、MRT Sukhumvit、Terminal 21' },
+      { t: '免費嘟嘟車（飯店 ↔ 捷運站）', d: '到 BTS Asoke、MRT Sukhumvit、Terminal 21。不含機場接送（機場接送要另外付費、向飯店預約）' },
       { t: 'Chocolate Hour', d: '每天 16:00–17:00 · Lelawadee Restaurant' },
       { t: '每天 4 瓶礦泉水', d: '放在房間' },
       { t: '泳池、健身房', d: '免費使用；頂樓有 Rainforest Bar' },
