@@ -27,7 +27,7 @@
     if (!ns.item) return '<section class="next-stop card-dark done"><div class="ns-main"><span class="label">ALL DONE · 今日完成</span>' +
       '<div class="name">今天的行程都完成了！</div><div class="en">印章已解鎖，去寫寫今天吧</div></div>' +
       '<div class="ns-actions"><a class="ns-btn" href="#/memories/day/' + day.day + '">' + ic('note', 16) + '<span>日記</span></a></div></section>';
-    var it = ns.item, nav = App.navUrl(it), code = it.lock ? App.priv(it.lock) : '';
+    var it = ns.item, nav = App.navUrl(it), code = it.code || '';
     return '<section class="next-stop card-dark" aria-label="' + esc(ns.label) + '"><div class="ns-main">' +
       '<span class="label">NEXT · ' + esc(ns.label) + (has(it.time) ? ' · ' + esc(it.time) : '') + '</span>' +
       '<div class="name">' + esc(it.zh) + '</div><div class="en">' + esc(it.en) + (code ? ' · 車次 ' + esc(code) : '') + '</div>' +
@@ -40,14 +40,14 @@
 
   function item(it, i, ns, day) {
     var done = App.isDone(it.id), isNext = ns && ns.item && ns.item.id === it.id && App.isToday(day);
-    var code = it.lock ? App.priv(it.lock) : '', map = App.mapUrl(it);
+    var code = it.code || '', map = App.mapUrl(it);
     return '<li class="tl-item' + (done ? ' is-done' : '') + (isNext ? ' is-next' : '') + '">' +
       '<div class="tl-rail"><span class="tl-time">' + (has(it.time) ? esc(it.time) : '<span class="ic-round" style="width:28px;height:28px">' + ic(TYPE_ICON[it.type] || 'pin', 14) + '</span>') + '</span><span class="tl-line"></span></div>' +
       '<article class="tl-card"><div class="tl-top"><div class="tl-main"><span class="tl-name">' + esc(it.zh) + '</span><span class="tl-en">' + esc(it.en) + '</span></div>' +
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? '取消完成：' : '標記完成：') + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
         (has(it.note) ? '<p class="tl-note">' + esc(it.note) + '</p>' : '') +
-        ((it.lock || it.tbd || map) ? '<div class="tl-foot">' +
-          (it.lock ? '<button class="lock-chip' + (code ? ' filled' : '') + '" data-lock="' + esc(it.lock) + '">' + ic('lock', 13) + (code ? '車次 ' + esc(code) : '填入車次代碼') + '</button>' : '') +
+        ((code || it.tbd || map) ? '<div class="tl-foot">' +
+          (code ? '<span class="lock-chip filled">' + ic('bus', 13) + '車次 ' + esc(code) + '</span>' : '') +
           (it.tbd ? '<span class="tbd">待確認</span>' : '') +
           (map ? '<a class="map-link" href="' + esc(map) + '" target="_blank" rel="noopener">' + ic('pin', 13) + 'Map</a>' : '') +
         '</div>' : '') +
@@ -89,13 +89,6 @@
     '</section>';
   }
 
-  function lockForm(key) {
-    var f = T.privateFields.filter(function (x) { return x.key === key; })[0] || { key: key, label: '車次代碼', type: 'text' };
-    U.form({ title: f.label, submitLabel: '儲存在這支手機',
-      fields: [{ name: 'v', label: f.label, type: f.type, value: App.priv(key), placeholder: '例如 MyPass 上的活動小組代碼', help: '只存在這支手機，不會上傳。' }],
-      onSave: function (o) { App.setPriv(key, o.v); U.toast(o.v ? '已儲存' : '已清除'); App.rerender(); } });
-  }
-
   App.register('home', {
     render: function () {
       var sel = App.selectedDay(), day = T.days[sel], ns = App.nextStop(day), p = App.dayProgress(day);
@@ -117,7 +110,6 @@
           if (now && App.dayProgress(day).complete) U.toast('Day ' + day.day + ' 完成！印章已解鎖');
           App.rerender();
         }
-        else if (b.dataset.lock) lockForm(b.dataset.lock);
         else if (b.hasAttribute('data-info')) { S.set('home.infoOpen', !S.get('home.infoOpen', false)); App.rerender(); }
       });
     }

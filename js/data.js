@@ -5,7 +5,7 @@
    - 文字直接改引號裡面的字。
    - 沒有的資料留空字串 ''，畫面會自動顯示「待補」。
    - 改完記得把 sw.js 第一行的版本數字加 1，手機才會拿到新版。
-   🔒 私人資訊（電子機票號碼、車次代碼、票券連結、保險）不要寫在這裡！
+   🔒 私人資訊（電子機票號碼、票券連結、MyPass 代碼、保險）不要寫在這裡！
       這個網站是公開的。請在網站「Tools › My Bookings」填寫，只存在手機裡。
    ========================================================= */
 window.TRIP = {
@@ -89,7 +89,7 @@ window.TRIP = {
 
   /* ---------- 每日行程 ----------
      time：'HH:MM'（下一站會參考）；type：flight / bus / event / free / hotel
-     lock：這一項的車次代碼存在手機裡的欄位名稱（不要把代碼寫在這裡）
+     code：接駁車次代碼（MyPass 上的活動小組代碼）
      place：'hotel' / 'venue' / 'BKK'，或直接寫 Google Maps 搜尋字 */
   days: [
     { day: 1, date: '2026-12-06', wd: 'Sun', weekday: '週日', en: 'Arrival Day', zh: '抵達曼谷', stamp: '抵達',
@@ -102,7 +102,7 @@ window.TRIP = {
       ] },
     { day: 2, date: '2026-12-07', wd: 'Mon', weekday: '週一', en: 'Bethel Tour', zh: '泰國伯特利：小小分部，大大愛心', stamp: '伯特利',
       itinerary: [
-        { id: 'd2-1', time: '11:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d2', place: 'hotel' },
+        { id: 'd2-1', time: '11:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'BET-7-MPK-3-G', place: 'hotel' },
         { id: 'd2-2', time: '', type: 'event', en: 'Bethel Tour', zh: '參觀泰國分部', note: '會走很多路（室內、戶外、草地、碎石路），穿舒適步行鞋，不穿高跟鞋。服裝端莊得體。' },
         { id: 'd2-3', time: '17:00', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' }
       ] },
@@ -115,26 +115,26 @@ window.TRIP = {
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', zh: '北碧府——茉莉之城！', stamp: '北碧',
       itinerary: [
-        { id: 'd4-1', time: '07:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d4', place: 'hotel' },
+        { id: 'd4-1', time: '07:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'KAN-9-MPK-1', place: 'hotel' },
         { id: 'd4-2', time: '', type: 'event', en: 'Day trip', zh: '北碧府一日行程', note: '' },
         { id: 'd4-3', time: '16:00', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' }
       ] },
     { day: 5, date: '2026-12-10', wd: 'Thu', weekday: '週四', en: 'Friendship Sharing', zh: '友誼交流', stamp: '友誼',
       itinerary: [
-        { id: 'd5-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '搭接駁車或 BTS 到指定的王國聚會所。', lock: 'bus.d5', place: 'hotel' },
+        { id: 'd5-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '搭接駁車或 BTS 到指定的王國聚會所。', code: 'FS-10-MPK-K6-3', place: 'hotel' },
         { id: 'd5-2', time: '', type: 'event', en: 'Field service', zh: '和泰國會眾一起傳道', note: '傳道後回王國聚會所吃簡單午餐、交流。帶傘遮陽，穿透氣的棉麻衣物。' },
         { id: 'd5-3', time: '14:00', type: 'hotel', en: 'Back to hotel', zh: '離開聚會所，約 15:00 回到飯店', note: '' }
       ] },
     { day: 6, date: '2026-12-11', wd: 'Fri', weekday: '週五', en: 'Convention · Day 1', zh: '國際大會——在微笑之國的亮點！', stamp: '大會一',
       itinerary: [
-        { id: 'd6-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d6', place: 'hotel' },
+        { id: 'd6-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'IC-11-MPK-7', place: 'hotel' },
         { id: 'd6-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '英文即時傳譯用 FM（88–107 MHz），記得帶收音機和耳機。', place: 'venue' },
         { id: 'd6-3', time: '', type: 'event', en: 'Lunch box', zh: '午餐便當（攤位服務到 13:00）', note: '用歡迎包裡的餐券領取，菜單在 Convention 頁。' },
         { id: 'd6-4', time: '16:30', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' }
       ] },
     { day: 7, date: '2026-12-12', wd: 'Sat', weekday: '週六', en: 'Convention · Day 2', zh: '國際大會——在微笑之國的亮點！', stamp: '大會二',
       itinerary: [
-        { id: 'd7-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d7', place: 'hotel' },
+        { id: 'd7-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'IC-12-MPK-7', place: 'hotel' },
         { id: 'd7-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '', place: 'venue' },
         { id: 'd7-3', time: '', type: 'event', en: 'Lunch box', zh: '午餐便當（攤位服務到 13:00）', note: '' },
         { id: 'd7-4', time: '17:30', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' },
@@ -142,20 +142,20 @@ window.TRIP = {
       ] },
     { day: 8, date: '2026-12-13', wd: 'Sun', weekday: '週日', en: 'Convention · Day 3', zh: '國際大會——在微笑之國的亮點！', stamp: '大會三',
       itinerary: [
-        { id: 'd8-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d8', place: 'hotel' },
+        { id: 'd8-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'IC-13-MPK-7', place: 'hotel' },
         { id: 'd8-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '', place: 'venue' },
         { id: 'd8-3', time: '', type: 'event', en: 'Lunch box', zh: '午餐便當（攤位服務到 13:00）', note: '' },
         { id: 'd8-4', time: '17:30', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' }
       ] },
     { day: 9, date: '2026-12-14', wd: 'Mon', weekday: '週一', en: 'Encouraging Gathering', zh: '與泰國家人共度的大會代表聚會', stamp: '聚會',
       itinerary: [
-        { id: 'd9-1', time: '12:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d9', place: 'hotel' },
+        { id: 'd9-1', time: '12:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'EG-14-MPK-3', place: 'hotel' },
         { id: 'd9-2', time: '', type: 'event', en: 'Gathering with Thai family', zh: '代表聚會', note: '' },
         { id: 'd9-3', time: '17:30', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '' }
       ] },
     { day: 10, date: '2026-12-15', wd: 'Tue', weekday: '週二', en: 'Damnoen Saduak', zh: '丹嫩沙朵：泰國最熱鬧的水上市場', stamp: '水上市場',
       itinerary: [
-        { id: 'd10-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', lock: 'bus.d10', place: 'hotel' },
+        { id: 'd10-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '', code: 'DMS-15-MPK-1', place: 'hotel' },
         { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場', note: '' },
         { id: 'd10-3', time: '14:15', type: 'hotel', en: 'Back to hotel', zh: '返回飯店（約）', note: '晚上整理行李。' }
       ] },
@@ -260,14 +260,6 @@ window.TRIP = {
     { key: 'eticket', label: '電子機票號碼 E-ticket', type: 'textarea', help: '三個人的號碼可以一行一個' },
     { key: 'ticketUrl', label: '大會票券連結 Ticket', type: 'url' },
     { key: 'mypass', label: 'MyPass 代表代碼', type: 'textarea' },
-    { key: 'insurance', label: '保險資料 Insurance', type: 'textarea', help: '保險公司、保單號碼、緊急聯絡電話' },
-    { key: 'bus.d2', label: '車次代碼 · 12/07 伯特利', type: 'text' },
-    { key: 'bus.d4', label: '車次代碼 · 12/09 北碧府', type: 'text' },
-    { key: 'bus.d5', label: '車次代碼 · 12/10 友誼交流', type: 'text' },
-    { key: 'bus.d6', label: '車次代碼 · 12/11 大會 Day 1', type: 'text' },
-    { key: 'bus.d7', label: '車次代碼 · 12/12 大會 Day 2', type: 'text' },
-    { key: 'bus.d8', label: '車次代碼 · 12/13 大會 Day 3', type: 'text' },
-    { key: 'bus.d9', label: '車次代碼 · 12/14 代表聚會', type: 'text' },
-    { key: 'bus.d10', label: '車次代碼 · 12/15 水上市場', type: 'text' }
+    { key: 'insurance', label: '保險資料 Insurance', type: 'textarea', help: '保險公司、保單號碼、緊急聯絡電話' }
   ]
 };

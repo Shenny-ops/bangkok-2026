@@ -7,7 +7,7 @@
     ['weather', 'Weather', '每日天氣預報', 'sun', 'yellow'],
     ['budget', 'Expenses', '旅途記帳', 'wallet', 'lav'],
     ['packing', 'Packing List', '行前清單', 'suitcase', ''],
-    ['bookings', 'My Bookings', '電子機票・車次・票券', 'lock', 'lav'],
+    ['bookings', 'My Bookings', '電子機票・票券・保險', 'lock', 'lav'],
     ['emergency', 'Emergency', '緊急電話・聯絡', 'sos', 'yellow'],
     ['phrases', 'Thai Phrases', '泰語小抄', 'chat', ''],
     ['backup', 'Backup', '資料備份・換手機', 'backup', 'lav']

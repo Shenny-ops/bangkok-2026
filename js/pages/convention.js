@@ -23,10 +23,10 @@
     return '<section class="section"><div class="section-title"><h2>Shuttle <span class="zh-sub">三天接駁</span></h2></div><div class="card card-pad">' +
       days.map(function (d) {
         var pick = d.itinerary[0], back = d.itinerary.filter(function (x) { return /Back/.test(x.en); })[0];
-        var code = App.priv(pick.lock);
+        var code = pick.code || '';
         return '<div class="list-row" style="align-items:center"><b style="color:var(--purple);width:64px;flex:none">' + U.md(d.date) + ' ' + d.wd + '</b>' +
           '<span style="flex:1">' + esc(pick.time) + ' 上車 → ' + esc(back ? back.time : '') + ' 回飯店' + (code ? '<br><span class="tiny muted">車次 ' + esc(code) + '</span>' : '') + '</span></div>';
-      }).join('') + '<p class="tiny muted" style="margin:6px 0 0">都在 Mövenpick 大廳上車。車次代碼可以在 Itinerary 或 Tools › My Bookings 填入。</p></div></section>';
+      }).join('') + '<p class="tiny muted" style="margin:6px 0 0">都在 Mövenpick 大廳上車。</p></div></section>';
   }
 
   function lunch() {
