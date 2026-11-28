@@ -5,7 +5,7 @@ var SHELL = [
   './', 'index.html', 'css/style.css', 'manifest.webmanifest',
   'js/data.js', 'js/store.js', 'js/ui.js', 'js/app.js',
   'js/pages/home.js', 'js/pages/convention.js', 'js/pages/explore.js', 'js/pages/transit.js', 'js/pages/tools.js', 'js/pages/memories.js',
-  'images/logo.jpg', 'icons/icon-192.png', 'icons/icon-512.png'
+  'images/logo.jpg', 'images/hotel/exterior.jpg', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 
 self.addEventListener('install', function (e) {

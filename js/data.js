@@ -92,6 +92,23 @@ window.TRIP = {
       { t: '洗衣 8 折', tEn: '20% off laundry', d: '乾洗除外，當下結帳', dEn: 'Not dry cleaning; pay at the time' },
       { t: 'Wi-Fi、迎賓飲料', tEn: 'Wi-Fi & welcome drink', d: '全館免費', dEn: 'Free throughout the hotel' }
     ],
+    /* 飯店照片：cover 是外觀（放在「今晚住宿」上方），photos 在下方左右滑動 */
+    cover: { src: 'images/hotel/exterior.jpg', en: 'Mövenpick Sukhumvit 15 at dusk', zh: '飯店外觀' },
+    photos: [
+      { src: 'images/hotel/room.jpg', en: 'Superior Room', zh: '我們的房型：高級客房', dEn: '3 people in one room; extra bed available.', d: '3 人一房，可以加床。' },
+      { src: 'images/hotel/bathroom.jpg', en: 'Bathroom', zh: '浴室', dEn: 'Walk-in shower, bright marble finish.', d: '淋浴間，大理石風格。' },
+      { src: 'images/hotel/amenities.jpg', en: 'Amenities', zh: '盥洗用品', dEn: 'Dental kit and more — but bring your own toothbrush to be eco-friendly.', d: '有牙刷組等備品；想環保可以自備。' },
+      { src: 'images/hotel/breakfast.jpg', en: 'Breakfast buffet', zh: '自助早餐', dEn: 'Included every morning at Lelawadee Restaurant.', d: '每天早上在 Lelawadee Restaurant，已含在房價。' },
+      { src: 'images/hotel/tuktuk.jpg', en: 'Free tuk-tuk', zh: '免費嘟嘟車', dEn: 'To BTS Asoke, MRT Sukhumvit and Terminal 21. Not to the airport.', d: '到 BTS Asoke、MRT Sukhumvit、Terminal 21，不到機場。' },
+      { src: 'images/hotel/chocolate.jpg', en: 'Chocolate Hour', zh: '巧克力時光', dEn: 'Every day 4–5 PM at Lelawadee. Free for guests.', d: '每天 16:00–17:00，在 Lelawadee，住客免費。' },
+      { src: 'images/hotel/fountain.jpg', en: 'Chocolate fountain', zh: '巧克力噴泉', dEn: 'Part of Chocolate Hour — a sweet break after a long day.', d: 'Chocolate Hour 的一部分，忙完一天來吃點甜的。' },
+      { src: 'images/hotel/pool.jpg', en: 'Swimming pool', zh: '泳池', dEn: 'Free for guests.', d: '住客免費使用。' },
+      { src: 'images/hotel/gym.jpg', en: 'Fitness center', zh: '健身房', dEn: 'Free for guests.', d: '住客免費使用。' },
+      { src: 'images/hotel/garden.jpg', en: 'Rooftop garden', zh: '頂樓花園', dEn: 'Cabanas over a lily pond — a quiet spot to relax.', d: '睡蓮池上的涼亭，安靜放鬆的好地方。' },
+      { src: 'images/hotel/lounge.jpg', en: 'Rooftop lounge', zh: '頂樓休息區', dEn: 'Open-air seating with city views.', d: '露天座位，看得到市景。' },
+      { src: 'images/hotel/bar.jpg', en: 'Rainforest Bar', zh: '頂樓酒吧', dEn: 'On the rooftop; 20% off food & drinks for guests.', d: '在頂樓；住客餐飲 8 折。' },
+      { src: 'images/hotel/welcome.jpg', en: 'Welcome drink', zh: '迎賓飲料', dEn: 'Served when you check in.', d: '辦理入住時招待。' }
+    ],
     mapQuery: 'Mövenpick Hotel Sukhumvit 15 Bangkok',
     stations: [
       { line: 'MRT', name: 'Sukhumvit', exit: '3 號出口', exitEn: 'Exit 3' },

@@ -376,3 +376,21 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .list-row .num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--soft-pink); color: var(--purple); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
 .copy-val { user-select: all; -webkit-user-select: all; font-size: 13.5px; }
 .tdac-tips .list-row { font-size: 13.5px; }
+
+/* ---------- 飯店照片：外觀大圖＋下方左右滑動 ---------- */
+.stay-cover { display: block; position: relative; width: 100%; padding: 0; border: 0; border-radius: var(--r) var(--r) 0 0; overflow: hidden; background: var(--lavender); aspect-ratio: 4 / 3; max-height: 260px; cursor: zoom-in; }
+.stay-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.stay-cover .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 14px 10px; background: linear-gradient(transparent, rgba(40, 10, 32, .72)); color: #fff; display: flex; flex-direction: column; text-align: left; line-height: 1.3; }
+.stay-cover .cap b { font-family: var(--display); font-weight: 600; font-size: 15px; }
+.stay-cover .cap span { font-size: 12px; opacity: .9; }
+.stay-card.with-cover { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 0; }
+.gal-title { font-family: var(--display); font-size: 17px; font-weight: 600; }
+.h-gallery { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 10px; scroll-padding: 0 var(--pad); -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.h-gallery::-webkit-scrollbar { display: none; }
+.h-slide { flex: 0 0 76%; max-width: 300px; scroll-snap-align: start; display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; color: var(--plum); font: inherit; cursor: zoom-in; }
+.h-slide .ph { display: block; aspect-ratio: 4 / 3; background: var(--lavender); }
+.h-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.h-slide .txt { display: flex; flex-direction: column; gap: 1px; padding: 10px 12px 12px; }
+.h-slide .txt b { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--purple); }
+.h-slide .txt .zh { font-size: 12.5px; font-weight: 700; color: var(--pink-ink); }
+.h-slide .txt .bi { font-size: 12.5px; margin-top: 4px; }

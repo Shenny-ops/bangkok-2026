@@ -89,11 +89,26 @@
 
   function stayCard(day) {
     if (day.date >= T.hotel.checkOut) return '';
-    var h = T.hotel;
-    return '<section class="section"><article class="card card-pad stay-card"><span class="ic-round">' + ic('home', 20) + '</span>' +
+    var h = T.hotel, c = h.cover;
+    return '<section class="section">' +
+      (c ? '<button class="stay-cover" data-hphoto="-1" aria-label="View photo 放大照片：' + esc(c.en) + '"><img src="' + esc(c.src) + '" alt="' + esc(c.en) + '" loading="lazy"><span class="cap"><b>' + esc(c.en) + '</b><span>' + esc(c.zh) + '</span></span></button>' : '') +
+      '<article class="card card-pad stay-card' + (c ? ' with-cover' : '') + '"><span class="ic-round">' + ic('home', 20) + '</span>' +
       '<div style="flex:1;min-width:0"><span class="tag" style="font-size:10px">TONIGHT · 今晚住宿</span><div style="font-weight:700;color:var(--purple);line-height:1.35;margin-top:4px">' + esc(h.name) + '</div>' +
       '<div class="tiny">' + bi(h.breakfast + ' · MRT Sukhumvit 3 號出口', h.breakfastEn + ' · MRT Sukhumvit Exit 3') + '</div></div>' +
-      '<a class="map-link" href="' + esc(U.mapsUrl(h.mapQuery)) + '" target="_blank" rel="noopener" aria-label="Hotel map 飯店地圖">' + ic('pin', 14) + 'Map</a></article></section>';
+      '<a class="map-link" href="' + esc(U.mapsUrl(h.mapQuery)) + '" target="_blank" rel="noopener" aria-label="Hotel map 飯店地圖">' + ic('pin', 14) + 'Map</a></article>' +
+      (h.photos && h.photos.length ? '<div class="section-title" style="margin:14px 0 8px"><h3 class="gal-title">Inside the Hotel <span class="zh-sub">飯店設施</span></h3><span class="tiny muted">Swipe 左右滑動 →</span></div>' +
+        '<div class="h-gallery" role="list">' + h.photos.map(function (p, i) {
+          return '<button class="h-slide" role="listitem" data-hphoto="' + i + '" aria-label="View photo 放大照片：' + esc(p.en) + '"><span class="ph"><img src="' + esc(p.src) + '" alt="' + esc(p.en) + '" loading="lazy"></span>' +
+            '<span class="txt"><b>' + esc(p.en) + '</b><span class="zh">' + esc(p.zh) + '</span>' + bi(p.d, p.dEn) + '</span></button>';
+        }).join('') + '</div>' : '') +
+    '</section>';
+  }
+
+  function showHotelPhoto(i) {
+    var h = T.hotel, p = i < 0 ? h.cover : h.photos[i];
+    if (!p) return;
+    U.openSheet(p.en + ' · ' + p.zh, '<div class="lightbox"><img src="' + esc(p.src) + '" alt="' + esc(p.en) + '"></div>' +
+      ((p.d || p.dEn) ? '<div class="small" style="margin-top:10px">' + bi(p.d, p.dEn) + '</div>' : ''), { wide: true });
   }
 
   function travelInfo() {
@@ -129,6 +144,7 @@
           if (now && App.dayProgress(day).complete) U.toast('Day ' + day.day + ' done! 完成！印章已解鎖');
           App.rerender();
         }
+        else if (b.dataset.hphoto !== undefined) showHotelPhoto(Number(b.dataset.hphoto));
         else if (b.hasAttribute('data-info')) { S.set('home.infoOpen', !S.get('home.infoOpen', false)); App.rerender(); }
       });
     }
