@@ -93,9 +93,11 @@ window.Store = (function () {
     var data = {}; allKeys().forEach(function (k) { data[k] = get(k); });
     var out = { app: 'bangkok-2026', version: 1, exportedAt: new Date().toISOString(), data: data, photos: {} };
     if (!includePhotos) return Promise.resolve(out);
-    var photos = get('photos', []);
-    return Promise.all(photos.map(function (p) {
-      return getPhotoBlob(p.id).then(function (b) { if (b) return blobToDataUrl(b).then(function (d) { out.photos[p.id] = d; }); });
+    var ids = get('photos', []).map(function (p) { return p.id; });
+    var priv = get('privPhotos', {});   // 🔒 票券、MyPass 截圖
+    Object.keys(priv).forEach(function (k) { ids = ids.concat(priv[k] || []); });
+    return Promise.all(ids.map(function (id) {
+      return getPhotoBlob(id).then(function (b) { if (b) return blobToDataUrl(b).then(function (d) { out.photos[id] = d; }); });
     })).then(function () { return out; });
   }
   function importAll(obj) {

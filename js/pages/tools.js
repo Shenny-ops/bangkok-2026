@@ -7,7 +7,7 @@
     ['weather', 'Weather', '每日天氣預報', 'sun', 'yellow'],
     ['budget', 'Expenses', '旅途記帳', 'wallet', 'lav'],
     ['packing', 'Packing List', '行前清單', 'suitcase', ''],
-    ['bookings', 'My Bookings', '電子機票・票券・保險', 'lock', 'lav'],
+    ['bookings', 'My Bookings', '電子機票・票券・MyPass・保險', 'lock', 'lav'],
     ['emergency', 'Emergency', '緊急電話・聯絡', 'sos', 'yellow'],
     ['phrases', 'Thai Phrases', '泰語小抄', 'chat', ''],
     ['backup', 'Backup', '資料備份・換手機', 'backup', 'lav']
@@ -101,15 +101,57 @@
 
   /* ---------- 重要預約（🔒 只存在這支手機） ---------- */
   function bookings() {
+    var PP = S.get('privPhotos', {});
     return head('My Bookings', '只存在這支手機，不會上傳到網路') +
       '<div class="section"><article class="card card-pad" style="padding-top:2px;padding-bottom:2px">' + T.privateFields.map(function (f) {
-        var v = App.priv(f.key);
-        return '<button class="lock-row" data-priv="' + esc(f.key) + '"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0"><span style="color:var(--pink);margin-top:2px">' + ic('lock', 15) + '</span>' +
+        var v = App.priv(f.key), ids = PP[f.key] || [];
+        return '<div class="lock-item"><button class="lock-row" data-priv="' + esc(f.key) + '"><span style="display:flex;gap:10px;align-items:flex-start;min-width:0"><span style="color:var(--pink);margin-top:2px">' + ic('lock', 15) + '</span>' +
           '<span style="min-width:0"><b style="color:var(--purple);font-size:14px">' + esc(f.label) + '</b>' + (v ? '<br><span class="v">' + esc(v) + '</span>' : '') + '</span></span>' +
-          '<span class="fill">' + (v ? '編輯' : '點一下填入') + '</span></button>';
+          '<span class="fill">' + (v ? '編輯' : (f.photo ? '輸入文字' : '點一下填入')) + '</span></button>' +
+          (f.photo ? '<div class="priv-photos">' + ids.map(function (id, i) {
+              return '<button class="priv-thumb" data-pphoto="' + esc(f.key) + '" data-pidx="' + i + '" aria-label="放大' + esc(f.label) + '照片 ' + (i + 1) + '"><img data-photo="' + esc(id) + '" alt=""></button>'; }).join('') +
+            '<label class="priv-add">' + ic('camera', 18) + '<span>' + (ids.length ? '再加一張' : '上傳照片') + '</span><input type="file" accept="image/*" multiple class="sr-only" data-pupload="' + esc(f.key) + '"></label></div>' : '') +
+        '</div>';
       }).join('') + '</article>' +
       '<p class="tiny muted">這個網站是公開的，所以這些資料不寫在網站裡，只存在你這支手機的瀏覽器。iPhone 的 Safari 和「加入主畫面」的圖示是分開存的，請從主畫面圖示打開再填。換手機用 Tools › Backup。</p></div>';
   }
+
+  /* 🔒 票券、MyPass 照片：放大看、刪除（Convention 頁的「我的票券」也會用到） */
+  function showPrivPhotos(key, start) {
+    var ids = S.get('privPhotos', {})[key] || []; if (!ids.length) return;
+    var f = T.privateFields.filter(function (x) { return x.key === key; })[0] || { label: '' };
+    var root = U.openSheet(f.label, ids.map(function (id, i) {
+      return '<figure style="margin:0 0 14px" id="pp-' + i + '"><div class="lightbox"><img data-photo="' + esc(id) + '" alt="' + esc(f.label) + ' ' + (i + 1) + '"></div>' +
+        '<div class="btn-row" style="margin-top:8px"><button class="btn btn-sm btn-danger" data-pdel="' + i + '">' + ic('trash', 14) + '刪除這張</button></div></figure>';
+    }).join(''), { wide: true });
+    root.querySelectorAll('img[data-photo]').forEach(function (img) { S.getPhotoUrl(img.getAttribute('data-photo')).then(function (u) { if (u) img.src = u; }); });
+    var tgt = root.querySelector('#pp-' + (start || 0)); if (tgt && start) setTimeout(function () { tgt.scrollIntoView(); }, 50);
+    root.querySelectorAll('[data-pdel]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (!confirm('確定要刪除這張照片嗎？')) return;
+        var id = ids[Number(b.dataset.pdel)];
+        S.deletePhoto(id).then(function () {
+          S.update('privPhotos', {}, function (p) { p[key] = (p[key] || []).filter(function (x) { return x !== id; }); if (!p[key].length) delete p[key]; });
+          U.closeSheet(); U.toast('已刪除'); App.rerender();
+        });
+      });
+    });
+  }
+  window.PrivPhotos = { show: showPrivPhotos, has: function (key) { return !!(S.get('privPhotos', {})[key] || []).length; } };
+  function uploadPriv(key, files) {
+    files = Array.prototype.slice.call(files || []); if (!files.length) return;
+    U.toast('照片處理中…');
+    files.reduce(function (p, file) {
+      return p.then(function () {
+        return S.compressImage(file, 2000).then(function (blob) {   // 票券要看得清楚 QR Code，長邊保留 2000px
+          var id = S.uid('pp');
+          return S.putPhoto(id, blob).then(function () { S.update('privPhotos', {}, function (x) { (x[key] = x[key] || []).push(id); }); });
+        });
+      });
+    }, Promise.resolve()).then(function () { U.toast('已儲存在這支手機'); App.rerender(); })
+      .catch(function (e) { U.toast('照片儲存失敗：' + e.message); App.rerender(); });
+  }
+
   function privForm(key) {
     var f = T.privateFields.filter(function (x) { return x.key === key; })[0]; if (!f) return;
     U.form({ title: f.label, submitLabel: '儲存在這支手機',
@@ -163,6 +205,10 @@
         var f = App.fx(), n = parseFloat(amt.value) || 0, dir = S.get('fx.dir', 'thb');
         root.querySelector('#fx-out').textContent = Math.round(dir === 'thb' ? n * f.rate : n / f.rate).toLocaleString();
       });
+      root.querySelectorAll('img[data-photo]').forEach(function (img) { S.getPhotoUrl(img.getAttribute('data-photo')).then(function (u) { if (u) img.src = u; }).catch(function () {}); });
+      root.querySelectorAll('input[data-pupload]').forEach(function (inp) {
+        inp.addEventListener('change', function () { uploadPriv(inp.dataset.pupload, inp.files); inp.value = ''; });
+      });
       var imp = root.querySelector('[data-import]');
       if (imp) imp.addEventListener('change', function () {
         var file = imp.files[0]; if (!file) return;
@@ -197,6 +243,7 @@
             onSave: function (o) { S.update('packing.custom', [], function (l) { l.push({ id: S.uid('c'), t: o.t, note: o.note }); }); App.rerender(); } });
         }
         else if (d.priv) privForm(d.priv);
+        else if (d.pphoto) showPrivPhotos(d.pphoto, Number(d.pidx));
         else if (d.export !== undefined) {
           U.toast('準備檔案中…');
           S.exportAll(d.export === '1').then(function (obj) {

@@ -249,7 +249,13 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .progress { height: 6px; border-radius: 3px; background: var(--lavender); overflow: hidden; }
 .progress > i { display: block; height: 100%; background: var(--pink); border-radius: 3px; transition: width .3s; }
 .lock-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 54px; width: 100%; padding: 8px 0; border: 0; border-bottom: 1px solid var(--lavender); background: none; text-align: left; color: var(--plum); }
-.lock-row:last-child { border-bottom: 0; }
+.lock-item { border-bottom: 1px solid var(--lavender); }
+.lock-item:last-child { border-bottom: 0; }
+.lock-item .lock-row { border-bottom: 0; }
+.priv-photos { display: flex; gap: 8px; flex-wrap: wrap; padding: 0 0 12px 25px; }
+.priv-thumb { width: 72px; height: 72px; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--lavender); }
+.priv-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.priv-add { width: 72px; height: 72px; border: 1.5px dashed var(--line-2); border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--pink-ink); font-size: 11px; cursor: pointer; background: var(--ivory); text-align: center; line-height: 1.2; }
 .lock-row .v { font-size: 12.5px; color: var(--muted); white-space: pre-line; word-break: break-all; }
 .lock-row .fill { font-size: 12px; color: var(--pink-ink); white-space: nowrap; }
 .call-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

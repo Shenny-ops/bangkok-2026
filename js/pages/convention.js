@@ -5,15 +5,16 @@
   var V = T.venue;
 
   function ticket() {
-    var url = App.priv('ticketUrl');
+    var url = App.priv('ticketUrl'), hasPhoto = window.PrivPhotos && PrivPhotos.has('ticketUrl');
     return '<section class="section"><article class="ticket">' +
       '<div class="ticket-band"><div style="display:flex;flex-direction:column"><span class="label">ADMISSION · 入場票券</span><span class="big">' + esc(V.dates) + '</span></div><span class="big">' + esc(V.time) + '</span></div>' +
       '<div class="ticket-cut"></div><div class="ticket-body">' +
         '<div style="display:flex;gap:10px;align-items:flex-start"><span class="ic-round" style="width:34px;height:34px">' + ic('pin', 16) + '</span>' +
         '<div><b style="color:var(--purple)">' + esc(V.name) + '</b><div class="tiny muted">' + esc(V.zh) + ' · ' + esc(V.address) + '</div></div></div>' +
         '<div class="btn-row">' +
-          (url ? '<a class="btn btn-soft" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('lock', 15) + '我的票券</a>'
-               : '<button class="btn btn-soft" data-ticket>' + ic('lock', 15) + '填入票券連結</button>') +
+          (hasPhoto ? '<button class="btn btn-soft" data-ticketphoto>' + ic('lock', 15) + '我的票券</button>'
+            : url ? '<a class="btn btn-soft" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('lock', 15) + '我的票券</a>'
+            : '<a class="btn btn-soft" href="#/tools/bookings">' + ic('lock', 15) + '加入票券</a>') +
           '<a class="btn btn-primary" href="' + esc(U.mapsUrl(V.mapQuery)) + '" target="_blank" rel="noopener">' + ic('pin', 15) + 'Map 地圖</a></div>' +
       '</div></article></section>';
   }
@@ -69,11 +70,7 @@
         if (b.dataset.lday) { S.set('conv.lunchDay', Number(b.dataset.lday)); App.rerender(); }
         else if (b.dataset.lkind) { S.set('conv.lunchKind', b.dataset.lkind); App.rerender(); }
         else if (b.dataset.tip) { var i = Number(b.dataset.tip); S.set('conv.tip', S.get('conv.tip', 0) === i ? -1 : i); App.rerender(); }
-        else if (b.hasAttribute('data-ticket')) {
-          U.form({ title: '大會票券連結', submitLabel: '儲存在這支手機',
-            fields: [{ name: 'v', label: '票券連結 Ticket URL', type: 'url', value: App.priv('ticketUrl'), help: '只存在這支手機，不會上傳。' }],
-            onSave: function (o) { App.setPriv('ticketUrl', o.v); U.toast('已儲存'); App.rerender(); } });
-        }
+        else if (b.hasAttribute('data-ticketphoto')) PrivPhotos.show('ticketUrl', 0);
       });
     }
   });

@@ -258,8 +258,8 @@ window.TRIP = {
   /* ---------- 🔒 重要預約：只存在手機（這裡只放欄位名稱） ---------- */
   privateFields: [
     { key: 'eticket', label: '電子機票號碼 E-ticket', type: 'textarea', help: '三個人的號碼可以一行一個' },
-    { key: 'ticketUrl', label: '大會票券連結 Ticket', type: 'url' },
-    { key: 'mypass', label: 'MyPass 代表代碼', type: 'textarea' },
+    { key: 'ticketUrl', label: '大會票券 Ticket', type: 'url', photo: true, help: '可以填票券連結，也可以上傳票券截圖' },
+    { key: 'mypass', label: 'MyPass 代表代碼', type: 'textarea', photo: true, help: '可以打字，也可以上傳三個人的 MyPass 截圖' },
     { key: 'insurance', label: '保險資料 Insurance', type: 'textarea', help: '保險公司、保單號碼、緊急聯絡電話' }
   ]
 };
