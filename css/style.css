@@ -218,6 +218,12 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .fav-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--pink); display: inline-flex; align-items: center; justify-content: center; }
 .fav-btn[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .fav-btn[aria-pressed="true"] .icon { fill: currentColor; }
+.go-box { background: var(--lavender); border-radius: 12px; padding: 9px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; }
+.go-box b { color: var(--purple); font-size: 13px; line-height: 1.4; }
+.go-label { display: inline-flex; align-items: center; gap: 5px; font-size: 10.5px; letter-spacing: .08em; font-weight: 700; color: var(--pink-ink); }
+.go-start { display: flex; gap: 8px; align-items: flex-start; background: var(--butter); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; color: var(--plum); }
+.go-start .icon { color: var(--purple); margin-top: 2px; }
+.go-start b { color: var(--purple); }
 .stack { display: flex; flex-direction: column; gap: 10px; }
 
 /* ---------- Transit ---------- */

@@ -14,6 +14,7 @@
       '<div class="place-top"><div style="min-width:0;display:flex;flex-direction:column"><span class="cat">' + LABEL[p.cat] + '</span><span class="name">' + esc(p.name) + '</span><span class="zh">' + esc(p.zh) + '</span></div>' +
         '<button class="fav-btn" data-fav="' + p.id + '" aria-pressed="' + f + '" aria-label="' + (f ? '從想去清單移除' : '加入想去清單') + '：' + esc(p.name) + '">' + ic('heart', 19) + '</button></div>' +
       (has(p.desc) ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
+      (p.go ? '<div class="go-box"><span class="go-label">' + ic('bus', 14) + 'How to get there 怎麼去</span><b>' + esc(p.go.route) + '</b><span>' + esc(p.go.tip) + '</span></div>' : '') +
       ((has(p.hours) || has(p.price)) ? '<div class="meta">' + (has(p.hours) ? '<span class="pill lav">' + esc(p.hours) + '</span>' : '') + (has(p.price) ? '<span class="pill yellow">' + esc(p.price) + '</span>' : '') + '</div>' : '') +
       '<div class="btn-row" style="margin-top:4px"><a class="btn btn-sm btn-soft" href="' + esc(p.map) + '" target="_blank" rel="noopener">' + ic('pin', 14) + 'Google Maps</a>' +
         '<button class="btn btn-sm" data-visit="' + p.id + '" aria-pressed="' + v + '">' + ic('check', 14) + (v ? '去過了' : '標記去過') + '</button></div>' +
@@ -26,6 +27,7 @@
       var list = T.places.filter(function (p) { return cat === 'all' || (cat === 'saved' ? F[p.id] : p.cat === cat); });
       return '<header class="page-head"><span class="tag">BANGKOK WALKS · 曼谷散策</span><h1>Explore Bangkok</h1>' +
           '<span class="sub">自由活動日、大會後的晚上，挑一個去走走</span></header>' +
+        '<div class="section" style="margin-bottom:12px"><div class="go-start">' + ic('home', 16) + '<span>從飯店出發：走路約 10 分，或搭飯店免費嘟嘟車到 <b>BTS Asoke</b>／<b>MRT Sukhumvit</b>（兩站相通）。BTS 用現金或 Rabbit 卡，MRT 可直接刷信用卡。</span></div></div>' +
         '<div class="section" style="margin-bottom:12px"><div class="chips" role="group" aria-label="分類">' + CATS.map(function (c) {
           var n = c[0] === 'saved' ? Object.keys(F).length : 0;
           return '<button class="chip" data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + c[1] + (n ? ' · ' + n : '') + '</button>'; }).join('') + '</div></div>' +
