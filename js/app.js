@@ -27,7 +27,7 @@ window.App = (function () {
       if (page.bind) page.bind(root.firstElementChild, r.params);  // 綁在新產生的 .page 上，事件不會重複
     } catch (e) {
       console.error(e);
-      root.innerHTML = '<div class="section" style="padding-top:40px"><div class="empty">這一頁暫時無法顯示，請重新整理。<br><small>' + U.esc(e.message) + '</small></div></div>';
+      root.innerHTML = '<div class="section" style="padding-top:40px"><div class="empty">This page can’t be shown. Please reload. 這一頁暫時無法顯示，請重新整理。<br><small>' + U.esc(e.message) + '</small></div></div>';
     }
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === r.name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -77,16 +77,16 @@ window.App = (function () {
   function nextStop(day) {
     var items = day.itinerary;
     if (!items.length) return null;
-    if (!isToday(day)) return { item: items[0], index: 0, label: '當日第一站', late: false };
+    if (!isToday(day)) return { item: items[0], index: 0, label: 'First stop 當日第一站', late: false };
     for (var i = 0; i < items.length; i++) {
       if (!isDone(items[i].id)) {
         var t = U.toMinutes(items[i].time);
         var late = t !== null && U.nowMinutes() > t + 90;   // 超過 90 分鐘只提醒，不自動跳過
         var anyDone = items.some(function (x) { return isDone(x.id); });
-        return { item: items[i], index: i, label: anyDone ? '下一站' : '今日第一站', late: late };
+        return { item: items[i], index: i, label: anyDone ? 'Next stop 下一站' : 'First stop 今日第一站', late: late };
       }
     }
-    return { item: null, index: -1, label: '今日行程完成', late: false };
+    return { item: null, index: -1, label: 'All done 今日行程完成', late: false };
   }
 
   /* ---------- 地點 ---------- */
@@ -96,6 +96,7 @@ window.App = (function () {
     if (it.place === 'hotel') return T.hotel.mapQuery;
     if (it.place === 'venue') return T.venue.mapQuery;
     if (it.place === 'BKK') return AIRPORT;
+    if (it.place === 'TPE') return 'Taoyuan International Airport Terminal 1';
     return it.place;
   }
   function mapUrl(it) { var q = placeQuery(it); return q ? U.mapsUrl(q) : ''; }
@@ -107,27 +108,29 @@ window.App = (function () {
 
   /* ---------- 天氣（Open-Meteo，免金鑰，只有未來 16 天） ---------- */
   var WMO = {
-    0: ['晴', 'sun'], 1: ['晴時多雲', 'partly'], 2: ['多雲', 'partly'], 3: ['陰', 'cloud'], 45: ['霧', 'cloud'], 48: ['霧', 'cloud'],
-    51: ['毛毛雨', 'rain'], 53: ['毛毛雨', 'rain'], 55: ['毛毛雨', 'rain'], 61: ['小雨', 'rain'], 63: ['雨', 'rain'], 65: ['大雨', 'rain'],
-    80: ['陣雨', 'rain'], 81: ['陣雨', 'rain'], 82: ['大陣雨', 'rain'], 95: ['雷雨', 'rain'], 96: ['雷雨', 'rain'], 99: ['雷雨', 'rain']
+    0: ['晴', 'sun', 'Sunny'], 1: ['晴時多雲', 'partly', 'Mostly sunny'], 2: ['多雲', 'partly', 'Partly cloudy'], 3: ['陰', 'cloud', 'Cloudy'], 45: ['霧', 'cloud', 'Fog'], 48: ['霧', 'cloud', 'Fog'],
+    51: ['毛毛雨', 'rain', 'Drizzle'], 53: ['毛毛雨', 'rain', 'Drizzle'], 55: ['毛毛雨', 'rain', 'Drizzle'], 61: ['小雨', 'rain', 'Light rain'], 63: ['雨', 'rain', 'Rain'], 65: ['大雨', 'rain', 'Heavy rain'],
+    80: ['陣雨', 'rain', 'Showers'], 81: ['陣雨', 'rain', 'Showers'], 82: ['大陣雨', 'rain', 'Heavy showers'], 95: ['雷雨', 'rain', 'Thunderstorm'], 96: ['雷雨', 'rain', 'Thunderstorm'], 99: ['雷雨', 'rain', 'Thunderstorm']
   };
   // 還沒有預報時：12 月曼谷平均（來自旅遊檢查清單）
-  var CLIMATE = { status: '12 月平均', icon: 'sun', temp: '20–30°', rain: '', source: 'climate' };
+  var CLIMATE = { status: '12 月平均', statusEn: 'Dec avg.', icon: 'sun', temp: '20–30°', rain: '', source: 'climate' };
   function weather(day) {
     var w = S.get('weather', {})[day.date];
-    return w ? w : Object.assign({}, CLIMATE);
+    if (!w) return Object.assign({}, CLIMATE);
+    if (!w.statusEn) { for (var k in WMO) if (WMO[k][0] === w.status) { w = Object.assign({}, w, { statusEn: WMO[k][2] }); break; } }
+    return w;
   }
   function saveWeather(date, w) { S.update('weather', {}, function (all) { all[date] = w; }); }
   function fetchWeather() {
     var L = T.weatherLocation;
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + L.latitude + '&longitude=' + L.longitude +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=' + encodeURIComponent(L.timezone) + '&forecast_days=16';
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error('天氣服務暫時無法使用'); return r.json(); }).then(function (j) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error('Weather service unavailable 天氣服務暫時無法使用'); return r.json(); }).then(function (j) {
       var d = j.daily, n = 0, now = new Date().toISOString();
       d.time.forEach(function (date, i) {
         if (dayIndexByDate(date) < 0) return;
-        var m = WMO[d.weather_code[i]] || ['—', 'cloud'];
-        saveWeather(date, { status: m[0], icon: m[1], temp: Math.round(d.temperature_2m_min[i]) + '–' + Math.round(d.temperature_2m_max[i]) + '°',
+        var m = WMO[d.weather_code[i]] || ['—', 'cloud', ''];
+        saveWeather(date, { status: m[0], statusEn: m[2], icon: m[1], temp: Math.round(d.temperature_2m_min[i]) + '–' + Math.round(d.temperature_2m_max[i]) + '°',
           rain: d.precipitation_probability_max[i] == null ? '' : d.precipitation_probability_max[i] + '%', source: 'auto', updatedAt: now });
         n++;
       });
@@ -149,7 +152,7 @@ window.App = (function () {
     return Number(f.rate) > 0 ? f : { rate: DEFAULT_RATE, updatedAt: '', source: 'default' };
   }
   function fetchRate() {
-    return fetch('https://open.er-api.com/v6/latest/THB').then(function (r) { if (!r.ok) throw new Error('匯率服務暫時無法使用'); return r.json(); })
+    return fetch('https://open.er-api.com/v6/latest/THB').then(function (r) { if (!r.ok) throw new Error('Rate service unavailable 匯率服務暫時無法使用'); return r.json(); })
       .then(function (j) {
         var rate = j && j.rates && j.rates.TWD; if (!rate) throw new Error('取不到台幣匯率');
         var v = { rate: Number(rate.toFixed(4)), updatedAt: new Date().toISOString(), source: 'auto' };

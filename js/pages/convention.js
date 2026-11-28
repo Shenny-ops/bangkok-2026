@@ -1,20 +1,20 @@
-/* Convention：票券 → 三天上車時間 → 午餐菜單 → FM 傳譯、大會歌曲 → 貼心提醒 */
+/* Convention：票券 → 三天上車時間 → 午餐菜單 → FM 傳譯、大會歌曲 → 貼心提醒（全部中英雙語） */
 (function () {
   'use strict';
-  var T = TRIP, U = UI, S = Store, ic = U.icon, esc = U.esc, has = U.has;
+  var T = TRIP, U = UI, S = Store, ic = U.icon, esc = U.esc, has = U.has, bi = U.bi;
   var V = T.venue;
 
   function ticket() {
     var url = App.priv('ticketUrl'), hasPhoto = window.PrivPhotos && PrivPhotos.has('ticketUrl');
     return '<section class="section"><article class="ticket">' +
-      '<div class="ticket-band"><div style="display:flex;flex-direction:column"><span class="label">ADMISSION · 入場票券</span><span class="big">' + esc(V.dates) + '</span></div><span class="big">' + esc(V.time) + '</span></div>' +
+      '<div class="ticket-band"><div style="display:flex;flex-direction:column"><span class="label">ADMISSION · 入場票券</span><span class="big">' + esc(V.dates) + '</span><span class="tiny" style="opacity:.85">12/11（五）– 12/13（日）</span></div><span class="big">' + esc(V.time) + '</span></div>' +
       '<div class="ticket-cut"></div><div class="ticket-body">' +
         '<div style="display:flex;gap:10px;align-items:flex-start"><span class="ic-round" style="width:34px;height:34px">' + ic('pin', 16) + '</span>' +
-        '<div><b style="color:var(--purple)">' + esc(V.name) + '</b><div class="tiny muted">' + esc(V.zh) + ' · ' + esc(V.address) + '</div></div></div>' +
+        '<div><b style="color:var(--purple)">' + esc(V.name) + '</b><div class="small">' + esc(V.zh) + '</div><div class="tiny muted">' + esc(V.address) + '</div></div></div>' +
         '<div class="btn-row">' +
-          (hasPhoto ? '<button class="btn btn-soft" data-ticketphoto>' + ic('lock', 15) + '我的票券</button>'
-            : url ? '<a class="btn btn-soft" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('lock', 15) + '我的票券</a>'
-            : '<a class="btn btn-soft" href="#/tools/bookings">' + ic('lock', 15) + '加入票券</a>') +
+          (hasPhoto ? '<button class="btn btn-soft" data-ticketphoto>' + ic('lock', 15) + 'My Ticket 我的票券</button>'
+            : url ? '<a class="btn btn-soft" href="' + esc(url) + '" target="_blank" rel="noopener">' + ic('lock', 15) + 'My Ticket 我的票券</a>'
+            : '<a class="btn btn-soft" href="#/tools/bookings">' + ic('lock', 15) + 'Add Ticket 加入票券</a>') +
           '<a class="btn btn-primary" href="' + esc(U.mapsUrl(V.mapQuery)) + '" target="_blank" rel="noopener">' + ic('pin', 15) + 'Map 地圖</a></div>' +
       '</div></article></section>';
   }
@@ -25,26 +25,31 @@
       days.map(function (d) {
         var pick = d.itinerary[0], back = d.itinerary.filter(function (x) { return x.en === 'Depart for hotel'; })[0];
         var code = pick.code || '';
-        return '<div class="list-row" style="align-items:center"><b style="color:var(--purple);width:64px;flex:none">' + U.md(d.date) + ' ' + d.wd + '</b>' +
-          '<span style="flex:1">' + esc(pick.time) + ' 飯店上車 · ' + esc(back ? back.time : '') + ' 會場回程' + (code ? '<br><span class="tiny muted">活動小組代碼 ' + esc(code) + '</span>' : '') + '</span></div>';
-      }).join('') + '<p class="tiny muted" style="margin:6px 0 0">都在 Mövenpick 大廳上車。JW Hub 行程寫到 19:59，實際回到飯店的時間以現場為準。</p></div></section>';
+        return '<div class="list-row" style="align-items:flex-start"><b style="color:var(--purple);width:64px;flex:none">' + U.md(d.date) + ' ' + d.wd + '</b>' +
+          '<span style="flex:1">' + bi(esc(pick.time) + ' 飯店上車 · ' + (back ? back.time : '') + ' 會場回程', pick.time + ' pick-up at hotel · ' + (back ? back.time : '') + ' bus back') +
+          (code ? '<span class="tiny muted">Group code 活動小組代碼 ' + esc(code) + '</span>' : '') + '</span></div>';
+      }).join('') + '<div class="tiny" style="margin:6px 0 0">' +
+      bi('都在 Mövenpick 大廳上車。JW Hub 行程寫到 19:59，實際回到飯店的時間以現場為準。', 'All pick-ups are at the Mövenpick lobby. JW Hub lists each day until 7:59 PM; the actual return time depends on the day.') + '</div></div></section>';
   }
 
   function lunch() {
-    var d = S.get('conv.lunchDay', 0), k = S.get('conv.lunchKind', 'std'), list = T.convention.lunch[d][k];
+    var d = S.get('conv.lunchDay', 0), k = S.get('conv.lunchKind', 'std'), L = T.convention.lunch[d], list = L[k], zh = L[k + 'Zh'] || [];
     return '<section class="section"><div class="section-title"><h2>Lunch Menu <span class="zh-sub">三天午餐菜單</span></h2></div>' +
-      '<div class="seg" role="tablist" aria-label="大會第幾天">' + [0, 1, 2].map(function (i) {
+      '<div class="seg" role="tablist" aria-label="Convention day 大會第幾天">' + [0, 1, 2].map(function (i) {
         return '<button role="tab" aria-selected="' + (d === i) + '" data-lday="' + i + '">Day ' + (i + 1) + '<small>12/' + (11 + i) + '</small></button>'; }).join('') + '</div>' +
       '<div class="chips" style="margin-top:10px;margin-bottom:4px">' + [['std', 'Standard 一般'], ['veg', 'Vegetarian 素食']].map(function (x) {
         return '<button class="chip" aria-pressed="' + (k === x[0]) + '" data-lkind="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      '<div class="card card-pad">' + list.map(function (n) { return '<div class="list-row"><span class="dot">●</span><span>' + esc(n) + '</span></div>'; }).join('') +
-      '<p class="tiny muted" style="margin:8px 0 0">全部無麩質。用歡迎包裡的餐券領取，攤位服務到 13:00。對食材有疑問可以問 Food Information 志願人員。</p></div></section>';
+      '<div class="card card-pad">' + list.map(function (n, i) { return '<div class="list-row"><span class="dot">●</span><span class="bi"><span class="menu-en" lang="en">' + esc(n) + '</span>' + (zh[i] ? '<span class="bi-zh tiny muted">' + esc(zh[i]) + '</span>' : '') + '</span></div>'; }).join('') +
+      '<div class="tiny" style="margin:8px 0 0">' + bi('全部無麩質。用歡迎包裡的餐券領取，攤位服務到 13:00。對食材有疑問可以問 Food Information 志願人員。',
+        'All meals are gluten-free. Use the meal ticket in your welcome pack; stalls serve until 1:00 PM. Ask a Food Information volunteer about ingredients.') + '</div></div></section>';
   }
 
   function infoTiles() {
     return '<section class="section"><div class="grid-2">' +
-      '<div class="info-tile"><span class="ic-round">' + ic('headphones', 18) + '</span><b>FM Interpretation</b><span>英文即時傳譯 88–107 MHz。自備 FM 收音機和耳機，頻率之後公布。</span></div>' +
-      '<div class="info-tile"><span class="ic-round yellow">' + ic('music', 18) + '</span><b>A Smile Is a Gift</b><span>大會特別歌曲〈微笑，送給彼此的禮物〉，每天聽一聽、練一練（JW Hub 最新消息）。</span></div>' +
+      '<div class="info-tile"><span class="ic-round">' + ic('headphones', 18) + '</span><b>FM Interpretation<br><small>英文即時傳譯</small></b>' +
+        bi('88–107 MHz。自備 FM 收音機和耳機，頻率之後公布。', '88–107 MHz. Bring your own FM radio and earphones; the frequency will be announced.') + '</div>' +
+      '<div class="info-tile"><span class="ic-round yellow">' + ic('music', 18) + '</span><b>A Smile Is a Gift<br><small>大會特別歌曲</small></b>' +
+        bi('〈微笑，送給彼此的禮物〉，每天聽一聽、練一練（JW Hub 最新消息）。', 'The special convention song. Listen and practice a little each day (JW Hub news).') + '</div>' +
       '</div></section>';
   }
 
@@ -53,8 +58,8 @@
     return '<section class="section"><div class="section-title"><h2>Good to Know <span class="zh-sub">貼心提醒</span></h2></div>' +
       T.convention.tips.map(function (t, i) {
         var o = open === i;
-        return '<div class="acc"><button data-tip="' + i + '" aria-expanded="' + o + '" aria-controls="tip-' + i + '"><span><b>' + esc(t.zh) + '</b><br><span class="tiny muted">' + esc(t.en) + '</span></span>' + ic('chevron', 18) + '</button>' +
-          (o ? '<div class="acc-body" id="tip-' + i + '">' + esc(t.body) + '</div>' : '') + '</div>';
+        return '<div class="acc"><button data-tip="' + i + '" aria-expanded="' + o + '" aria-controls="tip-' + i + '"><span><b>' + esc(t.en) + '</b><br><span class="small" style="color:var(--pink-ink)">' + esc(t.zh) + '</span></span>' + ic('chevron', 18) + '</button>' +
+          (o ? '<div class="acc-body" id="tip-' + i + '">' + bi(t.body, t.bodyEn, 'div') + '</div>' : '') + '</div>';
       }).join('') + '</section>';
   }
 

@@ -12,6 +12,13 @@ window.UI = (function () {
   // 沒資料時顯示「待補」
   function v(x, empty) { return (x === '' || x == null) ? '<span class="tbd">' + (empty || '待補') + '</span>' : esc(x); }
   function has(x) { return !(x === '' || x == null); }
+  // 中英雙語：中文一行、英文一行（英文給媽媽看，不要太淡）
+  function bi(zh, en, tag) {
+    tag = tag || 'span';
+    if (!has(zh) && !has(en)) return '';
+    return '<' + tag + ' class="bi">' + (has(zh) ? '<span class="bi-zh">' + esc(zh) + '</span>' : '') +
+      (has(en) ? '<span class="bi-en" lang="en">' + esc(en) + '</span>' : '') + '</' + tag + '>';
+  }
 
   var P = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
   var paths = {
@@ -131,7 +138,7 @@ window.UI = (function () {
       '<div class="sheet-backdrop" data-close></div>' +
       '<div class="sheet-panel ' + (opts.wide ? 'wide' : '') + '" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
         '<div class="sheet-head"><h2 id="sheet-title">' + esc(title) + '</h2>' +
-        '<button class="icon-btn" data-close aria-label="關閉">' + icon('x', 20) + '</button></div>' +
+        '<button class="icon-btn" data-close aria-label="Close 關閉">' + icon('x', 20) + '</button></div>' +
         '<div class="sheet-body">' + bodyHtml + '</div></div>';
     root.hidden = false; document.body.classList.add('no-scroll');
     root.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
@@ -163,8 +170,8 @@ window.UI = (function () {
       return '<label class="field" for="' + id + '"><span>' + esc(f.label) + (f.required ? ' *' : '') + '</span>' + input + (f.help ? '<small>' + esc(f.help) + '</small>' : '') + '</label>';
     }).join('') +
       '<div class="form-actions">' +
-      (cfg.onDelete ? '<button type="button" class="btn btn-danger" data-del>' + icon('trash', 16) + '刪除</button>' : '') +
-      '<button type="submit" class="btn btn-primary">' + esc(cfg.submitLabel || '儲存') + '</button></div></form>';
+      (cfg.onDelete ? '<button type="button" class="btn btn-danger" data-del>' + icon('trash', 16) + 'Delete 刪除</button>' : '') +
+      '<button type="submit" class="btn btn-primary">' + esc(cfg.submitLabel || 'Save 儲存') + '</button></div></form>';
     var root = openSheet(cfg.title, html);
     var formEl = root.querySelector('form');
     formEl.addEventListener('submit', function (e) {
@@ -210,7 +217,7 @@ window.UI = (function () {
   }
 
   return {
-    lines: lines,
+    lines: lines, bi: bi,
     shopsHtml: shopsHtml,
     esc: esc, v: v, has: has, icon: icon, mapsUrl: mapsUrl, dirUrl: dirUrl, routeUrl: routeUrl, money: money,
     todayISO: todayISO, md: md, dotDate: dotDate, nowMinutes: nowMinutes, toMinutes: toMinutes,

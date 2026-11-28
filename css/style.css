@@ -331,3 +331,48 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
   .polaroids { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .day-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* ---------- 中英雙語（中文一行、英文一行；英文給媽媽看，字不要太淡） ---------- */
+.bi { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.bi-zh { display: block; }
+.bi-en { display: block; color: #6E4A64; font-size: .97em; line-height: 1.5; letter-spacing: .005em; }
+.card-dark .bi-en, .tdac-hero .bi-en { color: rgba(255, 249, 240, .88); }
+.tl-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed var(--line); }
+.tl-note .bi { gap: 4px; }
+.tl-note .bi-zh { font-size: 13.5px; }
+.tl-note .bi-en { font-size: 13px; }
+.list-row > .bi { flex: 1; }
+.kv { grid-template-columns: 84px minmax(0, 1fr); row-gap: 10px; }
+.kv dt { line-height: 1.35; font-size: 13px; }
+.kv .zh-dt { font-size: 12px; color: var(--pink-ink); }
+.info-tile b small { font-weight: 500; font-size: 12px; color: var(--pink-ink); }
+.info-tile .bi { font-size: 12.5px; }
+.acc .acc-body .bi { gap: 8px; }
+.acc .acc-body .bi-en { font-size: 13.5px; }
+.day-head .official { font-size: 12.5px; font-style: italic; color: #6E4A64; line-height: 1.4; margin-top: 2px; }
+.weather-mini span[lang="en"] { font-size: 10.5px; }
+.menu-en { font-size: 14px; color: var(--plum); }
+.route-en { display: block; font-weight: 500; font-size: 12px; color: #6E4A64; }
+.go-box .bi { margin-top: 2px; }
+.place .desc .bi { font-size: 13px; }
+.page-head .sub { line-height: 1.5; }
+
+/* ---------- 到機場卡片 ---------- */
+.tl-item.is-airport .tl-card { background: var(--butter); border-color: #F3DE86; }
+.tl-item.is-airport .tl-note { border-top-color: #EAD27A; }
+.air-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--pink-ink); margin-bottom: 2px; }
+.airport-time { display: flex; gap: 10px; align-items: flex-start; background: var(--butter); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; color: var(--purple); }
+.airport-time .icon { margin-top: 3px; flex: none; }
+
+/* ---------- 電子入境卡 TDAC ---------- */
+.tdac-banner { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r); background: var(--white); border: 1.5px solid var(--yellow); box-shadow: 0 2px 0 var(--butter); color: var(--plum); text-decoration: none; }
+.tdac-banner .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tdac-banner b { font-family: var(--display); font-weight: 600; color: var(--purple); font-size: 16px; line-height: 1.3; margin-top: 4px; }
+.tdac-banner .zh { font-size: 13px; font-weight: 700; color: var(--pink-ink); }
+.tdac-banner .bi { font-size: 12.5px; margin-top: 4px; }
+.tdac-hero { display: flex; flex-direction: column; gap: 10px; }
+.tdac-when { font-size: 14px; }
+.btn-yellow { background: var(--yellow); border-color: var(--yellow); color: var(--purple); font-weight: 700; }
+.list-row .num { flex: none; width: 22px; height: 22px; border-radius: 50%; background: var(--soft-pink); color: var(--purple); font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; margin-top: 1px; }
+.copy-val { user-select: all; -webkit-user-select: all; font-size: 13.5px; }
+.tdac-tips .list-row { font-size: 13.5px; }
