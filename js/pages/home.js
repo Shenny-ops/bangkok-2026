@@ -1,19 +1,15 @@
-/* Itinerary：Logo 頁首 → 倒數/天氣 → 日期列 → 當日主題 → 下一站 → 今日行程 → 航班/住宿 → 快速連結 */
+/* Itinerary：當日主題＋天氣 → 日期列 → Travel Info（可收合）→ 下一站 → 今日行程 → 航班/住宿 */
 (function () {
   'use strict';
   var T = TRIP, U = UI, S = Store, ic = U.icon, esc = U.esc, has = U.has;
   var TYPE_ICON = { flight: 'plane', bus: 'bus', event: 'hall', free: 'compass', hotel: 'home' };
 
-  function hero(day) {
-    var n = App.daysUntilStart(), st = App.tripStatus(), w = App.weather(day);
-    var count = st === 'before' ? '出發倒數 ' + n + ' 天' : (st === 'during' ? '旅程第 ' + (1 - n) + ' 天' : '旅程完成');
-    return '<header class="hero">' +
-        '<img class="hero-logo" src="images/logo.jpg" alt="Thailand 2026 大會 Logo" width="116" height="95">' +
-        '<div class="hero-text"><span class="tag">JOYFUL · COLORFUL · TOGETHER</span>' +
-        '<h1>' + esc(T.title) + '</h1><span class="small muted">' + esc(T.zhTitle) + '<br>12/06（日）– 12/16（三）</span></div>' +
-      '</header>' +
-      '<div class="hero-chips"><span class="hero-chip">' + ic('calendar', 15) + esc(count) + '</span>' +
-        '<a class="hero-chip" href="#/tools/weather">' + ic(w.icon || 'sun', 15) + (w.source === 'climate' ? '12 月平均 ' + esc(w.temp) : 'Day ' + day.day + ' ' + esc(w.status) + ' ' + esc(w.temp) + (has(w.rain) ? ' · 降雨 ' + esc(w.rain) : '')) + '</a></div>';
+  function dayHead(day) {
+    var w = App.weather(day);
+    return '<header class="day-head"><div class="grow"><span class="hand">Day ' + day.day + ' · ' + day.wd + '</span><h1>' + esc(day.en) + '</h1><span class="zh">' + esc(day.zh) + '</span>' +
+        '<span class="tiny muted">' + U.dotDate(day.date) + '（' + esc(day.weekday) + '）</span></div>' +
+      '<a class="weather-mini" href="#/tools/weather" aria-label="天氣：' + esc(w.status + ' ' + w.temp) + '">' + ic(w.icon || 'sun', 20) +
+        '<span>' + esc(w.status) + '</span><b>' + esc(w.temp) + '</b>' + (has(w.rain) ? '<span>降雨 ' + esc(w.rain) + '</span>' : '') + '</a></header>';
   }
 
   function dateStrip(sel) {
@@ -28,18 +24,17 @@
   function nextStopCard(day) {
     var ns = App.nextStop(day);
     if (!ns) return '';
-    if (!ns.item) return '<section class="next-stop card-dark done">' +
-      '<div class="row"><span class="tag">ALL DONE</span></div><div class="name">今天的行程都完成了！</div>' +
-      '<div class="small">印章已解鎖，去 Memories 寫寫今天吧。</div>' +
-      '<div class="btn-row"><a class="btn btn-primary" href="#/memories/day/' + day.day + '">' + ic('note', 16) + '寫日記</a></div></section>';
+    if (!ns.item) return '<section class="next-stop card-dark done"><div class="ns-main"><span class="label">ALL DONE · 今日完成</span>' +
+      '<div class="name">今天的行程都完成了！</div><div class="en">印章已解鎖，去寫寫今天吧</div></div>' +
+      '<div class="ns-actions"><a class="ns-btn" href="#/memories/day/' + day.day + '">' + ic('note', 16) + '<span>日記</span></a></div></section>';
     var it = ns.item, nav = App.navUrl(it), code = it.lock ? App.priv(it.lock) : '';
-    return '<section class="next-stop card-dark" aria-label="' + esc(ns.label) + '">' +
-      '<div class="row"><span class="label">NEXT · ' + esc(ns.label) + '</span><span class="time">' + (has(it.time) ? esc(it.time) : '') + '</span></div>' +
+    return '<section class="next-stop card-dark" aria-label="' + esc(ns.label) + '"><div class="ns-main">' +
+      '<span class="label">NEXT · ' + esc(ns.label) + (has(it.time) ? ' · ' + esc(it.time) : '') + '</span>' +
       '<div class="name">' + esc(it.zh) + '</div><div class="en">' + esc(it.en) + (code ? ' · 車次 ' + esc(code) : '') + '</div>' +
-      (ns.late ? '<div class="warn">已經過了預定時間，完成了記得按「完成」。</div>' : '') +
-      '<div class="btn-row">' +
-        (nav ? '<a class="btn btn-primary" href="' + esc(nav) + '" target="_blank" rel="noopener">' + ic('nav', 16) + 'Map 導航</a>' : '') +
-        (App.isToday(day) ? '<button class="btn btn-ghost-light" data-done="' + it.id + '">' + ic('check', 16) + 'Done 完成</button>' : '') +
+      (ns.late ? '<div class="warn">已過預定時間，完成了記得按完成</div>' : '') + '</div>' +
+      '<div class="ns-actions">' +
+        (nav ? '<a class="ns-btn" href="' + esc(nav) + '" target="_blank" rel="noopener" aria-label="導航到 ' + esc(it.zh) + '">' + ic('nav', 16) + '<span>Map</span></a>' : '') +
+        (App.isToday(day) ? '<button class="ns-btn light" data-done="' + it.id + '" aria-label="完成：' + esc(it.zh) + '">' + ic('check', 16) + '<span>Done</span></button>' : '') +
       '</div></section>';
   }
 
@@ -83,11 +78,15 @@
       '<a class="map-link" href="' + esc(U.mapsUrl(h.mapQuery)) + '" target="_blank" rel="noopener" aria-label="飯店地圖">' + ic('pin', 14) + 'Map</a></article></section>';
   }
 
-  function quickLinks() {
+  function travelInfo() {
+    var open = S.get('home.infoOpen', false);
     var L = [['#/transit/flights', 'plane', 'Flights', '航班資訊'], ['#/transit', 'home', 'Hotel', '住宿・車站'],
       ['#/tools/bookings', 'lock', 'My Bookings', '重要預約'], ['#/tools/emergency', 'sos', 'Emergency', '緊急聯絡']];
-    return '<section class="section"><div class="section-title"><h2>Travel Info <span class="zh-sub">旅遊資訊</span></h2></div><div class="quick-grid">' +
-      L.map(function (l) { return '<a class="quick-link" href="' + l[0] + '">' + ic(l[1], 18) + '<span>' + l[2] + '<small>' + l[3] + '</small></span></a>'; }).join('') + '</div></section>';
+    return '<section class="collapse"><button data-info aria-expanded="' + open + '" aria-controls="travel-info">' +
+        '<span class="collapse-title">' + ic('info', 18) + 'Travel Info <span class="zh-sub">旅遊資訊</span></span>' + ic('chevron', 18) + '</button>' +
+      (open ? '<div class="quick-grid collapse-body" id="travel-info">' +
+        L.map(function (l) { return '<a class="quick-link" href="' + l[0] + '">' + ic(l[1], 18) + '<span>' + l[2] + '<small>' + l[3] + '</small></span></a>'; }).join('') + '</div>' : '') +
+    '</section>';
   }
 
   function lockForm(key) {
@@ -100,13 +99,11 @@
   App.register('home', {
     render: function () {
       var sel = App.selectedDay(), day = T.days[sel], ns = App.nextStop(day), p = App.dayProgress(day);
-      return hero(day) + dateStrip(sel) +
-        '<div class="day-head"><span class="hand">Day ' + day.day + ' · ' + day.wd + '</span><h2>' + esc(day.en) + '</h2><span class="zh">' + esc(day.zh) + '</span>' +
-          '<span class="tiny muted">' + U.dotDate(day.date) + '（' + esc(day.weekday) + '）</span></div>' +
+      return dayHead(day) + dateStrip(sel) + travelInfo() +
         nextStopCard(day) +
         '<section class="section"><div class="section-title"><h2>Today\'s Plan <span class="zh-sub">今日行程</span></h2><span class="tiny muted">' + p.done + ' / ' + p.total + ' 完成</span></div>' +
           '<ol class="timeline">' + day.itinerary.map(function (it, i) { return item(it, i, ns, day); }).join('') + '</ol></section>' +
-        flightCard(day) + stayCard(day) + quickLinks();
+        flightCard(day) + stayCard(day);
     },
     bind: function (root) {
       var strip = root.querySelector('.date-strip'), on = strip && strip.querySelector('[aria-pressed="true"]');
@@ -121,6 +118,7 @@
           App.rerender();
         }
         else if (b.dataset.lock) lockForm(b.dataset.lock);
+        else if (b.hasAttribute('data-info')) { S.set('home.infoOpen', !S.get('home.infoOpen', false)); App.rerender(); }
       });
     }
   });
