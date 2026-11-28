@@ -1,0 +1,44 @@
+/* Explore：曼谷散策，分類篩選、♡ 想去、✓ 去過 */
+(function () {
+  'use strict';
+  var T = TRIP, U = UI, S = Store, ic = U.icon, esc = U.esc, has = U.has;
+  var CATS = [['all', 'All 全部'], ['saved', '♡ Saved 想去'], ['cafe', 'Café 咖啡'], ['shop', 'Shopping 購物'], ['culture', 'Culture 藝文'], ['eat', 'Eat & Relax 吃・按摩'], ['sky', 'Rooftop 夜景']];
+  var LABEL = { cafe: 'CAFÉ', shop: 'SHOPPING', culture: 'CULTURE', eat: 'EAT & RELAX', sky: 'ROOFTOP' };
+
+  function fav() { return S.get('explore.fav', {}); }
+  function visited() { return S.get('explore.visited', {}); }
+
+  function card(p) {
+    var f = !!fav()[p.id], v = !!visited()[p.id];
+    return '<article class="card card-pad place">' +
+      '<div class="place-top"><div style="min-width:0;display:flex;flex-direction:column"><span class="cat">' + LABEL[p.cat] + '</span><span class="name">' + esc(p.name) + '</span><span class="zh">' + esc(p.zh) + '</span></div>' +
+        '<button class="fav-btn" data-fav="' + p.id + '" aria-pressed="' + f + '" aria-label="' + (f ? '從想去清單移除' : '加入想去清單') + '：' + esc(p.name) + '">' + ic('heart', 19) + '</button></div>' +
+      (has(p.desc) ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
+      ((has(p.hours) || has(p.price)) ? '<div class="meta">' + (has(p.hours) ? '<span class="pill lav">' + esc(p.hours) + '</span>' : '') + (has(p.price) ? '<span class="pill yellow">' + esc(p.price) + '</span>' : '') + '</div>' : '') +
+      '<div class="btn-row" style="margin-top:4px"><a class="btn btn-sm btn-soft" href="' + esc(p.map) + '" target="_blank" rel="noopener">' + ic('pin', 14) + 'Google Maps</a>' +
+        '<button class="btn btn-sm" data-visit="' + p.id + '" aria-pressed="' + v + '">' + ic('check', 14) + (v ? '去過了' : '標記去過') + '</button></div>' +
+    '</article>';
+  }
+
+  App.register('explore', {
+    render: function () {
+      var cat = S.get('explore.cat', 'all'), F = fav();
+      var list = T.places.filter(function (p) { return cat === 'all' || (cat === 'saved' ? F[p.id] : p.cat === cat); });
+      return '<header class="page-head"><span class="tag">BANGKOK WALKS · 曼谷散策</span><h1>Explore Bangkok</h1>' +
+          '<span class="sub">自由活動日、大會後的晚上，挑一個去走走</span></header>' +
+        '<div class="section" style="margin-bottom:12px"><div class="chips" role="group" aria-label="分類">' + CATS.map(function (c) {
+          var n = c[0] === 'saved' ? Object.keys(F).length : 0;
+          return '<button class="chip" data-cat="' + c[0] + '" aria-pressed="' + (cat === c[0]) + '">' + c[1] + (n ? ' · ' + n : '') + '</button>'; }).join('') + '</div></div>' +
+        '<div class="section stack">' + (list.length ? list.map(card).join('') :
+          '<div class="empty">' + (cat === 'saved' ? '還沒有想去的地方。按卡片右上角的 ♡ 加進來。' : '這個分類還沒有地點') + '</div>') + '</div>';
+    },
+    bind: function (root) {
+      root.addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return;
+        if (b.dataset.cat) { S.set('explore.cat', b.dataset.cat); App.rerender(); }
+        else if (b.dataset.fav) { S.update('explore.fav', {}, function (f) { f[b.dataset.fav] = !f[b.dataset.fav]; if (!f[b.dataset.fav]) delete f[b.dataset.fav]; }); App.rerender(); }
+        else if (b.dataset.visit) { S.update('explore.visited', {}, function (f) { f[b.dataset.visit] = !f[b.dataset.visit]; if (!f[b.dataset.visit]) delete f[b.dataset.visit]; }); App.rerender(); }
+      });
+    }
+  });
+})();
