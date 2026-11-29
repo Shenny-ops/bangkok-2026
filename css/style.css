@@ -375,7 +375,7 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .airport-time .icon { margin-top: 3px; flex: none; }
 
 /* ---------- 電子入境卡 TDAC ---------- */
-.tdac-banner { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: var(--r); background: var(--white); border: 1.5px solid var(--yellow); box-shadow: 0 2px 0 var(--butter); color: var(--plum); text-decoration: none; }
+.tdac-banner { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: var(--r); background: var(--white); border: 1.5px solid var(--yellow); box-shadow: 0 2px 0 var(--butter); color: var(--plum); text-decoration: none; }
 .tdac-banner .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .tdac-banner b { font-family: var(--display); font-weight: 600; color: var(--purple); font-size: 16px; line-height: 1.3; margin-top: 4px; }
 .tdac-banner .zh { font-size: 13px; font-weight: 700; color: var(--pink-ink); }

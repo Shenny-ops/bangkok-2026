@@ -28,10 +28,8 @@
   function tdacCard(day) {
     if (day.day !== 1) return '';
     return '<section class="section"><a class="tdac-banner" href="#/tools/tdac">' +
-      '<span class="ic-round yellow">' + ic('note', 19) + '</span>' +
       '<span class="grow"><span class="tag" style="font-size:10px">BEFORE YOU FLY · 出發前</span>' +
-        '<b>Thailand Digital Arrival Card</b><span class="zh">填寫泰國電子入境卡 TDAC</span>' +
-        bi('抵達前 3 天內填好（12/3 起），存好 QR Code。', 'Fill it in within 3 days before arrival (from 12/3) and save the QR code.') + '</span>' +
+        '<b>Thailand Digital Arrival Card</b><span class="zh">填寫泰國電子入境卡 TDAC</span></span>' +
       ic('right', 18) + '</a></section>';
   }
 
