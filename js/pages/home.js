@@ -19,7 +19,7 @@
     var today = U.todayISO();
     return '<nav class="date-strip" aria-label="Choose a day 選擇日期">' + T.days.map(function (d, i) {
       var isT = d.date === today;
-      return '<button class="date-chip' + (isT ? ' today' : '') + '" data-day="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="Day ' + d.day + '，' + U.md(d.date) + ' ' + d.weekday + (isT ? '（Today 今天）' : '') + '">' +
+      return '<button class="date-chip' + (isT ? ' today' : '') + (/^Convention/.test(d.en) ? ' conv' : '') + '" data-day="' + i + '" aria-pressed="' + (i === sel) + '" aria-label="Day ' + d.day + '，' + U.md(d.date) + ' ' + d.weekday + (isT ? '（Today 今天）' : '') + '">' +
         '<span class="d">DAY ' + d.day + '</span><span class="m">' + U.md(d.date) + '</span><span class="w">' + d.wd + '</span></button>';
     }).join('') + '</nav>';
   }
@@ -63,7 +63,7 @@
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? 'Undo 取消完成：' : 'Mark done 標記完成：') + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
         ((has(it.note) || has(it.noteEn)) ? '<div class="tl-note">' + bi(it.note, it.noteEn) + '</div>' : '') +
         ((code || it.tbd || it.suggest || map || it.link) ? '<div class="tl-foot">' +
-          (code ? '<span class="lock-chip filled">' + ic('bus', 13) + 'Group code 活動小組代碼 ' + esc(code) + '</span>' : '') +
+          (code ? '<span class="lock-chip filled">' + ic('bus', 13) + 'Group code ' + esc(code) + '</span>' : '') +
           (it.suggest ? '<span class="pill yellow">Suggested time 建議時間</span>' : '') +
           (it.tbd ? '<span class="tbd">TBC 待確認</span>' : '') +
           (it.link ? '<a class="map-link" href="' + esc(it.link.href) + '">' + ic('note', 13) + esc(it.link.en) + ' ' + esc(it.link.zh) + '</a>' : '') +

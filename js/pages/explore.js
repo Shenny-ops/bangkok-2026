@@ -8,9 +8,21 @@
   function fav() { return S.get('explore.fav', {}); }
   function visited() { return S.get('explore.visited', {}); }
 
+  var NOTE = { area: 'Nearby 周邊街景', illus: 'Sample photo 示意照' };
+  /* 照片：Wikimedia Commons 自由授權圖，載入失敗時改顯示分類色塊 */
+  function photo(p) {
+    if (!p.photo) return '<div class="place-photo empty-photo" aria-hidden="true"><span>' + LABEL[p.cat] + '</span></div>';
+    var file = encodeURIComponent(p.photo);
+    return '<figure class="place-photo">' +
+      '<img src="https://commons.wikimedia.org/wiki/Special:FilePath/' + file + '?width=800" alt="' + esc(p.name) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add(\'empty-photo\');this.remove()">' +
+      (p.photoType ? '<span class="photo-note">' + NOTE[p.photoType] + '</span>' : '') +
+      '<a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:' + file + '" target="_blank" rel="noopener">Photo · Wikimedia Commons</a>' +
+    '</figure>';
+  }
+
   function card(p) {
     var f = !!fav()[p.id], v = !!visited()[p.id];
-    return '<article class="card card-pad place">' +
+    return '<article class="card place has-photo">' + photo(p) + '<div class="card-pad place-body">' +
       '<div class="place-top"><div style="min-width:0;display:flex;flex-direction:column"><span class="cat">' + LABEL[p.cat] + '</span><span class="name">' + esc(p.name) + '</span><span class="zh">' + esc(p.zh) + '</span></div>' +
         '<button class="fav-btn" data-fav="' + p.id + '" aria-pressed="' + f + '" aria-label="' + (f ? 'Remove from Saved 從想去清單移除' : 'Save 加入想去清單') + '：' + esc(p.name) + '">' + ic('heart', 19) + '</button></div>' +
       (has(p.desc) ? '<div class="desc">' + bi(p.desc, p.descEn) + '</div>' : '') +
@@ -18,7 +30,7 @@
       ((has(p.hours) || has(p.price)) ? '<div class="meta">' + (has(p.hours) ? '<span class="pill lav">' + esc(p.hours) + '</span>' + (p.hoursEn && p.hoursEn !== p.hours ? '<span class="pill lav" lang="en">' + esc(p.hoursEn) + '</span>' : '') : '') + (has(p.price) ? '<span class="pill yellow">' + esc(p.priceEn ? p.priceEn + ' ' + p.price : p.price) + '</span>' : '') + '</div>' : '') +
       '<div class="btn-row" style="margin-top:4px"><a class="btn btn-sm btn-soft" href="' + esc(p.map) + '" target="_blank" rel="noopener">' + ic('pin', 14) + 'Google Maps</a>' +
         '<button class="btn btn-sm" data-visit="' + p.id + '" aria-pressed="' + v + '">' + ic('check', 14) + (v ? 'Visited 去過了' : 'Mark visited 標記去過') + '</button></div>' +
-    '</article>';
+    '</div></article>';
   }
 
   App.register('explore', {

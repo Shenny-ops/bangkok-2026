@@ -115,6 +115,7 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .date-chip .d { font-size: 10px; letter-spacing: .08em; }
 .date-chip .m { font-family: var(--display); font-size: 17px; font-weight: 600; line-height: 1.2; }
 .date-chip .w { font-size: 10.5px; }
+.date-chip.conv { background: #E9DAF2; border-color: #D8C2E6; }
 .date-chip[aria-pressed="true"] { background: var(--purple); border-color: var(--purple); color: var(--ivory); }
 .date-chip.today::after { content: ''; position: absolute; top: 6px; right: 7px; width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); }
 
@@ -215,6 +216,15 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .place .zh { font-size: 13px; font-weight: 500; }
 .place .desc { margin: 0; font-size: 13px; }
 .place .meta { display: flex; flex-wrap: wrap; gap: 6px; }
+.place.has-photo { overflow: hidden; gap: 0; }
+.place-body { display: flex; flex-direction: column; gap: 6px; }
+.place-photo { position: relative; margin: 0; aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--lavender), var(--soft-pink)); overflow: hidden; }
+.place-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.place-photo.empty-photo { display: flex; align-items: center; justify-content: center; }
+.place-photo.empty-photo::after { content: 'BANGKOK'; font-family: var(--display); font-size: 22px; letter-spacing: .2em; color: rgba(106, 29, 83, .28); }
+.place-photo.empty-photo > span, .empty-photo .photo-credit, .empty-photo .photo-note { display: none; }
+.photo-note { position: absolute; left: 10px; top: 10px; background: rgba(255, 249, 240, .92); color: var(--purple); font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; }
+.photo-credit { position: absolute; right: 8px; bottom: 6px; font-size: 9.5px; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 2px rgba(0, 0, 0, .6); text-decoration: none; }
 .fav-btn { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: var(--white); color: var(--pink); display: inline-flex; align-items: center; justify-content: center; }
 .fav-btn[aria-pressed="true"] { background: var(--pink); border-color: var(--pink); color: #fff; }
 .fav-btn[aria-pressed="true"] .icon { fill: currentColor; }

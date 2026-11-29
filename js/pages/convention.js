@@ -27,7 +27,7 @@
         var code = pick.code || '';
         return '<div class="list-row" style="align-items:flex-start"><b style="color:var(--purple);width:64px;flex:none">' + U.md(d.date) + ' ' + d.wd + '</b>' +
           '<span style="flex:1">' + bi(esc(pick.time) + ' 飯店上車 · ' + (back ? back.time : '') + ' 會場回程', pick.time + ' pick-up at hotel · ' + (back ? back.time : '') + ' bus back') +
-          (code ? '<span class="tiny muted">Group code 活動小組代碼 ' + esc(code) + '</span>' : '') + '</span></div>';
+          (code ? '<span class="tiny muted">Group code ' + esc(code) + '</span>' : '') + '</span></div>';
       }).join('') + '<div class="tiny" style="margin:6px 0 0">' +
       bi('都在 Mövenpick 大廳上車。JW Hub 行程寫到 19:59，實際回到飯店的時間以現場為準。', 'All pick-ups are at the Mövenpick lobby. JW Hub lists each day until 7:59 PM; the actual return time depends on the day.') + '</div></div></section>';
   }
