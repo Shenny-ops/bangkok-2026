@@ -126,7 +126,7 @@
     if (!f) return '';
     return '<section class="section"><div class="section-title"><h2><span class="en-t">Flight</span> <span class="zh-sub">' + esc(f.label.split(' ')[1]) + '航班</span></h2><a class="small" href="#/transit/flights">' + U.t('Details 詳細') + '</a></div>' +
       '<article class="card card-pad">' + legsHtml(f) + '<div class="tiny" style="margin:10px 0 0">' + bi(T.flights.baggage, T.flights.baggageEn) + '</div>' +
-      '<a class="btn btn-sm btn-soft" href="#/transit/flights" style="margin-top:10px">' + ic('plane', 14) + U.t('How to transfer in Hong Kong 香港怎麼轉機') + '</a></article></section>';
+      '<a class="btn btn-sm btn-soft" href="#/transit/flights/transfer" style="margin-top:10px">' + ic('plane', 14) + U.t('How to transfer in Hong Kong 香港怎麼轉機') + '</a></article></section>';
   }
 
   function stayCard(day) {

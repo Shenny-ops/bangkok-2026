@@ -159,7 +159,7 @@ window.TRIP = {
           noteEn: 'Please arrive about 2.5 hours before the flight. Check-in, bag drop, security and passport control all take time. Check in at the Cathay Pacific counter; bags go straight through to Bangkok.', place: 'TPE' },
         { id: 'd1-1', time: '10:45', type: 'flight', en: 'TPE → HKG · CX489', zh: '桃園出發', note: '第一航廈。行李直掛到曼谷。', noteEn: 'Terminal 1. Bags are checked through to Bangkok.' },
         { id: 'd1-2', time: '14:30', type: 'flight', en: 'HKG → BKK · CX751', zh: '香港轉機', note: '13:00 抵達香港，轉機 1h 30m。跟著「轉機 Transfer」指標走，不用入境、不用領行李。', noteEn: 'Land in Hong Kong at 1:00 PM. 1h 30m to change planes. Follow the “Transfer” signs; no immigration, no baggage pickup.',
-          link: { href: '#/transit/flights', en: 'How to transfer', zh: '怎麼轉機' } },
+          link: { href: '#/transit/flights/transfer', en: 'How to transfer', zh: '怎麼轉機' } },
         { id: 'd1-3', time: '16:40', type: 'flight', en: 'Arrive in Bangkok', zh: '抵達蘇凡納布機場',
           note: '電子入境卡 TDAC 要在抵達前 3 天內填好，入境時出示 QR Code。', noteEn: 'Fill in the TDAC arrival card within 3 days before arrival, and show the QR code at immigration.',
           link: { href: '#/tools/tdac', en: 'Arrival Card', zh: '入境卡怎麼填' }, place: 'BKK' },
@@ -247,7 +247,7 @@ window.TRIP = {
           noteEn: 'Please arrive about 3 hours before the flight. Lines for check-in, security and passport control in Bangkok are often long. Check in at the Cathay Pacific counter; bags go straight through to Taoyuan.', place: 'BKK' },
         { id: 'd11-2', time: '11:40', type: 'flight', en: 'BKK → HKG · CX750', zh: '曼谷出發', note: '15:30 抵達香港。', noteEn: 'Land in Hong Kong at 3:30 PM.' },
         { id: 'd11-3', time: '18:35', type: 'flight', en: 'HKG → TPE · CX402', zh: '香港轉機', note: '15:30 抵達香港，轉機 3h 05m。跟著「轉機 Transfer」指標走，不用入境、不用領行李。20:15 抵達桃園第一航廈。', noteEn: 'Land in Hong Kong at 3:30 PM. 3h 05m to change planes. Follow the “Transfer” signs; no immigration, no baggage pickup. Land at Taoyuan Terminal 1 at 8:15 PM.',
-          link: { href: '#/transit/flights', en: 'How to transfer', zh: '怎麼轉機' } }
+          link: { href: '#/transit/flights/transfer', en: 'How to transfer', zh: '怎麼轉機' } }
       ] }
   ],
 

@@ -79,7 +79,7 @@
     var H = T.flights.hkTransfer, o = T.flights.outbound, r = T.flights['return'];
     if (!H) return '';
     var time = function (f) { return '<div class="list-row"><span class="dot">●</span>' + bi(f.label.split(' ')[1] + '：' + f.transfer, f.label.split(' ')[0] + ': ' + f.transferEn) + '</div>'; };
-    return '<section class="section"><div class="section-title"><h2><span class="en-t">HK Transfer</span> <span class="zh-sub">香港轉機</span></h2></div>' +
+    return '<section class="section" id="hk-transfer" style="scroll-margin-top:12px"><div class="section-title"><h2><span class="en-t">HK Transfer</span> <span class="zh-sub">香港轉機</span></h2></div>' +
       '<article class="card card-pad tdac-tips"><div class="small" style="margin:0 0 6px;color:var(--purple)"><b>' + U.t('Same ticket · Bags checked through · No immigration　同一張機票・行李直掛・不入境') + '</b></div>' +
       time(o) + time(r) +
       H.steps.map(function (x, i) { return '<div class="list-row"><span class="num">' + (i + 1) + '</span>' + bi(x.zh, x.en) + '</div>'; }).join('') +
@@ -109,7 +109,11 @@
         '<span class="sub">' + (cur ? U.t('Cathay Pacific · via Hong Kong　國泰航空 · 香港轉機') : U.t('Hotel, nearest stations, getting around　飯店、最近車站、市區交通')) + '</span></header>' +
         tabs(cur) + (cur ? flights() : hotelCard() + hotelDetail() + modes());
     },
-    bind: function (root) {
+    bind: function (root, p) {
+      // #/transit/flights/transfer：直接捲到「香港轉機」那一區
+      if (p && p[0] === 'flights' && p[1] === 'transfer') {
+        setTimeout(function () { var el = root.querySelector('#hk-transfer'); if (el) el.scrollIntoView({ block: 'start' }); }, 0);
+      }
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         if (b.dataset.go !== undefined) App.go(b.dataset.go);
