@@ -26,7 +26,7 @@
   function stampBtn(i, extra) {
     var d = T.days[i], on = App.stampOn(i);
     return '<button class="stamp' + (on ? ' on' : '') + '" data-stamp="' + i + '" aria-pressed="' + on + '"' + (extra || '') +
-      ' aria-label="Day ' + d.day + ' ' + U.t('stamp 印章') + '：' + esc(d.stamp) + '（' + (on ? U.t('unlocked 已解鎖') : U.t('locked 未解鎖')) + '）' + '"><span class="t">DAY ' + d.day + '</span><span class="n">' + esc(d.stamp) + '</span></button>';
+      ' aria-label="Day ' + d.day + ' ' + U.t('stamp 印章') + '：' + esc(U.L(d.stamp, d.stampEn)) + '（' + (on ? U.t('unlocked 已解鎖') : U.t('locked 未解鎖')) + '）' + '"><span class="t">DAY ' + d.day + '</span><span class="n">' + esc(U.L(d.stamp, d.stampEn)) + '</span></button>';
   }
 
   function hub() {
@@ -89,7 +89,7 @@
         '<div class="stat"><b>' + T.days.filter(function (d) { return hasJournal(d.day); }).length + '</b><span>' + U.t('Journals 篇日記') + '</span></div></div></div>' +
       '<section class="section"><article class="card card-pad">' + T.days.map(function (d, i) {
         var dp = ph.filter(function (p) { return p.day === d.day; }).slice(0, 3), j = journal(d.day);
-        return '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--lavender)"><div class="stamp' + (App.stampOn(i) ? ' on' : '') + '" aria-hidden="true" style="width:54px;flex:none"><span class="t">DAY ' + d.day + '</span><span class="n" style="font-size:10.5px">' + esc(d.stamp) + '</span></div>' +
+        return '<div style="display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--lavender)"><div class="stamp' + (App.stampOn(i) ? ' on' : '') + '" aria-hidden="true" style="width:54px;flex:none"><span class="t">DAY ' + d.day + '</span><span class="n" style="font-size:10.5px">' + esc(U.L(d.stamp, d.stampEn)) + '</span></div>' +
           '<div style="min-width:0"><b style="color:var(--purple)">' + esc(U.L(d.zh, d.en)) + '</b> <span class="tiny muted">' + U.md(d.date) + '</span>' +
           (has(j.memorable) ? '<div class="small" style="color:var(--pink-ink)">' + esc(j.memorable) + '</div>' : '') +
           (dp.length ? '<div style="display:flex;gap:6px;margin-top:6px">' + dp.map(function (p) { return '<img data-photo="' + p.id + '" alt="" style="width:60px;height:60px;object-fit:cover;border-radius:8px;background:var(--lavender)">'; }).join('') + '</div>' : '') +

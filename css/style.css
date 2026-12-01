@@ -29,7 +29,7 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--ivory); color: var(--plum); font-family: var(--sans); font-size: 15px; line-height: 1.6; overflow-x: hidden; }
+body { margin: 0; background: var(--ivory); color: var(--plum); font-family: var(--sans); font-size: 15px; line-height: 1.6; overflow-x: hidden; overflow-x: clip; }
 body.no-scroll { overflow: hidden; }
 a { color: var(--pink-ink); }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -40,7 +40,7 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 :focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
 
-.app { max-width: 720px; margin: 0 auto; padding-bottom: calc(var(--nav-h) + var(--safe-b) + 28px); min-height: 100vh; }
+.app { max-width: 720px; margin: 0 auto; padding-bottom: 28px; min-height: calc(100vh - var(--nav-h)); min-height: calc(100dvh - var(--nav-h) - var(--safe-b)); }
 .page { animation: fade .25s ease; }
 @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .page { animation: none; } * { transition: none !important; } }
@@ -366,7 +366,8 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 /* ---------- 底部導覽（只有英文） ---------- */
-.bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); padding-bottom: var(--safe-b); backdrop-filter: blur(8px); }
+/* 底部選單：用 sticky 黏在畫面底部（iPad Safari 捲動時 fixed 容易跑掉） */
+.bottom-nav { position: -webkit-sticky; position: sticky; left: 0; right: 0; bottom: 0; z-index: 40; background: rgba(255, 255, 255, .96); border-top: 1px solid var(--line); padding-bottom: var(--safe-b); backdrop-filter: blur(8px); }
 .bottom-nav ul { list-style: none; margin: 0 auto; padding: 4px 2px; max-width: 720px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .bottom-nav a { min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-decoration: none; color: var(--muted); font-size: 10.5px; letter-spacing: .01em; }
 .bottom-nav .pillbg { width: 46px; height: 28px; border-radius: 999px; display: flex; align-items: center; justify-content: center; }
@@ -454,3 +455,5 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 
 /* 裝飾用英文標題：中文版保留（英文大標＋中文小標）；英文版拿掉中文小標 */
 html[data-lang="en"] .zh-sub { display: none; }
+
+html[data-lang="en"] .stamp .n { font-size: 11px; hyphens: manual; }

@@ -140,7 +140,7 @@ window.TRIP = {
      link：{ href, en, zh } 卡片上的按鈕
      place：'hotel' / 'venue' / 'BKK' / 'TPE'，或直接寫 Google Maps 搜尋字 */
   days: [
-    { day: 1, date: '2026-12-06', wd: 'Sun', weekday: '週日', en: 'Arrival Day', zh: '抵達曼谷', stamp: '抵達',
+    { day: 1, date: '2026-12-06', wd: 'Sun', weekday: '週日', en: 'Arrival Day', zh: '抵達曼谷', stamp: '抵達', stampEn: 'Arrival',
       itinerary: [
         { id: 'd1-0', time: '08:15', type: 'airport', suggest: true, en: 'Arrive at Taoyuan Airport T1', zh: '抵達桃園機場 第一航廈',
           note: '建議起飛前 2.5 小時到：報到、託運行李、安檢、出境都要時間。到國泰航空櫃台報到，行李直掛到曼谷。',
@@ -155,7 +155,7 @@ window.TRIP = {
           noteEn: 'To be confirmed: Airport Rail Link to Makkasan, walk to MRT Phetchaburi, then ride to Sukhumvit. Or take a Grab / taxi.', tbd: true, place: 'hotel' },
         { id: 'd1-5', time: '', type: 'hotel', en: 'Check-in', zh: '入住 Mövenpick', note: '14:00 起可入住，含早餐。每天 16:00–17:00 有 Chocolate Hour。', noteEn: 'Check-in from 2:00 PM, breakfast included. Chocolate Hour every day 4–5 PM.', place: 'hotel' }
       ] },
-    { day: 2, date: '2026-12-07', wd: 'Mon', weekday: '週一', en: 'Bethel Tour', official: 'Thailand Bethel: A Small Branch with a Big Heart', zh: '泰國伯特利：小小分部，大大愛心', stamp: '伯特利',
+    { day: 2, date: '2026-12-07', wd: 'Mon', weekday: '週一', en: 'Bethel Tour', official: 'Thailand Bethel: A Small Branch with a Big Heart', zh: '泰國伯特利：小小分部，大大愛心', stamp: '伯特利', stampEn: 'Bethel',
       itinerary: [
         { id: 'd2-1', time: '11:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'BET-7-MPK-3-G', place: 'hotel' },
         { id: 'd2-2', time: '', type: 'event', en: 'Bethel Tour', zh: '參觀泰國分部',
@@ -164,27 +164,27 @@ window.TRIP = {
         { id: 'd2-3', time: '17:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：泰國伯特利', noteEn: 'From: Thailand Bethel' },
         { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day', zh: '自由活動日', stamp: '自由日',
+    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day', zh: '自由活動日', stamp: '自由日', stampEn: 'Free Day',
       itinerary: [
         { id: 'd3-2', time: '10:00', type: 'free', en: 'Mall time', zh: '逛商場（約 10 點開門）', note: '中午最熱，商場最涼快。地點可到 Explore 頁挑。', noteEn: 'Midday is the hottest, and malls are the coolest place to be. Pick a spot on the Explore page.' },
         { id: 'd3-3', time: '', type: 'free', en: 'Thai massage', zh: '午後泰式按摩', note: '', noteEn: '' },
         { id: 'd3-4', time: '', type: 'free', en: 'Night market', zh: '晚上逛夜市', note: '', noteEn: '' }
       ] },
-    { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧',
+    { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
         { id: 'd4-1', time: '07:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'KAN-9-MPK-1', place: 'hotel' },
         { id: 'd4-2', time: '', type: 'event', en: 'Day trip', zh: '北碧府一日行程', note: '', noteEn: '' },
         { id: 'd4-3', time: '16:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：北碧府', noteEn: 'From: Kanchanaburi' },
         { id: 'd4-3-arr', time: '18:59', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 5, date: '2026-12-10', wd: 'Thu', weekday: '週四', en: 'Friendship Sharing', official: 'Friendship Sharing', zh: '友誼交流', stamp: '友誼',
+    { day: 5, date: '2026-12-10', wd: 'Thu', weekday: '週四', en: 'Friendship Sharing', official: 'Friendship Sharing', zh: '友誼交流', stamp: '友誼', stampEn: 'Friendship',
       itinerary: [
         { id: 'd5-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）。搭接駁車或 BTS 到指定的王國聚會所。', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd). Go by shuttle or BTS to the assigned Kingdom Hall.', code: 'FS-10-MPK-K6-3', place: 'hotel' },
         { id: 'd5-2', time: '', type: 'event', en: 'Field service', zh: '和泰國會眾一起傳道', note: '傳道後回王國聚會所吃簡單午餐、交流。帶傘遮陽，穿透氣的棉麻衣物。', noteEn: 'After the ministry, a simple lunch and fellowship at the Kingdom Hall. Bring an umbrella for the sun and wear light cotton or linen.' },
         { id: 'd5-3', time: '14:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：王國聚會所', noteEn: 'From: the Kingdom Hall' },
         { id: 'd5-3-arr', time: '15:15', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 6, date: '2026-12-11', wd: 'Fri', weekday: '週五', en: 'Convention · Day 1', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會一',
+    { day: 6, date: '2026-12-11', wd: 'Fri', weekday: '週五', en: 'Convention · Day 1', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會一', stampEn: 'Conv. 1',
       itinerary: [
         { id: 'd6-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'IC-11-MPK-7', place: 'hotel' },
         { id: 'd6-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '英文即時傳譯用 FM（88–107 MHz），記得帶收音機和耳機。', noteEn: 'English interpretation on FM (88–107 MHz). Bring your radio and earphones.', place: 'venue' },
@@ -192,7 +192,7 @@ window.TRIP = {
         { id: 'd6-4', time: '16:30', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：大會會場', noteEn: 'From: the convention venue' },
         { id: 'd6-4-arr', time: '', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: 'JW Hub 行程寫到 19:59，實際到飯店時間以現場為準。', noteEn: 'JW Hub lists the day until 7:59 PM; the actual arrival time depends on the day.', tbd: true }
       ] },
-    { day: 7, date: '2026-12-12', wd: 'Sat', weekday: '週六', en: 'Convention · Day 2', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會二',
+    { day: 7, date: '2026-12-12', wd: 'Sat', weekday: '週六', en: 'Convention · Day 2', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會二', stampEn: 'Conv. 2',
       itinerary: [
         { id: 'd7-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'IC-12-MPK-7', place: 'hotel' },
         { id: 'd7-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '', noteEn: '', place: 'venue' },
@@ -201,7 +201,7 @@ window.TRIP = {
         { id: 'd7-4-arr', time: '', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: 'JW Hub 行程寫到 19:59，實際到飯店時間以現場為準。', noteEn: 'JW Hub lists the day until 7:59 PM; the actual arrival time depends on the day.', tbd: true },
         { id: 'd7-5', time: '', type: 'free', en: 'Chatuchak Market', zh: '洽圖洽市集（選擇性）', note: '只有週六、日 8:30–22:00。', noteEn: 'Optional. Open Saturdays and Sundays only, 8:30 AM–10:00 PM.', place: 'Chatuchak Weekend Market' }
       ] },
-    { day: 8, date: '2026-12-13', wd: 'Sun', weekday: '週日', en: 'Convention · Day 3', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會三',
+    { day: 8, date: '2026-12-13', wd: 'Sun', weekday: '週日', en: 'Convention · Day 3', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會三', stampEn: 'Conv. 3',
       itinerary: [
         { id: 'd8-1', time: '08:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'IC-13-MPK-7', place: 'hotel' },
         { id: 'd8-2', time: '', type: 'event', en: 'Convention program', zh: '大會節目', note: '', noteEn: '', place: 'venue' },
@@ -209,21 +209,21 @@ window.TRIP = {
         { id: 'd8-4', time: '17:30', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：大會會場', noteEn: 'From: the convention venue' },
         { id: 'd8-4-arr', time: '', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: 'JW Hub 行程寫到 19:59，實際到飯店時間以現場為準。', noteEn: 'JW Hub lists the day until 7:59 PM; the actual arrival time depends on the day.', tbd: true }
       ] },
-    { day: 9, date: '2026-12-14', wd: 'Mon', weekday: '週一', en: 'Encouraging Gathering', official: 'An Encouraging Gathering with Your Thailand Family', zh: '與泰國家人共度的大會代表聚會', stamp: '聚會',
+    { day: 9, date: '2026-12-14', wd: 'Mon', weekday: '週一', en: 'Encouraging Gathering', official: 'An Encouraging Gathering with Your Thailand Family', zh: '與泰國家人共度的大會代表聚會', stamp: '聚會', stampEn: 'Gathering',
       itinerary: [
         { id: 'd9-1', time: '12:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'EG-14-MPK-3', place: 'hotel' },
         { id: 'd9-2', time: '', type: 'event', en: 'Gathering with Thai family', zh: '代表聚會', note: '請不要發布聚會表演的影片或照片。', noteEn: 'Please do not post performance videos or photos of the gathering.' },
         { id: 'd9-3', time: '17:30', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：代表聚會', noteEn: 'From: the gathering' },
         { id: 'd9-3-arr', time: '19:30', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 10, date: '2026-12-15', wd: 'Tue', weekday: '週二', en: 'Damnoen Saduak', official: 'Damnoen Saduak: Thailand’s Vibrant Floating Markets', zh: '丹嫩沙朵：泰國最熱鬧的水上市場', stamp: '水上市場',
+    { day: 10, date: '2026-12-15', wd: 'Tue', weekday: '週二', en: 'Damnoen Saduak', official: 'Damnoen Saduak: Thailand’s Vibrant Floating Markets', zh: '丹嫩沙朵：泰國最熱鬧的水上市場', stamp: '水上市場', stampEn: 'Floating Market',
       itinerary: [
         { id: 'd10-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'DMS-15-MPK-1', place: 'hotel' },
         { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場', note: '', noteEn: '' },
         { id: 'd10-3', time: '14:15', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：丹嫩沙朵水上市場', noteEn: 'From: Damnoen Saduak Floating Market' },
         { id: 'd10-3-arr', time: '17:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '晚上整理行李。明天 07:30 出發去機場。', noteEn: 'Pack your bags tonight. We leave for the airport at 7:30 AM tomorrow.' }
       ] },
-    { day: 11, date: '2026-12-16', wd: 'Wed', weekday: '週三', en: 'Departure', zh: '收拾行李，回家', stamp: '回家',
+    { day: 11, date: '2026-12-16', wd: 'Wed', weekday: '週三', en: 'Departure', zh: '收拾行李，回家', stamp: '回家', stampEn: 'Home',
       itinerary: [
         { id: 'd11-1', time: '07:15', type: 'hotel', suggest: true, en: 'Check-out', zh: '退房', note: '早點吃早餐、退房，行李帶齊。', noteEn: 'Have an early breakfast, check out, and make sure you have all your bags.', place: 'hotel' },
         { id: 'd11-1b', time: '07:30', type: 'hotel', suggest: true, en: 'Leave for the airport', zh: '出發去機場',
