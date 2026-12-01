@@ -274,7 +274,7 @@ window.TRIP = {
 
   /* ---------- 曼谷散策（來自「曼谷散策」表） ----------
      cat：cafe / shop / culture / eat / sky
-     photo：Wikimedia Commons 檔名（自由授權）；photoType：area＝周邊街景、illus＝示意照，不寫＝就是這個地點
+     photo：Wikimedia Commons 檔名（自由授權，用來標示出處）；照片本身存在 images/places/地點id.jpg；換照片時直接換那個檔案；photoType：area＝周邊街景、illus＝示意照，不寫＝就是這個地點
      go：怎麼去。從飯店出發，先走到（或搭免費嘟嘟車到）BTS Asoke／MRT Sukhumvit
          route：搭哪條線、幾站；tip／tipEn：出站後怎麼走 */
   places: [

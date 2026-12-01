@@ -24,7 +24,7 @@ window.App = (function () {
     current = r;
     try {
       root.innerHTML = langBar() + '<div class="page page-' + r.name + '">' + page.render(r.params) + '</div>';
-      if (page.bind) page.bind(root.firstElementChild, r.params);  // 綁在新產生的 .page 上，事件不會重複
+      if (page.bind) page.bind(root.querySelector('.page'), r.params);  // 綁在新產生的 .page 上，事件不會重複
     } catch (e) {
       console.error(e);
       root.innerHTML = '<div class="section" style="padding-top:40px"><div class="empty">' + U.t('This page can’t be shown. Please reload. 這一頁暫時無法顯示，請重新整理。') + '<br><small>' + U.esc(e.message) + '</small></div></div>';

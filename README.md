@@ -41,6 +41,8 @@ bangkok-2026/
 ├─ sw.js                   離線支援
 ├─ manifest.webmanifest    「加入主畫面」設定
 ├─ images/logo.jpg         大會 Logo
+├─ images/places/          Explore 地點照片（p1.jpg…，檔名＝data.js 的地點 id；來源 Wikimedia Commons）
+├─ images/hotel/           飯店照片
 └─ icons/                  主畫面圖示
 ```
 
@@ -54,7 +56,7 @@ bangkok-2026/
 2. 照檔案裡的中文說明修改。沒有的資料留空字串 `''`，畫面會顯示「待補」。
    - 改行程：找到 `days`，每一天的 `itinerary` 是當天的行程卡片。
    - DM 聯絡中心電話公布後：填在 `contacts.dmCallCenter`。
-3. **把 `sw.js` 第三行的 `bangkok-2026-v13` 數字加 1**（例如 v2），手機才會拿到新版。
+3. **把 `sw.js` 第三行的 `bangkok-2026-v14` 數字加 1**（例如 v2），手機才會拿到新版。
 4. 按 **Commit changes**，等 1–2 分鐘。
 
 ### 手機沒更新？
