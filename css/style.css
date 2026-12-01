@@ -442,3 +442,15 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .h-slide .txt b { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--purple); }
 .h-slide .txt .zh { font-size: 12.5px; font-weight: 700; color: var(--pink-ink); }
 .h-slide .txt .bi { font-size: 12.5px; margin-top: 4px; }
+
+/* =========================================================
+   中文／English 切換：html[data-lang] 決定顯示哪一種語言
+   ========================================================= */
+.lang-bar { display: flex; justify-content: flex-end; padding: calc(env(safe-area-inset-top, 0px) + 10px) var(--pad) 0; }
+.lang-switch { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); }
+.lang-switch button { min-width: 52px; min-height: 32px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; }
+.lang-switch button[aria-pressed="true"] { background: var(--purple); color: #FFF9F0; font-weight: 700; }
+.lang-bar + .page > :first-child { margin-top: 0; padding-top: 6px; }
+
+/* 裝飾用英文標題：中文版保留（英文大標＋中文小標）；英文版拿掉中文小標 */
+html[data-lang="en"] .zh-sub { display: none; }

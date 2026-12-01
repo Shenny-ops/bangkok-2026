@@ -10,14 +10,42 @@ window.UI = (function () {
     });
   }
   // 沒資料時顯示「待補」
-  function v(x, empty) { return (x === '' || x == null) ? '<span class="tbd">' + (empty || '待補') + '</span>' : esc(x); }
+  function v(x, empty) { return (x === '' || x == null) ? '<span class="tbd">' + t(empty || 'TBC 待補') + '</span>' : esc(x); }
   function has(x) { return !(x === '' || x == null); }
-  // 中英雙語：中文一行、英文一行（英文給媽媽看，不要太淡）
+  /* ---------- 語言：中文 zh／English en（右上角切換，記在這支手機，不會跟著備份檔跑）---------- */
+  var LANG_KEY = 'bangkok-2026-lang';
+  function lang() { try { return localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'zh'; } catch (e) { return 'zh'; } }
+  function setLang(l) {
+    try { localStorage.setItem(LANG_KEY, l); } catch (e) {}
+    applyLang();
+  }
+  function applyLang() {
+    var l = lang(), h = document.documentElement;
+    h.setAttribute('data-lang', l); h.setAttribute('lang', l === 'en' ? 'en' : 'zh-Hant');
+  }
+  function isEn() { return lang() === 'en'; }
+  // 依語言二選一；選的那個語言沒資料就顯示另一個
+  function L(zh, en) { return isEn() ? (has(en) ? en : zh) : (has(zh) ? zh : en); }
+  // 「English 中文」寫在一起的字串 → 只留目前語言的那一半（例如 'Save 儲存' → '儲存' 或 'Save'）
+  var CJK = /[\u3000-\u303f\u4e00-\u9fff\uff00-\uffef]/;
+  function t(s) {
+    if (s == null) return '';
+    s = String(s);
+    var i = s.search(CJK);
+    if (i <= 0) return s;
+    var en = s.slice(0, i), zh = s.slice(i);
+    if (!/[A-Za-z]{2}/.test(en)) return s;
+    en = en.replace(/[\s·\u3000]+$/, ''); zh = zh.replace(/^[\s·\u3000]+/, '');
+    return isEn() ? en : zh;
+  }
+  // 裝飾用標籤（例如 'THE CONVENTION · 國際大會'）：中文版整串保留，英文版只留英文
+  function td(s) { return isEn() ? t(s) : String(s == null ? '' : s); }
+  // 中英雙語欄位：只顯示目前語言（英文給媽媽看，不要太淡）
   function bi(zh, en, tag) {
     tag = tag || 'span';
     if (!has(zh) && !has(en)) return '';
-    return '<' + tag + ' class="bi">' + (has(zh) ? '<span class="bi-zh">' + esc(zh) + '</span>' : '') +
-      (has(en) ? '<span class="bi-en" lang="en">' + esc(en) + '</span>' : '') + '</' + tag + '>';
+    var useEn = isEn() ? has(en) : !has(zh);
+    return '<' + tag + ' class="bi">' + (useEn ? '<span class="bi-en" lang="en">' + esc(en) + '</span>' : '<span class="bi-zh">' + esc(zh) + '</span>') + '</' + tag + '>';
   }
 
   var P = 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
@@ -83,7 +111,7 @@ window.UI = (function () {
   function shopsHtml(a) {
     var list = (a && a.shops) || [];
     if (!list.length) return '';
-    return '<div class="stay-shops"><div class="tiny muted" style="margin-bottom:6px">附近超商・藥妝</div>' + list.map(function (x) {
+    return '<div class="stay-shops"><div class="tiny muted" style="margin-bottom:6px">' + t('Nearby shops 附近超商・藥妝') + '</div>' + list.map(function (x) {
       var cls = x.type === '藥妝' ? 'peach' : (x.type === '超市' ? 'green' : 'blue');
       return '<a class="shop-row" href="' + esc(mapsUrl(x.q || x.name, x.placeId)) + '" target="_blank" rel="noopener">' +
         '<span class="pill ' + cls + '">' + esc(x.type) + '</span><span class="grow"><b>' + esc(x.name) + '</b>' +
@@ -124,7 +152,7 @@ window.UI = (function () {
   var toastTimer;
   function toast(msg) {
     var el = document.getElementById('toast');
-    el.textContent = msg; el.classList.add('show');
+    el.textContent = t(msg); el.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
   }
 
@@ -137,8 +165,8 @@ window.UI = (function () {
     root.innerHTML =
       '<div class="sheet-backdrop" data-close></div>' +
       '<div class="sheet-panel ' + (opts.wide ? 'wide' : '') + '" role="dialog" aria-modal="true" aria-labelledby="sheet-title">' +
-        '<div class="sheet-head"><h2 id="sheet-title">' + esc(title) + '</h2>' +
-        '<button class="icon-btn" data-close aria-label="Close 關閉">' + icon('x', 20) + '</button></div>' +
+        '<div class="sheet-head"><h2 id="sheet-title">' + esc(t(title)) + '</h2>' +
+        '<button class="icon-btn" data-close aria-label="' + t('Close 關閉') + '">' + icon('x', 20) + '</button></div>' +
         '<div class="sheet-body">' + bodyHtml + '</div></div>';
     root.hidden = false; document.body.classList.add('no-scroll');
     root.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeSheet); });
@@ -161,17 +189,17 @@ window.UI = (function () {
   function form(cfg) {
     var html = '<form class="form" novalidate>' + cfg.fields.map(function (f) {
       var id = 'f-' + f.name, val = f.value == null ? '' : f.value, input;
-      if (f.type === 'textarea') input = '<textarea id="' + id + '" name="' + f.name + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(f.placeholder || '') + '">' + esc(val) + '</textarea>';
+      if (f.type === 'textarea') input = '<textarea id="' + id + '" name="' + f.name + '" rows="' + (f.rows || 3) + '" placeholder="' + esc(t(f.placeholder || '')) + '">' + esc(val) + '</textarea>';
       else if (f.type === 'select') input = '<select id="' + id + '" name="' + f.name + '">' + f.options.map(function (o) {
         return '<option value="' + esc(o[0]) + '"' + (String(o[0]) === String(val) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select>';
-      else if (f.type === 'checkbox') return '<label class="check-row"><input type="checkbox" name="' + f.name + '"' + (val ? ' checked' : '') + '> <span>' + esc(f.label) + '</span></label>';
-      else input = '<input id="' + id + '" name="' + f.name + '" type="' + (f.type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(f.placeholder || '') + '"' +
+      else if (f.type === 'checkbox') return '<label class="check-row"><input type="checkbox" name="' + f.name + '"' + (val ? ' checked' : '') + '> <span>' + esc(t(f.label)) + '</span></label>';
+      else input = '<input id="' + id + '" name="' + f.name + '" type="' + (f.type || 'text') + '" value="' + esc(val) + '" placeholder="' + esc(t(f.placeholder || '')) + '"' +
         (f.type === 'number' ? ' inputmode="decimal" step="any"' : '') + (f.required ? ' required' : '') + '>';
-      return '<label class="field" for="' + id + '"><span>' + esc(f.label) + (f.required ? ' *' : '') + '</span>' + input + (f.help ? '<small>' + esc(f.help) + '</small>' : '') + '</label>';
+      return '<label class="field" for="' + id + '"><span>' + esc(t(f.label)) + (f.required ? ' *' : '') + '</span>' + input + (f.help ? '<small>' + esc(t(f.help)) + '</small>' : '') + '</label>';
     }).join('') +
       '<div class="form-actions">' +
-      (cfg.onDelete ? '<button type="button" class="btn btn-danger" data-del>' + icon('trash', 16) + 'Delete 刪除</button>' : '') +
-      '<button type="submit" class="btn btn-primary">' + esc(cfg.submitLabel || 'Save 儲存') + '</button></div></form>';
+      (cfg.onDelete ? '<button type="button" class="btn btn-danger" data-del>' + icon('trash', 16) + t('Delete 刪除') + '</button>' : '') +
+      '<button type="submit" class="btn btn-primary">' + esc(t(cfg.submitLabel || 'Save 儲存')) + '</button></div></form>';
     var root = openSheet(cfg.title, html);
     var formEl = root.querySelector('form');
     formEl.addEventListener('submit', function (e) {
@@ -182,12 +210,12 @@ window.UI = (function () {
         out[f.name] = f.type === 'checkbox' ? el.checked : (f.type === 'number' ? (el.value === '' ? '' : Number(el.value)) : el.value.trim());
         if (f.required && (out[f.name] === '' || out[f.name] == null) && !missing) missing = f;
       });
-      if (missing) { toast('請填寫「' + missing.label + '」'); formEl.elements[missing.name].focus(); return; }
+      if (missing) { toast(isEn() ? 'Please fill in “' + t(missing.label) + '”' : '請填寫「' + t(missing.label) + '」'); formEl.elements[missing.name].focus(); return; }
       if (cfg.onSave(out) !== false) closeSheet();
     });
     var del = root.querySelector('[data-del]');
     if (del) del.addEventListener('click', function () {
-      if (confirm(cfg.deleteConfirm || '確定要刪除嗎？')) { cfg.onDelete(); closeSheet(); }
+      if (confirm(t(cfg.deleteConfirm || 'Delete? 確定要刪除嗎？'))) { cfg.onDelete(); closeSheet(); }
     });
     return root;
   }
@@ -217,7 +245,7 @@ window.UI = (function () {
   }
 
   return {
-    lines: lines, bi: bi,
+    lines: lines, bi: bi, t: t, td: td, L: L, lang: lang, setLang: setLang, applyLang: applyLang, isEn: isEn,
     shopsHtml: shopsHtml,
     esc: esc, v: v, has: has, icon: icon, mapsUrl: mapsUrl, dirUrl: dirUrl, routeUrl: routeUrl, money: money,
     todayISO: todayISO, md: md, dotDate: dotDate, nowMinutes: nowMinutes, toMinutes: toMinutes,

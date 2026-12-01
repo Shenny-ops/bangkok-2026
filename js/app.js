@@ -23,11 +23,11 @@ window.App = (function () {
     var y = window.scrollY;
     current = r;
     try {
-      root.innerHTML = '<div class="page page-' + r.name + '">' + page.render(r.params) + '</div>';
+      root.innerHTML = langBar() + '<div class="page page-' + r.name + '">' + page.render(r.params) + '</div>';
       if (page.bind) page.bind(root.firstElementChild, r.params);  // 綁在新產生的 .page 上，事件不會重複
     } catch (e) {
       console.error(e);
-      root.innerHTML = '<div class="section" style="padding-top:40px"><div class="empty">This page can’t be shown. Please reload. 這一頁暫時無法顯示，請重新整理。<br><small>' + U.esc(e.message) + '</small></div></div>';
+      root.innerHTML = '<div class="section" style="padding-top:40px"><div class="empty">' + U.t('This page can’t be shown. Please reload. 這一頁暫時無法顯示，請重新整理。') + '<br><small>' + U.esc(e.message) + '</small></div></div>';
     }
     document.querySelectorAll('[data-nav]').forEach(function (a) {
       if (a.getAttribute('data-nav') === r.name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -35,6 +35,23 @@ window.App = (function () {
     if (keepScroll || !changed) window.scrollTo(0, y); else window.scrollTo(0, 0);
   }
   function rerender() { render(true); }
+
+  /* ---------- 中文／English 切換（每頁最上面）---------- */
+  function langBar() {
+    var en = U.isEn();
+    return '<div class="lang-bar"><div class="lang-switch" role="group" aria-label="Language 語言">' +
+      '<button type="button" data-lang-set="zh" aria-pressed="' + !en + '">中文</button>' +
+      '<button type="button" data-lang-set="en" aria-pressed="' + en + '" lang="en">EN</button></div></div>';
+  }
+  function navLabels() {
+    document.querySelectorAll('[data-nav] .nl').forEach(function (s) { s.textContent = s.getAttribute(U.isEn() ? 'data-en' : 'data-zh'); });
+    var nav = document.querySelector('.bottom-nav'); if (nav) nav.setAttribute('aria-label', U.t('Main menu 主選單'));
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-lang-set]');
+    if (!b) return;
+    U.setLang(b.getAttribute('data-lang-set')); navLabels(); rerender();
+  });
   function go(path) { if (location.hash === '#/' + path) rerender(); else location.hash = '#/' + path; }
 
   /* ---------- 日期 ---------- */
@@ -146,16 +163,16 @@ window.App = (function () {
   function nextStop(day) {
     var items = dayItems(day);
     if (!items.length) return null;
-    if (!isToday(day)) return { item: items[0], index: 0, label: 'First stop 當日第一站', late: false };
+    if (!isToday(day)) return { item: items[0], index: 0, label: U.t('First stop 當日第一站'), late: false };
     for (var i = 0; i < items.length; i++) {
       if (!isDone(items[i].id)) {
         var t = U.toMinutes(items[i].time);
         var late = t !== null && U.nowMinutes() > t + 90;   // 超過 90 分鐘只提醒，不自動跳過
         var anyDone = items.some(function (x) { return isDone(x.id); });
-        return { item: items[i], index: i, label: anyDone ? 'Next stop 下一站' : 'First stop 今日第一站', late: late };
+        return { item: items[i], index: i, label: anyDone ? U.t('Next stop 下一站') : U.t('First stop 今日第一站'), late: late };
       }
     }
-    return { item: null, index: -1, label: 'All done 今日行程完成', late: false };
+    return { item: null, index: -1, label: U.t('All done 今日行程完成'), late: false };
   }
 
   /* ---------- 地點 ---------- */
@@ -194,7 +211,7 @@ window.App = (function () {
     var L = T.weatherLocation;
     var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + L.latitude + '&longitude=' + L.longitude +
       '&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=' + encodeURIComponent(L.timezone) + '&forecast_days=16';
-    return fetch(url).then(function (r) { if (!r.ok) throw new Error('Weather service unavailable 天氣服務暫時無法使用'); return r.json(); }).then(function (j) {
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(U.t('Weather service unavailable 天氣服務暫時無法使用')); return r.json(); }).then(function (j) {
       var d = j.daily, n = 0, now = new Date().toISOString();
       d.time.forEach(function (date, i) {
         if (dayIndexByDate(date) < 0) return;
@@ -221,7 +238,7 @@ window.App = (function () {
     return Number(f.rate) > 0 ? f : { rate: DEFAULT_RATE, updatedAt: '', source: 'default' };
   }
   function fetchRate() {
-    return fetch('https://open.er-api.com/v6/latest/THB').then(function (r) { if (!r.ok) throw new Error('Rate service unavailable 匯率服務暫時無法使用'); return r.json(); })
+    return fetch('https://open.er-api.com/v6/latest/THB').then(function (r) { if (!r.ok) throw new Error(U.t('Rate service unavailable 匯率服務暫時無法使用')); return r.json(); })
       .then(function (j) {
         var rate = j && j.rates && j.rates.TWD; if (!rate) throw new Error('取不到台幣匯率');
         var v = { rate: Number(rate.toFixed(4)), updatedAt: new Date().toISOString(), source: 'auto' };
@@ -261,6 +278,7 @@ window.App = (function () {
   }
 
   function start() {
+    U.applyLang(); navLabels();
     window.addEventListener('hashchange', function () { U.closeSheet(); render(false); });
     if (!location.hash) history.replaceState(null, '', '#/home');
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
