@@ -74,6 +74,17 @@
     if (!a) return '';
     return '<div class="airport-time">' + ic('suitcase', 16) + '<span><b>' + (U.isEn() ? 'Be at the airport by ' + esc(a.time) : esc(a.time) + ' 前到機場') + '</b><br><span class="small">' + U.t('Suggested time 建議時間') + '</span></span></div>';
   }
+  // 香港轉機怎麼走（同一張機票、行李直掛、不入境）
+  function hkTransfer() {
+    var H = T.flights.hkTransfer, o = T.flights.outbound, r = T.flights['return'];
+    if (!H) return '';
+    var time = function (f) { return '<div class="list-row"><span class="dot">●</span>' + bi(f.label.split(' ')[1] + '：' + f.transfer, f.label.split(' ')[0] + ': ' + f.transferEn) + '</div>'; };
+    return '<section class="section"><div class="section-title"><h2><span class="en-t">HK Transfer</span> <span class="zh-sub">香港轉機</span></h2></div>' +
+      '<article class="card card-pad tdac-tips"><div class="small" style="margin:0 0 6px;color:var(--purple)"><b>' + U.t('Same ticket · Bags checked through · No immigration　同一張機票・行李直掛・不入境') + '</b></div>' +
+      time(o) + time(r) +
+      H.steps.map(function (x, i) { return '<div class="list-row"><span class="num">' + (i + 1) + '</span>' + bi(x.zh, x.en) + '</div>'; }).join('') +
+      '<div class="list-row"><span class="dot">✕</span>' + bi(H.dont.zh, H.dont.en) + '</div></article></section>';
+  }
   function flights() {
     var F = T.flights, e = App.priv('eticket');
     return [F.outbound, F['return']].map(function (f) {
@@ -81,7 +92,7 @@
       return '<section class="section"><article class="ticket"><div class="ticket-band"><div style="display:flex;flex-direction:column"><span class="label">' + esc(U.isEn() ? f.label.split(' ')[0].toUpperCase() : f.label.split(' ')[1]) + '</span>' +
         '<span class="big">' + U.md(f.date) + ' ' + (d ? esc(U.L(d.weekday, d.wd)) : '') + '</span></div><span class="small">' + U.t('Cathay Pacific 國泰航空') + ' · ' + esc(f.duration) + '</span></div>' +
         '<div class="ticket-cut"></div><div class="ticket-body">' + airportTime(f.date) + legs(f) + '</div></article></section>';
-    }).join('') +
+    }).join('') + hkTransfer() +
     '<section class="section"><article class="card card-pad"><dl class="kv">' + row('Baggage', '行李', bi(F.baggage, F.baggageEn)) +
       row('E-ticket', '電子機票', e ? '<span style="white-space:pre-line">' + esc(e) + '</span>' : '<span class="tbd">' + U.t('Not filled in 還沒填') + '</span>') + '</dl>' +
       '<a class="btn btn-sm btn-soft" href="#/tools/bookings" style="margin-top:10px">' + ic('lock', 14) + U.t('Fill in at My Bookings 在 My Bookings 填寫') + '</a></article></section>' +

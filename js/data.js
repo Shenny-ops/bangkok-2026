@@ -53,7 +53,7 @@ window.TRIP = {
         { no: 'CX489', airline: 'Cathay Pacific', from: { code: 'TPE', name: '桃園機場 第一航廈', en: 'Taoyuan T1', time: '10:45' }, to: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '13:00' } },
         { no: 'CX751', airline: 'Cathay Pacific', from: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '14:30' }, to: { code: 'BKK', name: '蘇凡納布機場', en: 'Suvarnabhumi', time: '16:40' } }
       ],
-      transfer: '香港轉機 1h 30m', transferEn: 'Connect in Hong Kong · 1h 30m'
+      transfer: '香港轉機 1h 30m（13:00 抵達 → 14:30 起飛）', transferEn: 'Connect in Hong Kong · 1h 30m (land 1:00 PM → depart 2:30 PM)'
     },
     'return': {
       date: '2026-12-16', label: 'Return 回程', duration: '7h 35m',
@@ -61,7 +61,19 @@ window.TRIP = {
         { no: 'CX750', airline: 'Cathay Pacific', from: { code: 'BKK', name: '蘇凡納布機場', en: 'Suvarnabhumi', time: '11:40' }, to: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '15:30' } },
         { no: 'CX402', airline: 'Cathay Pacific', from: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '18:35' }, to: { code: 'TPE', name: '桃園機場 第一航廈', en: 'Taoyuan T1', time: '20:15' } }
       ],
-      transfer: '香港轉機 3h 05m', transferEn: 'Connect in Hong Kong · 3h 05m'
+      transfer: '香港轉機 3h 05m（15:30 抵達 → 18:35 起飛）', transferEn: 'Connect in Hong Kong · 3h 05m (land 3:30 PM → depart 6:35 PM)'
+    },
+    /* 香港轉機步驟（同一張機票、行李直掛、不入境） */
+    hkTransfer: {
+      steps: [
+        { zh: '出發報到時：盡量拿到兩段登機證，並確認行李條上的目的地是最後一站（去程 BKK／回程 TPE）。', en: 'At check-in: try to get both boarding passes, and check that your bag tag shows your final stop (BKK going, TPE coming home).' },
+        { zh: '在香港下飛機後，跟著「轉機 Transfer」的指標走，不要走「入境 Arrival」。', en: 'After landing in Hong Kong, follow the “Transfer” signs. Do not follow “Arrival”.' },
+        { zh: '還沒有第二段登機證：到 5 樓的 E2 或 W1 轉機櫃檯，找國泰航空辦理。', en: 'No second boarding pass yet? Go to Transfer Desk E2 or W1 on Level 5 and ask Cathay Pacific.' },
+        { zh: '過轉機安檢：液體每瓶 100 ml 以內，行動電源放隨身行李。', en: 'Go through transfer security. Liquids: 100 ml max per bottle. Power banks stay in your carry-on.' },
+        { zh: '上 6 樓出境層，看螢幕確認登機門（登機門可能會改）。', en: 'Go up to Departures, Level 6, and check the screens for your gate (gates can change).' },
+        { zh: '有些登機門很遠，要搭機場內的小火車，預留 15–20 分鐘；登機門在起飛前約 20 分鐘關閉。', en: 'Some gates are far and need the airport train, so allow 15–20 minutes. The gate closes about 20 minutes before departure.' }
+      ],
+      dont: { zh: '不用過香港海關、不用領行李，行李會直接送到下一站。', en: 'No Hong Kong immigration and no baggage pickup. Your bags go straight to your next stop.' }
     }
   },
 
@@ -146,7 +158,8 @@ window.TRIP = {
           note: '建議起飛前 2.5 小時到：報到、託運行李、安檢、出境都要時間。到國泰航空櫃台報到，行李直掛到曼谷。',
           noteEn: 'Please arrive about 2.5 hours before the flight. Check-in, bag drop, security and passport control all take time. Check in at the Cathay Pacific counter; bags go straight through to Bangkok.', place: 'TPE' },
         { id: 'd1-1', time: '10:45', type: 'flight', en: 'TPE → HKG · CX489', zh: '桃園出發', note: '第一航廈。行李直掛到曼谷。', noteEn: 'Terminal 1. Bags are checked through to Bangkok.' },
-        { id: 'd1-2', time: '14:30', type: 'flight', en: 'HKG → BKK · CX751', zh: '香港轉機', note: '13:00 抵達香港，轉機 1h 30m。', noteEn: 'Land in Hong Kong at 1:00 PM. 1h 30m to change planes.' },
+        { id: 'd1-2', time: '14:30', type: 'flight', en: 'HKG → BKK · CX751', zh: '香港轉機', note: '13:00 抵達香港，轉機 1h 30m。跟著「轉機 Transfer」指標走，不用入境、不用領行李。', noteEn: 'Land in Hong Kong at 1:00 PM. 1h 30m to change planes. Follow the “Transfer” signs; no immigration, no baggage pickup.',
+          link: { href: '#/transit/flights', en: 'How to transfer', zh: '怎麼轉機' } },
         { id: 'd1-3', time: '16:40', type: 'flight', en: 'Arrive in Bangkok', zh: '抵達蘇凡納布機場',
           note: '電子入境卡 TDAC 要在抵達前 3 天內填好，入境時出示 QR Code。', noteEn: 'Fill in the TDAC arrival card within 3 days before arrival, and show the QR code at immigration.',
           link: { href: '#/tools/tdac', en: 'Arrival Card', zh: '入境卡怎麼填' }, place: 'BKK' },
@@ -233,7 +246,8 @@ window.TRIP = {
           note: '建議起飛前 3 小時到：曼谷機場報到、安檢、出境排隊常常很久。到國泰航空櫃台報到，行李直掛回桃園。',
           noteEn: 'Please arrive about 3 hours before the flight. Lines for check-in, security and passport control in Bangkok are often long. Check in at the Cathay Pacific counter; bags go straight through to Taoyuan.', place: 'BKK' },
         { id: 'd11-2', time: '11:40', type: 'flight', en: 'BKK → HKG · CX750', zh: '曼谷出發', note: '15:30 抵達香港。', noteEn: 'Land in Hong Kong at 3:30 PM.' },
-        { id: 'd11-3', time: '18:35', type: 'flight', en: 'HKG → TPE · CX402', zh: '香港轉機', note: '轉機 3h 05m，20:15 抵達桃園第一航廈。', noteEn: '3h 05m to change planes. Land at Taoyuan Terminal 1 at 8:15 PM.' }
+        { id: 'd11-3', time: '18:35', type: 'flight', en: 'HKG → TPE · CX402', zh: '香港轉機', note: '15:30 抵達香港，轉機 3h 05m。跟著「轉機 Transfer」指標走，不用入境、不用領行李。20:15 抵達桃園第一航廈。', noteEn: 'Land in Hong Kong at 3:30 PM. 3h 05m to change planes. Follow the “Transfer” signs; no immigration, no baggage pickup. Land at Taoyuan Terminal 1 at 8:15 PM.',
+          link: { href: '#/transit/flights', en: 'How to transfer', zh: '怎麼轉機' } }
       ] }
   ],
 
