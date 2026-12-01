@@ -3,6 +3,7 @@
 (function () {
   'use strict';
   var T = TRIP, U = UI, S = Store, ic = U.icon, esc = U.esc, has = U.has, bi = U.bi;
+  var editing = false;   // 今日行程「編輯模式」：顯示上移／下移／編輯／刪除、新增
   var TYPE_ICON = { airport: 'suitcase', flight: 'plane', bus: 'bus', event: 'hall', free: 'compass', hotel: 'home' };
 
   function dayHead(day) {
@@ -50,7 +51,7 @@
       '</div></section>';
   }
 
-  function item(it, i, ns, day) {
+  function item(it, i, ns, day, total) {
     var done = App.isDone(it.id), isNext = ns && ns.item && ns.item.id === it.id && App.isToday(day);
     var code = it.code || '', map = App.mapUrl(it);
     return '<li class="tl-item' + (done ? ' is-done' : '') + (isNext ? ' is-next' : '') + (it.type === 'airport' ? ' is-airport' : '') + '">' +
@@ -59,6 +60,7 @@
         (it.type === 'airport' ? '<span class="air-tag">' + ic('suitcase', 12) + 'AT THE AIRPORT · 到機場</span>' : '') +
         '<span class="tl-name">' + esc(it.zh) + '</span><span class="tl-en">' + esc(it.en) + '</span></div>' +
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? 'Undo 取消完成：' : 'Mark done 標記完成：') + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
+        (it.custom ? '<span class="pill lav added-pill">' + ic('plus', 12) + 'Added 自己加的</span>' : (it.edited ? '<span class="pill lav added-pill">' + ic('edit', 12) + 'Edited 已修改</span>' : '')) +
         ((has(it.note) || has(it.noteEn)) ? '<div class="tl-note">' + bi(it.note, it.noteEn) + '</div>' : '') +
         ((code || it.tbd || it.suggest || map || it.link) ? '<div class="tl-foot">' +
           (code ? '<span class="lock-chip filled">' + ic('bus', 13) + 'Group code ' + esc(code) + '</span>' : '') +
@@ -67,7 +69,48 @@
           (it.link ? '<a class="map-link" href="' + esc(it.link.href) + '">' + ic('note', 13) + esc(it.link.en) + ' ' + esc(it.link.zh) + '</a>' : '') +
           (map ? '<a class="map-link" href="' + esc(map) + '" target="_blank" rel="noopener">' + ic('pin', 13) + 'Map</a>' : '') +
         '</div>' : '') +
+        (editing ? '<div class="tl-edit">' +
+          '<button class="tl-ebtn" data-move="-1" data-id="' + it.id + '"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move up 上移：' + esc(it.zh) + '">' + ic('up', 16) + '<span>Up 上移</span></button>' +
+          '<button class="tl-ebtn" data-move="1" data-id="' + it.id + '"' + (i === total - 1 ? ' disabled' : '') + ' aria-label="Move down 下移：' + esc(it.zh) + '">' + ic('up', 16, 'flip') + '<span>Down 下移</span></button>' +
+          '<button class="tl-ebtn" data-edit="' + it.id + '" aria-label="Edit 編輯：' + esc(it.zh) + '">' + ic('edit', 16) + '<span>Edit 編輯</span></button>' +
+          '<button class="tl-ebtn danger" data-del="' + it.id + '" aria-label="Delete 刪除：' + esc(it.zh) + '">' + ic('trash', 16) + '<span>Delete 刪除</span></button>' +
+        '</div>' : '') +
       '</article></li>';
+  }
+
+  function planSection(day, ns) {
+    var p = App.dayProgress(day), items = App.dayItems(day), custom = App.isCustomized(day);
+    return '<section class="section plan' + (editing ? ' is-editing' : '') + '"><div class="section-title"><h2>Today\'s Plan <span class="zh-sub">今日行程</span></h2>' +
+        '<span class="plan-meta"><span class="tiny muted">' + p.done + ' / ' + p.total + ' Done 完成</span>' +
+        '<button class="btn btn-sm' + (editing ? ' btn-primary' : '') + '" data-editmode aria-pressed="' + editing + '">' + ic(editing ? 'check' : 'edit', 14) + (editing ? 'Finish 完成' : 'Edit 編輯') + '</button></span></div>' +
+      (editing ? '<p class="tiny muted edit-hint">' + bi('可以新增、刪除、上下移動或修改卡片。只存在這支手機，不會影響其他人。', 'Add, delete, move or edit stops. Saved on this phone only.') + '</p>' : '') +
+      (items.length ? '<ol class="timeline">' + items.map(function (it, i) { return item(it, i, ns, day, items.length); }).join('') + '</ol>'
+        : '<div class="empty">No stops yet 還沒有行程</div>') +
+      (editing ? '<div class="plan-actions"><button class="btn btn-soft btn-block add-stop" data-add>' + ic('plus', 16) + 'Add a stop 新增行程</button>' +
+        (custom ? '<button class="btn btn-sm btn-danger" data-reset>' + ic('refresh', 14) + 'Reset this day 還原原本行程</button>' : '') + '</div>' : '') +
+    '</section>';
+  }
+
+  function stopForm(day, it) {
+    var isNew = !it;
+    U.form({
+      title: isNew ? 'Add a stop 新增行程' : 'Edit stop 編輯行程',
+      fields: [
+        { name: 'time', label: 'Time 時間（可空白）', type: 'time', value: it ? it.time : '' },
+        { name: 'zh', label: 'Name 名稱（中文）', required: true, value: it ? it.zh : '', placeholder: '例如：洽圖洽週末市集' },
+        { name: 'en', label: 'English name 英文名稱', value: it ? it.en : '', placeholder: 'e.g. Chatuchak Weekend Market' },
+        { name: 'place', label: 'Place for Google Maps 地圖搜尋地點', value: it ? App.placeQuery(it) : '', placeholder: 'e.g. Chatuchak Market Bangkok', help: '填了才會出現 Map 按鈕 · Fill in to show a Map button' },
+        { name: 'note', label: 'Note 備註', type: 'textarea', rows: 2, value: it ? it.note : '' }
+      ],
+      submitLabel: isNew ? 'Add 新增' : 'Save 儲存',
+      onSave: function (v) {
+        if (isNew) { App.addItem(day, v); U.toast('Added 已新增'); }
+        else { App.editItem(day, it.id, v); U.toast('Saved 已儲存'); }
+        App.rerender();
+      },
+      onDelete: isNew ? null : function () { App.removeItem(day, it.id); U.toast('Deleted 已刪除'); App.rerender(); },
+      deleteConfirm: 'Delete this stop? 確定要刪除這個行程嗎？'
+    });
   }
 
   function legsHtml(f) {
@@ -123,11 +166,9 @@
 
   App.register('home', {
     render: function () {
-      var sel = App.selectedDay(), day = T.days[sel], ns = App.nextStop(day), p = App.dayProgress(day);
+      var sel = App.selectedDay(), day = T.days[sel], ns = App.nextStop(day);
       return dayHead(day) + dateStrip(sel) + travelInfo() + tdacCard(day) +
-        nextStopCard(day) +
-        '<section class="section"><div class="section-title"><h2>Today\'s Plan <span class="zh-sub">今日行程</span></h2><span class="tiny muted">' + p.done + ' / ' + p.total + ' Done 完成</span></div>' +
-          '<ol class="timeline">' + day.itinerary.map(function (it, i) { return item(it, i, ns, day); }).join('') + '</ol></section>' +
+        nextStopCard(day) + planSection(day, ns) +
         flightCard(day) + stayCard(day);
     },
     bind: function (root) {
@@ -143,6 +184,20 @@
           App.rerender();
         }
         else if (b.dataset.hphoto !== undefined) showHotelPhoto(Number(b.dataset.hphoto));
+        else if (b.hasAttribute('data-editmode')) { editing = !editing; App.rerender(); }
+        else if (b.dataset.move) { App.moveItem(T.days[App.selectedDay()], b.dataset.id, Number(b.dataset.move)); App.rerender(); }
+        else if (b.dataset.edit) {
+          var d1 = T.days[App.selectedDay()], found = App.dayItems(d1).filter(function (x) { return x.id === b.dataset.edit; })[0];
+          if (found) stopForm(d1, found);
+        }
+        else if (b.dataset.del) {
+          var d2 = T.days[App.selectedDay()], it2 = App.dayItems(d2).filter(function (x) { return x.id === b.dataset.del; })[0];
+          if (it2 && confirm('Delete「' + it2.zh + '」? 確定要刪除這個行程嗎？')) { App.removeItem(d2, it2.id); U.toast('Deleted 已刪除'); App.rerender(); }
+        }
+        else if (b.hasAttribute('data-add')) stopForm(T.days[App.selectedDay()], null);
+        else if (b.hasAttribute('data-reset')) {
+          if (confirm('Reset this day to the original plan? Your added stops will be removed. 確定要還原這天的原本行程嗎？自己新增的卡片會被刪除。')) { App.resetDay(T.days[App.selectedDay()]); U.toast('Reset 已還原'); App.rerender(); }
+        }
         else if (b.hasAttribute('data-info')) { S.set('home.infoOpen', !S.get('home.infoOpen', false)); App.rerender(); }
       });
     }

@@ -69,13 +69,82 @@ window.App = (function () {
   /* ---------- 行程完成狀態 ---------- */
   function isDone(id) { return !!S.get('done', {})[id]; }
   function toggleDone(id) { return S.update('done', {}, function (d) { d[id] = !d[id]; if (!d[id]) delete d[id]; })[id]; }
+  /* ---------- 自訂今日行程（新增／刪除／排序／編輯，只存在這支手機）----------
+     itin[日期] = { order:[id...], hidden:{id:true}, edits:{id:{...}}, custom:[{id,time,zh,en,note,place}] }
+     data.js 的原始行程不會被改；之後 data.js 更新，新增的項目會自動出現 */
+  function itinAll() { return S.get('itin', {}); }
+  function itinOf(date) { var c = itinAll()[date] || {}; return { order: c.order || [], hidden: c.hidden || {}, edits: c.edits || {}, custom: c.custom || [] }; }
+  function saveItin(date, fn) {
+    S.update('itin', {}, function (all) {
+      var c = itinOf(date); fn(c);
+      if (!c.order.length && !c.custom.length && !Object.keys(c.hidden).length && !Object.keys(c.edits).length) delete all[date];
+      else all[date] = c;
+    });
+  }
+  function dayItems(day) {
+    var c = itinOf(day.date);
+    var list = day.itinerary.filter(function (it) { return !c.hidden[it.id]; }).map(function (it) {
+      var e = c.edits[it.id]; if (!e) return it;
+      var o = {}; Object.keys(it).forEach(function (k) { o[k] = it[k]; }); Object.keys(e).forEach(function (k) { o[k] = e[k]; }); o.edited = true; return o;
+    }).concat(c.custom.map(function (x) { var o = {}; Object.keys(x).forEach(function (k) { o[k] = x[k]; }); o.custom = true; return o; }));
+    if (!c.order.length) return list;
+    var pos = {}; c.order.forEach(function (id, i) { pos[id] = i; });
+    // 沒排過序的（例如 data.js 之後新增的）維持在原本相對位置
+    return list.map(function (it, i) { return { it: it, k: pos[it.id] !== undefined ? pos[it.id] : (i - 0.5) }; })
+      .sort(function (a, b) { return a.k - b.k; }).map(function (x) { return x.it; });
+  }
+  function isCustomized(day) { var c = itinAll()[day.date]; return !!c; }
+  function moveItem(day, id, dir) {
+    var ids = dayItems(day).map(function (x) { return x.id; }), i = ids.indexOf(id), j = i + dir;
+    if (i < 0 || j < 0 || j >= ids.length) return false;
+    ids[i] = ids[j]; ids[j] = id;
+    saveItin(day.date, function (c) { c.order = ids; });
+    return true;
+  }
+  function removeItem(day, id) {
+    saveItin(day.date, function (c) {
+      var n = c.custom.length;
+      c.custom = c.custom.filter(function (x) { return x.id !== id; });
+      if (c.custom.length === n) { c.hidden[id] = true; delete c.edits[id]; }
+      c.order = c.order.filter(function (x) { return x !== id; });
+    });
+    S.update('done', {}, function (d) { delete d[id]; });
+  }
+  // 新增：有時間就依時間插到適當位置，沒時間放最後
+  function addItem(day, data) {
+    var item = { id: S.uid('c'), time: data.time || '', type: 'free', zh: data.zh, en: data.en || '', note: data.note || '', place: data.place || '' };
+    var ids = dayItems(day).map(function (x) { return x.id; }), items = dayItems(day), at = ids.length, t = U.toMinutes(item.time);
+    if (t !== null) {   // 插在第一個時間比它晚的行程前面
+      for (var i = 0; i < items.length; i++) { var m = U.toMinutes(items[i].time); if (m !== null && m > t) { at = i; break; } }
+    }
+    ids.splice(at, 0, item.id);
+    saveItin(day.date, function (c) { c.custom.push(item); c.order = ids; });
+    return item;
+  }
+  function editItem(day, id, data) {
+    saveItin(day.date, function (c) {
+      var cu = c.custom.filter(function (x) { return x.id === id; })[0];
+      if (cu) { cu.time = data.time; cu.zh = data.zh; cu.en = data.en; cu.note = data.note; cu.place = data.place; return; }
+      var orig = day.itinerary.filter(function (x) { return x.id === id; })[0] || {}, e = {};
+      ['time', 'zh', 'en', 'note'].forEach(function (k) { if ((orig[k] || '') !== data[k]) e[k] = data[k]; });
+      if ((orig.note || '') !== data.note) e.noteEn = '';   // 改了中文備註，舊的英文備註就不顯示
+      if (data.place !== placeQuery(orig)) e.place = data.place;
+      if (Object.keys(e).length) c.edits[id] = e; else delete c.edits[id];
+    });
+  }
+  function resetDay(day) {
+    var c = itinOf(day.date);
+    S.update('done', {}, function (d) { c.custom.forEach(function (x) { delete d[x.id]; }); });
+    S.update('itin', {}, function (all) { delete all[day.date]; });
+  }
+
   function dayProgress(day) {
-    var n = day.itinerary.length, done = day.itinerary.filter(function (it) { return isDone(it.id); }).length;
+    var items = dayItems(day), n = items.length, done = items.filter(function (it) { return isDone(it.id); }).length;
     return { done: done, total: n, complete: n > 0 && done === n };
   }
   // 下一站：今天 → 第一個還沒按完成的；其他天 → 當日第一站
   function nextStop(day) {
-    var items = day.itinerary;
+    var items = dayItems(day);
     if (!items.length) return null;
     if (!isToday(day)) return { item: items[0], index: 0, label: 'First stop 當日第一站', late: false };
     for (var i = 0; i < items.length; i++) {
@@ -225,6 +294,7 @@ window.App = (function () {
     register: register, start: start, rerender: rerender, go: go,
     selectedDay: selectedDay, selectDay: selectDay, isToday: isToday, tripStatus: tripStatus, dayIndexByDate: dayIndexByDate, daysUntilStart: daysUntilStart,
     isDone: isDone, toggleDone: toggleDone, dayProgress: dayProgress, nextStop: nextStop,
+    dayItems: dayItems, isCustomized: isCustomized, moveItem: moveItem, removeItem: removeItem, addItem: addItem, editItem: editItem, resetDay: resetDay,
     placeQuery: placeQuery, mapUrl: mapUrl, navUrl: navUrl,
     priv: priv, setPriv: setPriv, weather: weather, fetchWeather: fetchWeather,
     fx: fx, fetchRate: fetchRate, stampOn: stampOn, fmtTime: fmtTime

@@ -164,6 +164,20 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .tl-name { font-size: 15px; font-weight: 700; line-height: 1.4; }
 .tl-en { font-size: 12px; color: var(--muted); }
 .tl-note { margin: 6px 0 0; font-size: 13px; color: var(--plum); }
+/* 今日行程：編輯模式 */
+.plan-meta { display: inline-flex; align-items: center; gap: 8px; }
+.edit-hint { margin: -4px 0 10px; }
+.added-pill { margin-top: 6px; font-size: 11px; padding: 1px 8px; }
+.is-editing .tl-card { border-style: dashed; border-color: var(--line-2); }
+.tl-edit { display: grid; grid-template-columns: 1fr 1fr 1.4fr 1.4fr; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.tl-ebtn { min-height: 44px; border: 1px solid var(--line); border-radius: 12px; background: var(--ivory); color: var(--purple); font-size: 11px; line-height: 1.2;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; white-space: nowrap; }
+.tl-ebtn:active { transform: scale(.96); }
+.tl-ebtn[disabled] { opacity: .35; }
+.tl-ebtn.danger { color: #9B2C4E; border-color: #E7B9C9; }
+.icon.flip { transform: rotate(180deg); }
+.plan-actions { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 4px; }
+.add-stop { border: 1.5px dashed var(--pink); min-height: 48px; }
 .tl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
 .lock-chip { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 0 11px; border-radius: 999px; border: 1px dashed var(--line-2); background: var(--ivory); color: var(--purple); font-size: 12px; }
 .lock-chip.filled { border-style: solid; background: var(--lavender); font-weight: 700; letter-spacing: .02em; }
