@@ -235,6 +235,30 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .go-start .icon { color: var(--purple); margin-top: 2px; }
 .go-start b { color: var(--purple); }
 .stack { display: flex; flex-direction: column; gap: 10px; }
+/* Explore 小卡：一排兩張 */
+.mini-hint { margin: 0 var(--pad) 8px; font-size: 12px; color: var(--muted); }
+.mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mini-card { position: relative; background: var(--white); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; }
+.mini-open { flex: 1; display: flex; flex-direction: column; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: var(--plum); cursor: pointer; }
+.mini-open:active { opacity: .85; }
+.mini-photo { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; background: linear-gradient(135deg, var(--lavender), var(--soft-pink)); overflow: hidden; }
+.mini-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mini-photo.empty-photo { display: flex; align-items: center; justify-content: center; }
+.mini-photo.empty-photo::after { content: 'BANGKOK'; font-family: var(--display); font-size: 15px; letter-spacing: .2em; color: rgba(106, 29, 83, .28); }
+.mini-note { position: absolute; left: 7px; bottom: 7px; background: rgba(255, 249, 240, .9); color: var(--purple); font-size: 9.5px; font-weight: 600; padding: 2px 7px; border-radius: 999px; }
+.mini-visited { position: absolute; left: 7px; top: 7px; display: inline-flex; align-items: center; gap: 3px; background: var(--purple); color: #fff; font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 999px; }
+.mini-body { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px 12px; min-width: 0; }
+.mini-body .cat { font-size: 9.5px; letter-spacing: .12em; color: var(--pink-ink); font-weight: 700; }
+.mini-body .name { font-family: var(--display); font-size: 15px; font-weight: 600; line-height: 1.25; color: var(--purple); overflow-wrap: anywhere; }
+.mini-body .zh { font-size: 12px; font-weight: 500; line-height: 1.35; }
+.mini-route { display: flex; gap: 4px; align-items: flex-start; margin-top: 4px; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.mini-route .icon { flex: none; margin-top: 2px; color: var(--pink); }
+.mini-route span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.mini-fav { position: absolute; top: 6px; right: 6px; width: 34px; height: 34px; background: rgba(255, 255, 255, .92); box-shadow: 0 1px 4px rgba(60, 20, 50, .18); }
+.mini-card.is-visited .mini-photo img { filter: saturate(.75); }
+.place-detail { margin: 0 calc(var(--pad) * -1); }
+.place-detail .place-body { padding: 14px var(--pad) 4px; }
+@media (min-width: 640px) { .mini-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* ---------- Transit ---------- */
 .station-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
