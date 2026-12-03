@@ -409,6 +409,19 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 /* ---------- 到機場卡片 ---------- */
 .tl-item.is-airport .tl-card { background: var(--butter); border-color: #F3DE86; }
 .tl-item.is-airport .tl-note { border-top-color: #EAD27A; }
+/* 行程卡：可展開的行程說明 */
+.tl-guide { margin: 8px 0 0; border-top: 1px dashed var(--line); }
+.tl-guide > summary { list-style: none; display: flex; align-items: center; gap: 6px; min-height: 40px; cursor: pointer; color: var(--purple); font-size: 13.5px; font-weight: 600; }
+.tl-guide > summary::-webkit-details-marker { display: none; }
+.tl-guide > summary span { flex: 1; }
+.tl-guide > summary .icon:last-child { color: var(--pink); transition: transform .2s; }
+.tl-guide[open] > summary .icon:last-child { transform: rotate(180deg); }
+.tl-guide .g-sec { margin: 0 0 10px; }
+.tl-guide .g-sec.warn { background: #FFF6E0; border: 1px solid #EAD27A; border-radius: 12px; padding: 8px 10px; }
+.tl-guide .g-title { display: block; color: var(--purple); font-size: 13px; margin: 0 0 4px; }
+.tl-guide ul { margin: 0; padding-left: 18px; }
+.tl-guide li { margin: 0 0 5px; font-size: 13.5px; color: var(--plum); }
+.tl-guide li .bi-en { font-size: 13px; }
 .air-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--pink-ink); margin-bottom: 2px; }
 .airport-time { display: flex; gap: 10px; align-items: flex-start; background: var(--butter); border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; color: var(--purple); }
 .airport-time .icon { margin-top: 3px; flex: none; }
