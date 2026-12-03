@@ -140,7 +140,8 @@ window.TRIP = {
 
   contacts: {
     reception: 'IC232TH@jwevent.org',      // 接待委員會
-    dmCallCenter: ''                         // DM 聯絡中心：官方公布後填上電話
+    dmCallCenter: '+66 2 821 6634',         // 大會客服中心（Convention Call Center），24 小時
+    dmCallCenterHours: { zh: '24 小時服務：12/4 早上 6:00 – 12/20 午夜', en: '24 hours a day: Dec 4, 6:00 AM – Dec 20, midnight' }
   },
 
   /* ---------- 每日行程 ----------
@@ -186,7 +187,30 @@ window.TRIP = {
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
         { id: 'd4-1', time: '07:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'KAN-9-MPK-1', place: 'hotel' },
-        { id: 'd4-2', time: '', type: 'event', en: 'Day trip', zh: '北碧府一日行程', note: '', noteEn: '' },
+        { id: 'd4-2', time: '', type: 'event', en: 'Day trip', zh: '北碧府一日行程',
+          note: '桂河大橋 → Mallika City（午餐泰式自助餐）→ 泰服體驗（自由參加）。整天沒有冷氣，做好防曬。',
+          noteEn: 'River Kwai Bridge → Mallika City (Thai buffet lunch) → Thai costume (optional). No air-conditioning all day, so protect yourself from the sun.',
+          guide: [
+            { zh: '行程重點', en: 'Highlights', items: [
+              ['① 桂河大橋：參觀有歷史的鐵橋。戶外露天，走路量中等。', '① Bridge on the River Kwai: visit the historic bridge. Open-air, moderate walking.'],
+              ['② Mallika City R.E. 124：傳統暹羅小鎮，有古老房屋、商店和文化活動。走滿多路，有木頭地板、地面不平；很多地方有屋頂和樹蔭。', '② Mallika City R.E. 124: a traditional Siamese town with old houses, shops and cultural activities. A fair amount of walking on wooden floors and uneven ground; many areas have roofs and trees for shade.'],
+              ['③ 泰國傳統服飾體驗（自由參加）：自己選衣服和顏色，換裝約 30 分鐘，人多時會分組。換好後置物櫃鑰匙要收好。', '③ Thai traditional costume (optional): choose your outfit and color; changing takes about 30 minutes. Groups may be split if busy. Keep your locker key safe.'],
+              ['④ 午餐：Mallika City 泰式自助餐。', '④ Lunch: Thai buffet at Mallika City.']
+            ] },
+            { zh: '安全注意', en: 'Safety', warn: true, items: [
+              ['整趟行程沒有任何冷氣區域，做好防曬、多喝水。', 'There is no air-conditioned area on this trip. Protect yourself from the sun and drink water.'],
+              ['桂河大橋是還在使用的鐵路：小心枕木間的空隙和螺栓。聽到火車警示聲，立刻走到安全平台、站在紅線後面。', 'The bridge is an active railway. Watch your step between the wooden ties and bolts. If you hear a train warning, move to a safety platform right away and stand behind the red line.'],
+              ['東西掉進河裡就找不回來了，手機和隨身物品要拿好。', 'Anything dropped into the river is lost, so hold on to your phone and belongings.'],
+              ['Mallika City 的觀景塔不可以爬：樓梯又陡又窄。', 'Do not climb the observation tower at Mallika City. The stairs are steep and narrow.']
+            ] },
+            { zh: '集合與購物', en: 'Meeting points & shopping', items: [
+              ['記住車號、車子顏色和座位；集合時間前 5 分鐘回到集合點，上車前會點名。', 'Remember your bus number, bus color and seat. Be back at the meeting point 5 minutes early; heads are counted before boarding.'],
+              ['有些紀念品和宗教或暴力主題（武器、軍事）有關，不確定就先問小組協助員（Group Helper）。', 'Some souvenirs relate to religion or violent themes (weapons, military). If unsure, ask your Group Helper first.']
+            ] },
+            { zh: '穿著與攜帶', en: 'Wear & bring', items: [
+              ['好走的鞋、輕薄透氣的衣服、帽子、太陽眼鏡、雨傘、飲用水。服裝端莊；要換泰服的人穿好穿脫的衣服。', 'Comfortable walking shoes, light breathable clothes, a hat, sunglasses, an umbrella and water. Dress modestly; wear easy-to-change clothes if you join the costume activity.']
+            ] }
+          ] },
         { id: 'd4-3', time: '16:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：北碧府', noteEn: 'From: Kanchanaburi' },
         { id: 'd4-3-arr', time: '18:59', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
@@ -232,8 +256,28 @@ window.TRIP = {
     { day: 10, date: '2026-12-15', wd: 'Tue', weekday: '週二', en: 'Damnoen Saduak', official: 'Damnoen Saduak: Thailand’s Vibrant Floating Markets', zh: '丹嫩沙朵：泰國最熱鬧的水上市場', stamp: '水上市場', stampEn: 'Floating Market',
       itinerary: [
         { id: 'd10-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'DMS-15-MPK-1', place: 'hotel' },
-        { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場', note: '', noteEn: '' },
+        { id: 'd10-1b', time: '08:30', type: 'bus', en: 'Rest stop · Mae Klong', zh: '休息站（美功 Mae Klong）', note: '大約時間。可以上廁所、買點東西。', noteEn: 'Approximate time. Restroom and snacks.' },
+        { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場',
+          note: '水上市場（步行組或乘船組）→ 購物自由時間 → Kwan Damnoen 午餐（泰式自助餐，有冷氣）。',
+          noteEn: 'Floating market (walking or boat group) → shopping & free time → lunch at Kwan Damnoen (Thai buffet, air-conditioned).',
+          guide: [
+            { zh: '行程重點', en: 'Highlights', items: [
+              ['① 水上市場分兩組，看你的車號：6、7 號車是步行組（A 組），在市場周圍走走、拍照，走路量中等；8、9、10 號車是乘船組（B 組），搭手划船從水上逛市場，船上有遮陽傘。', '① The floating market has two groups; check your bus number. Buses 6 & 7 (Group A) walk around the market — moderate walking. Buses 8, 9 & 10 (Group B) see the market from a rowing boat with a sun umbrella.'],
+              ['② 購物與自由時間：自己逛、拍照、買東西，記得集合地點和回程時間。', '② Shopping & free time: explore, take photos and shop at your own pace. Remember the meeting point and return time.'],
+              ['③ 午餐：Kwan Damnoen 泰式自助餐（有冷氣）。', '③ Lunch: Thai buffet at Kwan Damnoen (air-conditioned).']
+            ] },
+            { zh: '安全注意', en: 'Safety', warn: true, items: [
+              ['步行組：步道可能不平，有台階和高低差；人多的地方要小心。', 'Walking group: paths can be uneven, with steps and different levels. Be careful in crowds.'],
+              ['乘船組：船移動或靠岸時小心手指被夾到，不要把手放在船身外緣。上下船聽從指示。', 'Boat group: watch your fingers when the boat moves or docks, and keep your hands off the outside edge of the boat. Follow the boarding instructions.'],
+              ['在船上或水邊，手機和貴重物品要拿好。', 'Hold on to your phone and valuables on the boat or near the water.'],
+              ['有些紀念品和宗教或暴力主題（武器、軍事）有關，不確定就先問小組協助員（Group Helper）。', 'Some souvenirs relate to religion or violent themes (weapons, military). If unsure, ask your Group Helper first.']
+            ] },
+            { zh: '穿著與攜帶', en: 'Wear & bring', items: [
+              ['好走的鞋、輕薄透氣的衣服、帽子、太陽眼鏡、雨傘、飲用水。大多在戶外，部分有遮蔭。', 'Comfortable walking shoes, light breathable clothes, a hat, sunglasses, an umbrella and water. Mostly outdoors, with some shade.']
+            ] }
+          ] },
         { id: 'd10-3', time: '14:15', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：丹嫩沙朵水上市場', noteEn: 'From: Damnoen Saduak Floating Market' },
+        { id: 'd10-3b', time: '15:00', type: 'bus', en: 'Rest stop · gas station', zh: '休息站（加油站）', note: '大約時間。可以上廁所、買點東西。', noteEn: 'Approximate time. Restroom and snacks.' },
         { id: 'd10-3-arr', time: '17:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '晚上整理行李。明天 07:30 出發去機場。', noteEn: 'Pack your bags tonight. We leave for the airport at 7:30 AM tomorrow.' }
       ] },
     { day: 11, date: '2026-12-16', wd: 'Wed', weekday: '週三', en: 'Departure', zh: '收拾行李，回家', stamp: '回家', stampEn: 'Home',
@@ -274,6 +318,9 @@ window.TRIP = {
       { en: 'Shopping', zh: '購買珠寶前想一想',
         body: '彩色珠串手環、幸運石、吉祥石、九寶戒指等，在泰國常被當作護身符。不確定時可以問當地志願人員；手工織品、藝術品、當地零食都是好選擇。',
         bodyEn: 'Colorful bead bracelets, lucky stones, auspicious stones and nine-gem (noppakau) rings are often worn as charms in Thailand. If you are not sure, ask the local volunteers. Handmade textiles, artwork and local snacks are great choices.' },
+      { en: 'Tipping', zh: '小費怎麼給',
+        body: '在泰國給小費不是必要的，但對方會很感謝。餐廳帳單已含服務費就不用另外給；路邊攤一般不用給。搭計程車可以把車資湊整數（例如 92 泰銖付 100），說「ทิปให้คุณค่ะ／ครับ」（tip hai khun kha／khrap，這是給你的小費）。參加大城、北碧、丹嫩沙朵等團體行程，可以給導遊一點小費，他們很多收入靠小費；也可以謝謝幫忙的司機。飯店房務、行李員，或幫忙拍照、划船的人，給不給都自己決定。發自內心的一點心意，就能讓人感到溫暖。',
+        bodyEn: 'Tipping is optional in Thailand, but it is appreciated. If the bill already includes a service charge, no extra tip is needed. Street food vendors usually do not expect tips. In a taxi, you can round up the fare (for example, pay 100 baht for a 92-baht ride) and say “ทิปให้คุณค่ะ／ครับ” (tip hai khun kha／khrap, “this is for you”). On tours like Ayutthaya, Kanchanaburi or Damnoen Saduak, consider a small tip for your guide, since many guides rely on tips; you can thank the bus driver too. For hotel housekeeping, porters, or someone who takes your photo or paddles your boat, it is up to you. A small, sincere gesture can mean a lot.' },
       { en: 'Dress code', zh: '服裝儀容',
         body: '導覽行程穿舒適的衣服和鞋子；部分景點（例如大城歷史公園）女性要穿長褲或裙子、不穿無袖。參觀伯特利不穿高跟鞋。天氣熱，選亞麻、棉質等透氣衣物，帶帽子或傘遮陽。',
         bodyEn: 'Wear comfortable clothes and shoes on tours. At some places, like Ayutthaya Historical Park, women should wear long pants or skirts, and no sleeveless tops. No high heels at Bethel. It is hot and humid, so choose light, breathable cotton or linen, and bring a hat or umbrella.' },
@@ -378,6 +425,7 @@ window.TRIP = {
     { th: 'สวัสดีค่ะ / ครับ', rom: 'sa-wat-dee kha / khrap', zh: '你好（女生說 kha、男生說 khrap）', en: 'Hello (women say kha, men say khrap)' },
     { th: 'ขอบคุณค่ะ / ครับ', rom: 'khop-khun kha / khrap', zh: '謝謝', en: 'Thank you' },
     { th: 'ไม่เป็นไร', rom: 'mai pen rai', zh: '沒關係', en: 'No problem / Never mind' },
+    { th: 'ทิปให้คุณค่ะ / ครับ', rom: 'tip hai khun kha / khrap', zh: '這是給你的小費', en: 'This tip is for you' },
     { th: 'เท่าไหร่', rom: 'tao-rai', zh: '多少錢？', en: 'How much?' },
     { th: 'ห้องน้ำอยู่ที่ไหน', rom: 'hong-nam yoo tee-nai', zh: '廁所在哪裡？', en: 'Where is the restroom?' },
     { th: 'ชื่อเล่นอะไร', rom: 'chue-len a-rai', zh: '你的綽號是什麼？', en: 'What’s your nickname?' }
