@@ -51,6 +51,16 @@
       '</div></section>';
   }
 
+  // 行程說明（data.js 的 guide）：點開才顯示，卡片平常保持精簡
+  function guide(it) {
+    if (!it.guide || !it.guide.length) return '';
+    return '<details class="tl-guide"><summary>' + ic('info', 14) + '<span>' + U.t('Tour guide 行程說明') + '</span>' + ic('chevron', 16) + '</summary>' +
+      it.guide.map(function (g) {
+        return '<div class="g-sec' + (g.warn ? ' warn' : '') + '"><b class="g-title">' + esc(U.L(g.zh, g.en)) + '</b><ul>' +
+          g.items.map(function (x) { return '<li>' + bi(x[0], x[1]) + '</li>'; }).join('') + '</ul></div>';
+      }).join('') + '</details>';
+  }
+
   function item(it, i, ns, day, total) {
     var done = App.isDone(it.id), isNext = ns && ns.item && ns.item.id === it.id && App.isToday(day);
     var code = it.code || '', map = App.mapUrl(it);
@@ -62,6 +72,7 @@
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? U.t('Undo 取消完成：') : U.t('Mark done 標記完成：')) + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
         (it.custom ? '<span class="pill lav added-pill">' + ic('plus', 12) + U.t('Added 自己加的') + '</span>' : (it.edited ? '<span class="pill lav added-pill">' + ic('edit', 12) + U.t('Edited 已修改') + '</span>' : '')) +
         ((has(it.note) || has(it.noteEn)) ? '<div class="tl-note">' + bi(it.note, it.noteEn) + '</div>' : '') +
+        guide(it) +
         ((code || it.tbd || it.suggest || map || it.link) ? '<div class="tl-foot">' +
           (code ? '<span class="lock-chip filled">' + ic('bus', 13) + U.t('Group code 團體代碼') + ' ' + esc(code) + '</span>' : '') +
           (it.suggest ? '<span class="pill yellow">' + U.t('Suggested time 建議時間') + '</span>' : '') +

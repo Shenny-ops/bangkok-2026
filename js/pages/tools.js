@@ -199,9 +199,11 @@
         '<a class="call" href="tel:191"><b>191</b><span>' + U.t('Police 警察') + '</span></a>' +
         '<a class="call" href="tel:199"><b>199</b><span>' + U.t('Fire 消防') + '</span></a>' +
         '<a class="call" href="tel:' + esc(H.phone.replace(/\s/g, '')) + '"><b style="font-size:15px">' + esc(H.phone) + '</b><span>' + U.t('Mövenpick Hotel 飯店') + '</span></a>' +
-        (dm ? '<a class="call" href="tel:' + esc(dm.replace(/\s/g, '')) + '"><b style="font-size:15px">' + esc(dm) + '</b><span>' + U.t('DM Call Center 聯絡中心') + '</span></a>'
-            : '<div class="call tbd-box"><b style="font-size:15px">' + U.t('TBA 待公布') + '</b><span>' + U.t('DM Call Center 聯絡中心') + '</span></div>') +
+        (dm ? '<a class="call" href="tel:' + esc(dm.replace(/\s/g, '')) + '"><b style="font-size:15px">' + esc(dm) + '</b><span>' + U.t('Convention Call Center 大會客服中心') + '</span></a>'
+            : '<div class="call tbd-box"><b style="font-size:15px">' + U.t('TBA 待公布') + '</b><span>' + U.t('Convention Call Center 大會客服中心') + '</span></div>') +
       '</div>' +
+      (dm ? '<div class="section"><article class="card card-pad small">' + bi(T.contacts.dmCallCenterHours.zh + '。有問題直接打電話，不用寄 email 等回覆；志工會幫你回答問題、聯絡需要的協助。歡迎包裡也有這支號碼。',
+        T.contacts.dmCallCenterHours.en + '. Just call — no need to email and wait. A volunteer will answer your questions and connect you with help. The number is also in your Welcome Package.') + '</article></div>' : '') +
       '<div class="section"><a class="btn btn-primary btn-block" href="mailto:' + esc(T.contacts.reception) + '">' + ic('mail', 16) + U.t('Reception 接待委員會') + ' ' + esc(T.contacts.reception) + '</a></div>' +
       '<div class="section"><article class="card card-pad small"><span class="bi">' + (U.isEn() ? '<span class="bi-en" lang="en">Fill in your insurance and DPA card details in <a href="#/tools/bookings">My Bookings</a> first. Even on a green light, make sure cars have stopped before you cross.</span>' : '<span class="bi-zh">保險資料、DPA 卡請先在 <a href="#/tools/bookings">My Bookings</a> 填好。過馬路即使綠燈也要先確認車輛停下來。</span>') + '</span></article></div>';
   }
