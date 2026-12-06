@@ -317,7 +317,13 @@ h1, h2, h3 { margin: 0; color: var(--purple); line-height: 1.25; }
 .call b { font-family: var(--display); font-size: 20px; }
 .call span { font-size: 12px; color: var(--plum); }
 .call.tbd-box { background: var(--butter); border-color: var(--butter); }
-.phrase { padding: 10px 0; border-bottom: 1px solid var(--lavender); }
+.phrase { padding: 10px 0; border-bottom: 1px solid var(--lavender); display: flex; align-items: center; gap: 10px; }
+.phrase-text { flex: 1; min-width: 0; }
+.say-group { display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }
+.say-btn { width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--lavender); background: #fff; color: var(--purple); display: inline-flex; align-items: center; justify-content: center; gap: 4px; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.say-btn.say-pill { width: auto; height: 36px; padding: 0 12px 0 10px; border-radius: 18px; font-size: 13px; font-weight: 700; }
+.say-btn:active { transform: scale(.94); }
+.say-btn.playing { background: var(--purple); border-color: var(--purple); color: #fff; }
 .phrase:last-child { border-bottom: 0; }
 .phrase .th { font-size: 18px; color: var(--purple); font-weight: 700; }
 .phrase .rom { font-size: 13px; color: var(--pink-ink); }

@@ -212,8 +212,46 @@
   function phrases() {
     return head('Thai Phrases', 'Women end with kha, men with khrap<br>泰語小抄（女生句尾說 kha、男生說 khrap）') +
       '<div class="section"><article class="card card-pad" style="padding-top:2px;padding-bottom:2px">' + T.phrases.map(function (p) {
-        return '<div class="phrase"><div class="th" lang="th">' + esc(p.th) + '</div><div class="rom">' + esc(p.rom) + '</div><div class="small">' + bi(p.zh, p.en) + '</div></div>';
-      }).join('') + '</article></div>';
+        return '<div class="phrase"><div class="phrase-text"><div class="th" lang="th">' + esc(p.th) + '</div><div class="rom">' + esc(p.rom) + '</div><div class="small">' + bi(p.zh, p.en) + '</div></div>' + sayBtns(p.th) + '</div>';
+      }).join('') + '</article></div>' +
+      '<p class="tiny muted" style="text-align:center;margin:4px 16px 0">' + esc(U.L('按 🔊 播放泰語發音（用手機內建的語音）', 'Tap 🔊 to hear it in Thai (uses your phone’s built-in voice)')) + '</p>';
+  }
+
+  // 「สวัสดีค่ะ / ครับ」拆成女生版、男生版兩個按鈕；其他句子一個按鈕
+  function sayBtns(th) {
+    var parts = String(th).split(' / ');
+    if (parts.length === 2 && /ค่ะ$/.test(parts[0])) {
+      var female = parts[0], male = parts[0].replace(/ค่ะ$/, 'ครับ');
+      return '<div class="say-group">' +
+        '<button type="button" class="say-btn say-pill" data-say="' + esc(female) + '" aria-label="' + esc(U.t('Play (women, kha) 播放（女生 kha）')) + '">' + ic('speaker', 16) + 'kha</button>' +
+        '<button type="button" class="say-btn say-pill" data-say="' + esc(male) + '" aria-label="' + esc(U.t('Play (men, khrap) 播放（男生 khrap）')) + '">' + ic('speaker', 16) + 'khrap</button></div>';
+    }
+    return '<div class="say-group"><button type="button" class="say-btn" data-say="' + esc(th) + '" aria-label="' + esc(U.t('Play 播放')) + '">' + ic('speaker', 18) + '</button></div>';
+  }
+
+  // 用手機內建的語音朗讀泰文（Web Speech API）
+  var synth = window.speechSynthesis;
+  function thaiVoice() {
+    if (!synth) return null;
+    var v = synth.getVoices();
+    return v.filter(function (x) { return /^th(-|_|$)/i.test(x.lang); })[0] || null;
+  }
+  if (synth && synth.addEventListener) synth.addEventListener('voiceschanged', thaiVoice);
+  function say(text, btn) {
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      U.toast(U.t('This browser can’t play audio — open in Safari or Chrome 這個瀏覽器不支援朗讀，請改用 Safari 或 Chrome 開啟'));
+      return;
+    }
+    var voices = synth.getVoices(), v = thaiVoice();
+    if (voices.length && !v) U.toast(U.t('No Thai voice on this phone — trying anyway 手機沒有泰語語音，仍嘗試播放'));
+    synth.cancel();
+    document.querySelectorAll('.say-btn.playing').forEach(function (x) { x.classList.remove('playing'); });
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'th-TH'; if (v) u.voice = v;
+    u.rate = 0.8;   // 稍慢，比較好跟著唸
+    btn.classList.add('playing');
+    u.onend = u.onerror = function () { btn.classList.remove('playing'); };
+    synth.speak(u);
   }
 
   /* ---------- 資料備份 ---------- */
@@ -252,6 +290,7 @@
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
         var d = b.dataset;
+        if (d.say) { say(d.say, b); return; }
         if (b.hasAttribute('data-swap')) { S.set('fx.dir', S.get('fx.dir', 'thb') === 'thb' ? 'twd' : 'thb'); App.rerender(); }
         else if (d.amt) { S.set('fx.amt', d.amt); App.rerender(); }
         else if (b.hasAttribute('data-fxrefresh')) {

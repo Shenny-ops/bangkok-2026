@@ -97,6 +97,7 @@ window.UI = (function () {
     headphones: '<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/>',
     baht: '<path d="M8 4v16M8 5h5a3 3 0 0 1 0 6H8h6a3.5 3.5 0 0 1 0 7H8M11 3v2M11 18v3"/>',
     chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
     swap: '<path d="M7 4v16M3 8l4-4 4 4M17 20V4M13 16l4 4 4-4"/>',
     mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
     up: '<path d="M6 15l6-6 6 6"/>'
