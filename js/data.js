@@ -36,7 +36,7 @@ window.TRIP = {
     ],
     // 填表時會用到的公開資料（飯店、航班）
     copy: [
-      { label: 'Flight 航班', value: 'CX751 (HKG → BKK) · 2026/12/06' },
+      { label: 'Flight 航班', value: 'CX701 (HKG → BKK) · 2026/12/06' },
       { label: 'Departure 離境', value: 'CX750 (BKK → HKG) · 2026/12/16' },
       { label: 'Hotel 飯店', value: 'Mövenpick Hotel Sukhumvit 15 Bangkok' },
       { label: 'Address 地址', value: '47 Sukhumvit Rd, Khwaeng Khlong Toei Nuea, Watthana, Bangkok 10110' }
@@ -48,12 +48,12 @@ window.TRIP = {
     baggage: '託運行李 每人 1 件 × 23 kg，香港轉機行李直掛',
     baggageEn: 'Checked bags: 1 × 23 kg per person, checked through to the destination (no pickup in Hong Kong)',
     outbound: {
-      date: '2026-12-06', label: 'Depart 去程', duration: '6h 55m',
+      date: '2026-12-06', label: 'Depart 去程', duration: '約 6h 20m',
       legs: [
-        { no: 'CX489', airline: 'Cathay Pacific', from: { code: 'TPE', name: '桃園機場 第一航廈', en: 'Taoyuan T1', time: '10:45' }, to: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '13:00' } },
-        { no: 'CX751', airline: 'Cathay Pacific', from: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '14:30' }, to: { code: 'BKK', name: '蘇凡納布機場', en: 'Suvarnabhumi', time: '16:40' } }
+        { no: 'CX489', airline: 'Cathay Pacific', from: { code: 'TPE', name: '桃園機場 第一航廈', en: 'Taoyuan T1', time: '12:40' }, to: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '約 14:55' } },
+        { no: 'CX701', airline: 'Cathay Pacific', from: { code: 'HKG', name: '香港機場 T1', en: 'Hong Kong T1', time: '16:00' }, to: { code: 'BKK', name: '蘇凡納布機場', en: 'Suvarnabhumi', time: '約 18:00' } }
       ],
-      transfer: '香港轉機 1h 30m（13:00 抵達 → 14:30 起飛）', transferEn: 'Connect in Hong Kong · 1h 30m (land 1:00 PM → depart 2:30 PM)'
+      transfer: '班機延後｜香港轉機約 1 小時，15:25 登機', transferEn: 'Delayed | ~1 hr to connect in Hong Kong, board 3:25 PM'
     },
     'return': {
       date: '2026-12-16', label: 'Return 回程', duration: '7h 35m',
@@ -155,13 +155,13 @@ window.TRIP = {
   days: [
     { day: 1, date: '2026-12-06', wd: 'Sun', weekday: '週日', en: 'Arrival Day', zh: '抵達曼谷', stamp: '抵達', stampEn: 'Arrival',
       itinerary: [
-        { id: 'd1-0', time: '08:15', type: 'airport', suggest: true, en: 'Arrive at Taoyuan Airport T1', zh: '抵達桃園機場 第一航廈',
+        { id: 'd1-0', time: '10:10', type: 'airport', suggest: true, en: 'Arrive at Taoyuan Airport T1', zh: '抵達桃園機場 第一航廈',
           note: '建議起飛前 2.5 小時到：報到、託運行李、安檢、出境都要時間。到國泰航空櫃台報到，行李直掛到曼谷。',
           noteEn: 'Please arrive about 2.5 hours before the flight. Check-in, bag drop, security and passport control all take time. Check in at the Cathay Pacific counter; bags go straight through to Bangkok.', place: 'TPE' },
-        { id: 'd1-1', time: '10:45', type: 'flight', en: 'TPE → HKG · CX489', zh: '桃園出發', note: '第一航廈。行李直掛到曼谷。', noteEn: 'Terminal 1. Bags are checked through to Bangkok.' },
-        { id: 'd1-2', time: '14:30', type: 'flight', en: 'HKG → BKK · CX751', zh: '香港轉機', note: '13:00 抵達香港，轉機 1h 30m。跟著「轉機 Transfer」指標走，不用入境、不用領行李。', noteEn: 'Land in Hong Kong at 1:00 PM. 1h 30m to change planes. Follow the “Transfer” signs; no immigration, no baggage pickup.',
+        { id: 'd1-1', time: '12:40', type: 'flight', en: 'TPE → HKG · CX489', zh: '桃園出發（班機延後）', note: '第一航廈，登機門 B7，12:10 開始登機。行李直掛到曼谷。', noteEn: 'Delayed. Terminal 1, Gate B7. Boarding starts at 12:10 PM. Bags are checked through to Bangkok.' },
+        { id: 'd1-2', time: '16:00', type: 'flight', en: 'HKG → BKK · CX701', zh: '香港轉機（改搭 CX701）', note: '約 14:55 抵達香港，15:25 開始登機，轉機時間較趕。跟著「轉機 Transfer」指標走，不用入境、不用領行李；看螢幕確認登機門。', noteEn: 'Changed to CX701. Land in Hong Kong around 2:55 PM; boarding starts at 3:25 PM, so the connection is tight. Follow the “Transfer” signs; no immigration, no baggage pickup. Check the screens for your gate.',
           link: { href: '#/transit/flights/transfer', en: 'How to transfer', zh: '怎麼轉機' } },
-        { id: 'd1-3', time: '16:40', type: 'flight', en: 'Arrive in Bangkok', zh: '抵達蘇凡納布機場',
+        { id: 'd1-3', time: '18:00', type: 'flight', en: 'Arrive in Bangkok (approx.)', zh: '抵達蘇凡納布機場（預計）',
           note: '電子入境卡 TDAC 要在抵達前 3 天內填好，入境時出示 QR Code。', noteEn: 'Fill in the TDAC arrival card within 3 days before arrival, and show the QR code at immigration.',
           link: { href: '#/tools/tdac', en: 'Arrival Card', zh: '入境卡怎麼填' }, place: 'BKK' },
         { id: 'd1-4', time: '', type: 'hotel', en: 'Airport → Hotel', zh: '機場前往飯店',
