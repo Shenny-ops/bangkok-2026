@@ -220,7 +220,7 @@ window.TRIP = {
         { id: 'd5-2', time: '', type: 'event', en: 'Field service', zh: '和泰國會眾一起傳道', note: '傳道後回王國聚會所吃簡單午餐、交流。帶傘遮陽，穿透氣的棉麻衣物。', noteEn: 'After the ministry, a simple lunch and fellowship at the Kingdom Hall. Bring an umbrella for the sun and wear light cotton or linen.' },
         { id: 'd5-3', time: '14:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：王國聚會所', noteEn: 'From: the Kingdom Hall' },
         { id: 'd5-3-arr', time: '15:15', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' },
-        { id: 'd5-4', time: '16:30', type: 'free', en: 'Thai massage', zh: '泰式按摩', note: '點 Map 看地點和路線。', noteEn: 'Tap Map for the location and directions.', place: 'https://maps.app.goo.gl/tE5cKXEjtRkTmS5s8' }
+        { id: 'd5-4', time: '16:30', type: 'free', en: 'Thai massage · Health Land Asoke', zh: '泰式按摩（Health Land 阿索克店）', note: 'เฮลท์แลนด์ อโศก。點 Map 看地點和路線。', noteEn: 'เฮลท์แลนด์ อโศก. Tap Map for the location and directions.', place: 'https://maps.app.goo.gl/tE5cKXEjtRkTmS5s8' }
       ] },
     { day: 6, date: '2026-12-11', wd: 'Fri', weekday: '週五', en: 'Convention · Day 1', official: 'International Convention—Your Spiritual Highlight in the Land of Smiles!', zh: '國際大會——在微笑之國的亮點！', stamp: '大會一', stampEn: 'Conv. 1',
       itinerary: [
