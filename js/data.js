@@ -178,7 +178,7 @@ window.TRIP = {
         { id: 'd2-3', time: '17:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：泰國伯特利', noteEn: 'From: Thailand Bethel' },
         { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day · Shopping', zh: '自由活動日：逛中央世界', stamp: '自由日', stampEn: 'Free Day',
+    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day · Shopping & Souvenirs', zh: '自由活動日：逛中央世界、買伴手禮', stamp: '自由日', stampEn: 'Free Day',
       itinerary: [
         { id: 'd3-b1', time: '', type: 'hotel', en: 'Breakfast at the hotel', zh: '飯店早餐（吃到 10:30）', note: '在 Lelawadee Restaurant，已含在房價。吃完回房間休息、整理一下，11:30 出發。', noteEn: 'At Lelawadee Restaurant, included in the room rate. After breakfast, rest in the room and get ready; leave at 11:30.', place: 'hotel' },
         { id: 'd3-b2', time: '11:30', type: 'bus', en: 'Hotel → centralwOrld', zh: '前往中央世界', note: '飯店免費嘟嘟車到 BTS Asoke → 搭 BTS 3 站到 Chit Lom → 走空橋（Skywalk）直接到 centralwOrld。全程約 25–30 分鐘。', noteEn: 'Free hotel tuk-tuk to BTS Asoke → BTS 3 stops to Chit Lom → walk the Skywalk straight into centralwOrld. About 25–30 minutes in total.',
@@ -194,7 +194,19 @@ window.TRIP = {
               ['Grab／計程車：在飯店門口上車，約 15–30 分鐘，看塞車情況。目的地輸入 centralwOrld。', 'Grab / taxi from the hotel entrance: about 15–30 minutes depending on traffic. Set the destination to centralwOrld.']
             ] }
           ] },
-        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' }
+        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
+        { id: 'd3-b4', time: '', type: 'free', en: 'Souvenirs · Big C Rajdamri', zh: '買伴手禮（Big C 大超市）', note: '就在 centralwOrld 對面，走天橋過去。泰國零食、果乾、泰式奶茶粉都在這裡一次買齊，價格也比商場便宜。建議逛完 centralwOrld 最後再買，才不用一路提著走。', noteEn: 'Right across from centralwOrld; cross on the footbridge. Thai snacks, dried fruit and Thai tea mix all in one place, and cheaper than the mall. Shop here last so you don’t have to carry bags all day.',
+          guide: [
+            { zh: '伴手禮清單', en: 'Souvenir ideas', items: [
+              ['芒果乾等果乾、泰式奶茶粉（手標牌）、海苔零食、蝦餅、咖哩醬包。', 'Dried mango and other dried fruit, Thai tea mix (ChaTraMue), seaweed snacks, prawn crackers, curry paste packs.'],
+              ['泰式香草鼻通棒（Ya Dom）、香氛小物：輕巧好送。', 'Thai herbal inhalers (Ya Dom) and small scented gifts: light and easy to give.'],
+              ['想買包包、布製小物，centralwOrld 裡有 NaRaYa。', 'For fabric bags and accessories, there is a NaRaYa store in centralwOrld.']
+            ] },
+            { zh: '小提醒', en: 'Tips', items: [
+              ['醬料、液體超過 100 ml 要放託運行李，不能帶上飛機。', 'Sauces and liquids over 100 ml must go in checked bags, not your carry-on.'],
+              ['東西太多、太重的話，回程改搭 Grab 比較輕鬆。', 'If you have a lot of bags, take a Grab back to the hotel.']
+            ] }
+          ], place: 'Big C Supercenter Rajdamri' }
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
