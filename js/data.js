@@ -178,11 +178,23 @@ window.TRIP = {
         { id: 'd2-3', time: '17:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：泰國伯特利', noteEn: 'From: Thailand Bethel' },
         { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
-    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day', zh: '自由活動日', stamp: '自由日', stampEn: 'Free Day',
+    { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day · Shopping', zh: '自由活動日：逛中央世界', stamp: '自由日', stampEn: 'Free Day',
       itinerary: [
-        { id: 'd3-2', time: '10:00', type: 'free', en: 'Mall time', zh: '逛商場（約 10 點開門）', note: '中午最熱，商場最涼快。地點可到 Explore 頁挑。', noteEn: 'Midday is the hottest, and malls are the coolest place to be. Pick a spot on the Explore page.' },
-        { id: 'd3-3', time: '', type: 'free', en: 'Thai massage', zh: '午後泰式按摩', note: '', noteEn: '' },
-        { id: 'd3-4', time: '', type: 'free', en: 'Night market', zh: '晚上逛夜市', note: '', noteEn: '' }
+        { id: 'd3-b1', time: '', type: 'hotel', en: 'Breakfast at the hotel', zh: '飯店早餐（吃到 10:30）', note: '在 Lelawadee Restaurant，已含在房價。慢慢吃，10:30 左右出發。', noteEn: 'At Lelawadee Restaurant, included in the room rate. Take your time; leave around 10:30.', place: 'hotel' },
+        { id: 'd3-b2', time: '10:30', type: 'bus', en: 'Hotel → centralwOrld', zh: '前往中央世界', note: '飯店免費嘟嘟車到 BTS Asoke → 搭 BTS 3 站到 Chit Lom → 走空橋（Skywalk）直接到 centralwOrld。全程約 25–30 分鐘。', noteEn: 'Free hotel tuk-tuk to BTS Asoke → BTS 3 stops to Chit Lom → walk the Skywalk straight into centralwOrld. About 25–30 minutes in total.',
+          guide: [
+            { zh: '推薦：嘟嘟車＋BTS', en: 'Best: tuk-tuk + BTS', items: [
+              ['① 在飯店大廳搭免費嘟嘟車到 BTS Asoke（班次問門口人員）。', '① Take the free hotel tuk-tuk from the lobby to BTS Asoke. Ask the door staff for times.'],
+              ['② 在 Asoke 站用售票機買單程票，或用感應式信用卡進站。', '② At Asoke, buy a single-journey ticket from the machine, or tap in with a contactless credit card.'],
+              ['③ 搭往 Siam 方向（月台寫 Khu Khot）的車，坐 3 站：Nana → Phloen Chit → Chit Lom。', '③ Take the train toward Siam (the platform sign says Khu Khot). Ride 3 stops: Nana → Phloen Chit → Chit Lom.'],
+              ['④ Chit Lom 出站後跟著 centralwOrld 指標走空橋，不用過馬路，約 5 分鐘。', '④ At Chit Lom, follow the centralwOrld signs along the Skywalk. No road crossing, about 5 minutes.']
+            ] },
+            { zh: '也可以', en: 'Other options', items: [
+              ['走路到 BTS Nana（3 號出口），搭 2 站到 Chit Lom。', 'Walk to BTS Nana (Exit 3) and ride 2 stops to Chit Lom.'],
+              ['Grab／計程車：在飯店門口上車，約 15–30 分鐘，看塞車情況。目的地輸入 centralwOrld。', 'Grab / taxi from the hotel entrance: about 15–30 minutes depending on traffic. Set the destination to centralwOrld.']
+            ] }
+          ] },
+        { id: 'd3-b3', time: '11:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' }
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
