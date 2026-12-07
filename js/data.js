@@ -194,7 +194,7 @@ window.TRIP = {
               ['Grab／計程車：在飯店門口上車，約 15–30 分鐘，看塞車情況。目的地輸入 centralwOrld。', 'Grab / taxi from the hotel entrance: about 15–30 minutes depending on traffic. Set the destination to centralwOrld.']
             ] }
           ] },
-        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
+        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。買完伴手禮再搭 Grab 回飯店。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. After buying souvenirs, take a Grab back to the hotel.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
         { id: 'd3-b4', time: '', type: 'free', en: 'Souvenirs · Big C Rajdamri', zh: '買伴手禮（Big C 大超市）', note: '就在 centralwOrld 對面，走天橋過去。泰國零食、果乾、泰式奶茶粉都在這裡一次買齊，價格也比商場便宜。建議逛完 centralwOrld 最後再買，才不用一路提著走。', noteEn: 'Right across from centralwOrld; cross on the footbridge. Thai snacks, dried fruit and Thai tea mix all in one place, and cheaper than the mall. Shop here last so you don’t have to carry bags all day.',
           guide: [
             { zh: '伴手禮清單', en: 'Souvenir ideas', items: [
@@ -204,9 +204,10 @@ window.TRIP = {
             ] },
             { zh: '小提醒', en: 'Tips', items: [
               ['醬料、液體超過 100 ml 要放託運行李，不能帶上飛機。', 'Sauces and liquids over 100 ml must go in checked bags, not your carry-on.'],
-              ['東西太多、太重的話，回程改搭 Grab 比較輕鬆。', 'If you have a lot of bags, take a Grab back to the hotel.']
+              ['回程搭 Grab，就不用提著大包小包擠 BTS。', 'Take a Grab back so you don’t have to carry heavy bags on the BTS.']
             ] }
-          ], place: 'Big C Supercenter Rajdamri' }
+          ], place: 'Big C Supercenter Rajdamri' },
+        { id: 'd3-b5', time: '', type: 'hotel', en: 'Grab back to the hotel', zh: '搭 Grab 回飯店', note: '在 Grab App 目的地輸入「Mövenpick Hotel Sukhumvit 15」，上車點選 Big C 門口。車程約 15–30 分鐘，看塞車情況；傍晚下班時間比較塞。', noteEn: 'In the Grab app, set the destination to “Mövenpick Hotel Sukhumvit 15” and choose the Big C entrance as the pick-up point. About 15–30 minutes depending on traffic; rush hour in the evening is busier.', place: 'hotel' }
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
