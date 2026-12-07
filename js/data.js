@@ -180,8 +180,8 @@ window.TRIP = {
       ] },
     { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day · Shopping', zh: '自由活動日：逛中央世界', stamp: '自由日', stampEn: 'Free Day',
       itinerary: [
-        { id: 'd3-b1', time: '', type: 'hotel', en: 'Breakfast at the hotel', zh: '飯店早餐（吃到 10:30）', note: '在 Lelawadee Restaurant，已含在房價。慢慢吃，10:30 左右出發。', noteEn: 'At Lelawadee Restaurant, included in the room rate. Take your time; leave around 10:30.', place: 'hotel' },
-        { id: 'd3-b2', time: '10:30', type: 'bus', en: 'Hotel → centralwOrld', zh: '前往中央世界', note: '飯店免費嘟嘟車到 BTS Asoke → 搭 BTS 3 站到 Chit Lom → 走空橋（Skywalk）直接到 centralwOrld。全程約 25–30 分鐘。', noteEn: 'Free hotel tuk-tuk to BTS Asoke → BTS 3 stops to Chit Lom → walk the Skywalk straight into centralwOrld. About 25–30 minutes in total.',
+        { id: 'd3-b1', time: '', type: 'hotel', en: 'Breakfast at the hotel', zh: '飯店早餐（吃到 10:30）', note: '在 Lelawadee Restaurant，已含在房價。吃完回房間休息、整理一下，11:30 出發。', noteEn: 'At Lelawadee Restaurant, included in the room rate. After breakfast, rest in the room and get ready; leave at 11:30.', place: 'hotel' },
+        { id: 'd3-b2', time: '11:30', type: 'bus', en: 'Hotel → centralwOrld', zh: '前往中央世界', note: '飯店免費嘟嘟車到 BTS Asoke → 搭 BTS 3 站到 Chit Lom → 走空橋（Skywalk）直接到 centralwOrld。全程約 25–30 分鐘。', noteEn: 'Free hotel tuk-tuk to BTS Asoke → BTS 3 stops to Chit Lom → walk the Skywalk straight into centralwOrld. About 25–30 minutes in total.',
           guide: [
             { zh: '推薦：嘟嘟車＋BTS', en: 'Best: tuk-tuk + BTS', items: [
               ['① 在飯店大廳搭免費嘟嘟車到 BTS Asoke（班次問門口人員）。', '① Take the free hotel tuk-tuk from the lobby to BTS Asoke. Ask the door staff for times.'],
@@ -194,7 +194,7 @@ window.TRIP = {
               ['Grab／計程車：在飯店門口上車，約 15–30 分鐘，看塞車情況。目的地輸入 centralwOrld。', 'Grab / taxi from the hotel entrance: about 15–30 minutes depending on traffic. Set the destination to centralwOrld.']
             ] }
           ] },
-        { id: 'd3-b3', time: '11:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' }
+        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。回飯店一樣搭 BTS 從 Chit Lom 坐回 Asoke 或 Nana。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. To get back, take the BTS from Chit Lom to Asoke or Nana.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' }
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
