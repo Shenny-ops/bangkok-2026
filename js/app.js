@@ -185,8 +185,10 @@ window.App = (function () {
     if (it.place === 'TPE') return 'Taoyuan International Airport Terminal 1';
     return it.place;
   }
-  function mapUrl(it) { var q = placeQuery(it); return q ? U.mapsUrl(q) : ''; }
-  function navUrl(it) { var q = placeQuery(it); return q ? U.dirUrl(q) : ''; }
+  // place 也可以直接貼 Google 地圖網址（例如 maps.app.goo.gl 分享連結）
+  function isUrl(q) { return /^https?:\/\//i.test(q); }
+  function mapUrl(it) { var q = placeQuery(it); return q ? (isUrl(q) ? q : U.mapsUrl(q)) : ''; }
+  function navUrl(it) { var q = placeQuery(it); return q ? (isUrl(q) ? q : U.dirUrl(q)) : ''; }
 
   /* ---------- 私人資訊（只存在這支手機） ---------- */
   function priv(key) { return S.get('private', {})[key] || ''; }
