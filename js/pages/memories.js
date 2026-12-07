@@ -8,6 +8,9 @@
   function photos() { return S.get('photos', []); }
   function journal(n) { return S.get('journal', {})[n] || {}; }
   function saveJournal(n, patch) { S.update('journal', {}, function (j) { j[n] = Object.assign({}, j[n] || {}, patch, { updatedAt: new Date().toISOString() }); }); }
+  // 心情可複選：存成陣列 moods；舊資料的單一 mood 字串也會讀進來
+  function moodsOf(j) { return Array.isArray(j.moods) ? j.moods : (has(j.mood) ? [j.mood] : []); }
+  function moodText(j) { return moodsOf(j).map(function (m) { return U.t(m); }).join(U.isEn ? (U.isEn() ? ', ' : '、') : '、'); }
   function hasJournal(n) { var j = journal(n); return ['text', 'favPlace', 'memorable', 'food', 'friends'].some(function (k) { return has(j[k]); }); }
   function stampCount() { return T.days.filter(function (d, i) { return App.stampOn(i); }).length; }
 
@@ -43,7 +46,7 @@
         T.days.map(function (d) {
           var n = ph.filter(function (p) { return p.day === d.day; }).length, j = journal(d.day);
           return '<a class="day-card" href="#/memories/day/' + d.day + '"><span class="hand" style="font-size:18px">Day ' + d.day + ' · ' + U.md(d.date) + '</span>' +
-            '<b>' + esc(U.L(d.zh, d.en)) + '</b><span class="tiny muted">' + n + ' ' + U.t('photos 張照片') + (hasJournal(d.day) ? ' · ' + U.t('Journal ✓ 已寫日記 ✓') : '') + (has(j.mood) ? ' · ' + esc(U.t(j.mood)) : '') + '</span></a>';
+            '<b>' + esc(U.L(d.zh, d.en)) + '</b><span class="tiny muted">' + n + ' ' + U.t('photos 張照片') + (hasJournal(d.day) ? ' · ' + U.t('Journal ✓ 已寫日記 ✓') : '') + (moodsOf(j).length ? ' · ' + esc(moodText(j)) : '') + '</span></a>';
         }).join('') + '</div></section>' +
       '<section class="section"><div class="section-title"><h2><span class="en-t">Photo Wall</span> <span class="zh-sub">照片牆</span></h2>' +
         '<label class="btn btn-sm btn-soft" style="cursor:pointer">' + ic('plus', 14) + U.t('Add photos 新增照片') + '<input type="file" accept="image/*" multiple class="sr-only" data-upload="' + sel + '"></label></div>' +
@@ -66,8 +69,8 @@
         '<label class="btn btn-sm btn-soft" style="cursor:pointer">' + ic('camera', 14) + U.t('Add photos 新增照片') + '<input type="file" accept="image/*" multiple class="sr-only" data-upload="' + n + '"></label></div>' +
         (ph.length ? '<div class="polaroids">' + ph.map(polaroid).join('') + '</div>' : '<div class="empty">' + U.t('No photos for this day yet 還沒有這一天的照片') + '</div>') + '</section>' +
       '<section class="section"><article class="card card-pad form">' +
-        '<div class="field"><span>' + U.t('Mood 今日心情') + '</span><div class="chips" style="margin:0;padding:2px 0 4px">' + MOODS.map(function (m) {
-          return '<button class="chip" data-mood="' + esc(m) + '" aria-pressed="' + (j.mood === m) + '">' + esc(U.t(m)) + '</button>'; }).join('') + '</div></div>' +
+        '<div class="field"><span>' + U.t('Mood 今日心情') + ' <span class="tiny muted">· ' + U.t('Pick any 可複選') + '</span></span><div class="chips" style="margin:0;padding:2px 0 4px;flex-wrap:wrap;overflow:visible">' + MOODS.map(function (m) {
+          return '<button class="chip" data-mood="' + esc(m) + '" aria-pressed="' + (moodsOf(j).indexOf(m) > -1) + '">' + esc(U.t(m)) + '</button>'; }).join('') + '</div></div>' +
         field('text', U.t('Journal 今日日記'), U.t('Write about today… 寫下今天的故事…'), 6) +
         field('memorable', U.t('Highlight 最難忘的事'), U.t('e.g. a small gift from a Thai sister 例如：一位泰國姊妹送的小禮物'), 2) +
         field('friends', U.t('New friends 認識的新朋友'), U.t('Name, nickname, where from 名字、綽號、從哪裡來'), 2) +
@@ -178,7 +181,12 @@
           S.update('stamps', {}, function (s) { s[i] = !on; });
           U.toast(on ? U.t('Stamp removed 已收回印章') : 'Day ' + (i + 1) + ' ' + U.t('stamped! 印章蓋好了！')); App.rerender();
         }
-        else if (b.dataset.mood) { var j = journal(dayN); saveJournal(dayN, { mood: j.mood === b.dataset.mood ? '' : b.dataset.mood }); App.rerender(); }
+        else if (b.dataset.mood) {
+          var cur = moodsOf(journal(dayN)).slice(), k = cur.indexOf(b.dataset.mood);
+          if (k > -1) cur.splice(k, 1); else cur.push(b.dataset.mood);
+          cur.sort(function (a, c) { return MOODS.indexOf(a) - MOODS.indexOf(c); });
+          saveJournal(dayN, { moods: cur, mood: '' }); App.rerender();
+        }
         else if (b.dataset.photoOpen) openPhoto(b.dataset.photoOpen);
       });
     }
