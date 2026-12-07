@@ -176,7 +176,8 @@ window.TRIP = {
           note: '會走很多路（室內、戶外、草地、碎石路），穿舒適步行鞋，不穿高跟鞋。服裝端莊得體。',
           noteEn: 'Lots of walking, indoors and outdoors, on grass and gravel. Wear comfortable walking shoes, no high heels. Dress modestly.', place: 'https://maps.app.goo.gl/idxaxYioMmWx235j8' },
         { id: 'd2-3', time: '17:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：泰國伯特利', noteEn: 'From: Thailand Bethel' },
-        { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
+        { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' },
+        { id: 'd2-4', time: '18:30', type: 'free', walk: { zh: '從飯店走路過去', en: 'Walk from the hotel' }, en: 'Dinner · Mariga', zh: '晚餐（Mariga）', note: '想吃：蟹肉炒飯、歐姆蛋。點 Map 看地點和路線。', noteEn: 'To try: crab fried rice and omelette. Tap Map for the location and directions.', place: 'https://maps.app.goo.gl/XNWrMuBQAy2XsDhb8' }
       ] },
     { day: 3, date: '2026-12-08', wd: 'Tue', weekday: '週二', en: 'Free Day · Shopping & Souvenirs', zh: '自由活動日：逛中央世界、買伴手禮', stamp: '自由日', stampEn: 'Free Day',
       itinerary: [
