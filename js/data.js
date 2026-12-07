@@ -174,7 +174,7 @@ window.TRIP = {
         { id: 'd2-1', time: '11:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'BET-7-MPK-3-G', place: 'hotel' },
         { id: 'd2-2', time: '', type: 'event', en: 'Bethel Tour', zh: '參觀泰國分部',
           note: '會走很多路（室內、戶外、草地、碎石路），穿舒適步行鞋，不穿高跟鞋。服裝端莊得體。',
-          noteEn: 'Lots of walking, indoors and outdoors, on grass and gravel. Wear comfortable walking shoes, no high heels. Dress modestly.' },
+          noteEn: 'Lots of walking, indoors and outdoors, on grass and gravel. Wear comfortable walking shoes, no high heels. Dress modestly.', place: 'https://maps.app.goo.gl/idxaxYioMmWx235j8' },
         { id: 'd2-3', time: '17:00', type: 'bus', en: 'Depart for hotel', zh: '回程上車', note: '出發地點：泰國伯特利', noteEn: 'From: Thailand Bethel' },
         { id: 'd2-3-arr', time: '18:00', type: 'hotel', en: 'Arrive at Mövenpick', zh: '抵達飯店', note: '', noteEn: '' }
       ] },
