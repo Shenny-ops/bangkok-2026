@@ -68,6 +68,7 @@
       '<div class="tl-rail"><span class="tl-time">' + (has(it.time) ? esc(it.time) : '<span class="ic-round" style="width:28px;height:28px">' + ic(TYPE_ICON[it.type] || 'pin', 14) + '</span>') + '</span><span class="tl-line"></span></div>' +
       '<article class="tl-card"><div class="tl-top"><div class="tl-main">' +
         (it.type === 'airport' ? '<span class="air-tag">' + ic('suitcase', 12) + U.td('AT THE AIRPORT · 到機場') + '</span>' : '') +
+        (it.walk ? '<span class="air-tag walk-tag">' + ic('walk', 12) + esc(U.L(it.walk.zh, it.walk.en)) + '</span>' : '') +
         '<span class="tl-name">' + esc(U.L(it.zh, it.en)) + '</span></div>' +
         '<button class="check-btn" data-done="' + it.id + '" aria-pressed="' + done + '" aria-label="' + (done ? U.t('Undo 取消完成：') : U.t('Mark done 標記完成：')) + esc(it.zh) + '">' + ic('check', 16) + '</button></div>' +
         (it.custom ? '<span class="pill lav added-pill">' + ic('plus', 12) + U.t('Added 自己加的') + '</span>' : (it.edited ? '<span class="pill lav added-pill">' + ic('edit', 12) + U.t('Edited 已修改') + '</span>' : '')) +
