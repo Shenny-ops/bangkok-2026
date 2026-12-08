@@ -196,6 +196,7 @@ window.TRIP = {
             ] }
           ] },
         { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。買完伴手禮再搭 Grab 回飯店。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. After buying souvenirs, take a Grab back to the hotel.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
+        { id: 'd3-b3c', time: '14:00', type: 'free', en: 'Coffee Break · Blue Coffee (5F)', zh: '下午茶（centralwOrld 5 樓 Blue Coffee）', note: '點了 Soft Matcha、Soft Cocoa，還吃了泰式起司蛋糕和杏仁巧克力餅乾。', noteEn: 'Had a Soft Matcha and a Soft Cocoa, plus Thai-style cheesecake and almond chocolate cookies.' },
         { id: 'd3-b4', time: '', type: 'free', en: 'Souvenirs · Big C Rajdamri', zh: '買伴手禮（Big C 大超市）', note: '就在 centralwOrld 對面，走天橋過去。泰國零食、果乾、泰式奶茶粉都在這裡一次買齊，價格也比商場便宜。建議逛完 centralwOrld 最後再買，才不用一路提著走。', noteEn: 'Right across from centralwOrld; cross on the footbridge. Thai snacks, dried fruit and Thai tea mix all in one place, and cheaper than the mall. Shop here last so you don’t have to carry bags all day.',
           guide: [
             { zh: '伴手禮清單', en: 'Souvenir ideas', items: [
