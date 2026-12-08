@@ -195,7 +195,7 @@ window.TRIP = {
               ['Grab／計程車：在飯店門口上車，約 15–30 分鐘，看塞車情況。目的地輸入 centralwOrld。', 'Grab / taxi from the hotel entrance: about 15–30 minutes depending on traffic. Set the destination to centralwOrld.']
             ] }
           ] },
-        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。買完伴手禮再搭 Grab 回飯店。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. After buying souvenirs, take a Grab back to the hotel.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
+        { id: 'd3-b3', time: '12:00', type: 'free', en: 'Shopping at centralwOrld', zh: '逛中央世界購物商場', note: '10:00 開門，裡面很涼快，可以待一整個下午。買完伴手禮再回飯店。', noteEn: 'Opens at 10 AM and it is nice and cool inside, so you can stay all afternoon. After buying souvenirs, head back to the hotel.', place: 'https://maps.app.goo.gl/VNAUbA1VVbSYVtw87' },
         { id: 'd3-b3c', time: '14:00', type: 'free', en: 'Coffee Break · Blue Coffee (5F)', zh: '下午茶（centralwOrld 5 樓 Blue Coffee）', note: '點了 Soft Matcha、Soft Cocoa，還吃了泰式起司蛋糕和杏仁巧克力餅乾。', noteEn: 'Had a Soft Matcha and a Soft Cocoa, plus Thai-style cheesecake and almond chocolate cookies.' },
         { id: 'd3-b4', time: '', type: 'free', en: 'Souvenirs · Big C Rajdamri', zh: '買伴手禮（Big C 大超市）', note: '就在 centralwOrld 對面，走天橋過去。泰國零食、果乾、泰式奶茶粉都在這裡一次買齊，價格也比商場便宜。建議逛完 centralwOrld 最後再買，才不用一路提著走。', noteEn: 'Right across from centralwOrld; cross on the footbridge. Thai snacks, dried fruit and Thai tea mix all in one place, and cheaper than the mall. Shop here last so you don’t have to carry bags all day.',
           guide: [
@@ -209,7 +209,18 @@ window.TRIP = {
               ['回程搭 Grab，就不用提著大包小包擠 BTS。', 'Take a Grab back so you don’t have to carry heavy bags on the BTS.']
             ] }
           ], place: 'Big C Supercenter Rajdamri' },
-        { id: 'd3-b5', time: '', type: 'hotel', en: 'Grab back to the hotel', zh: '搭 Grab 回飯店', note: '在 Grab App 目的地輸入「Mövenpick Hotel Sukhumvit 15」，上車點選 Big C 門口。車程約 15–30 分鐘，看塞車情況；傍晚下班時間比較塞。', noteEn: 'In the Grab app, set the destination to “Mövenpick Hotel Sukhumvit 15” and choose the Big C entrance as the pick-up point. About 15–30 minutes depending on traffic; rush hour in the evening is busier.', place: 'hotel' }
+        { id: 'd3-b5', time: '', type: 'hotel', en: 'BTS + tuk-tuk back to the hotel', zh: '搭 BTS＋嘟嘟車回飯店', note: '傍晚太塞車，改搭 BTS：Chit Lom 坐 3 站到 Asoke，從 1 號出口搭飯店免費嘟嘟車回飯店（約半小時一班）。', noteEn: 'Traffic was too heavy, so we took the BTS: 3 stops from Chit Lom to Asoke, then the free hotel tuk-tuk from Exit 1 (about every 30 minutes).',
+          guide: [
+            { zh: '回程路線', en: 'Route back', items: [
+              ['① 從 centralwOrld（或 Big C）走空橋到 BTS Chit Lom 站。', '① Walk the Skywalk from centralwOrld (or Big C) to BTS Chit Lom.'],
+              ['② 搭往 Kheha 方向的車，坐 3 站：Phloen Chit → Nana → Asoke。', '② Take the train toward Kheha. Ride 3 stops: Phloen Chit → Nana → Asoke.'],
+              ['③ Asoke 從 1 號出口出站，搭飯店免費嘟嘟車回飯店，約半小時一班。', '③ Leave Asoke by Exit 1 and take the free hotel tuk-tuk back. It runs about every 30 minutes.']
+            ] },
+            { zh: '小提醒', en: 'Tips', items: [
+              ['傍晚下班時間路上很塞，搭 BTS 比 Grab 快。', 'Roads are jammed at evening rush hour, so the BTS is faster than a Grab.'],
+              ['剛錯過嘟嘟車也可以直接走回飯店，或在 Nana 下車從 3 號出口走回去。', 'If you just missed the tuk-tuk, you can walk back, or get off at Nana and walk from Exit 3.']
+            ] }
+          ], place: 'hotel' },
       ] },
     { day: 4, date: '2026-12-09', wd: 'Wed', weekday: '週三', en: 'Kanchanaburi', official: 'Kanchanaburi: Let’s Go to Mallika!', zh: '北碧府——茉莉之城！', stamp: '北碧', stampEn: 'Kanchana\u00ADburi',
       itinerary: [
