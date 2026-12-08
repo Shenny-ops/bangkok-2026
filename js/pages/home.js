@@ -39,13 +39,14 @@
     if (!ns) return '';
     if (!ns.item) return '<section class="next-stop card-dark done"><div class="ns-main"><span class="label">' + U.td('ALL DONE · 今日完成') + '</span>' +
       '<div class="name">' + U.t('All done for today! 今天的行程都完成了！') + '</div><div class="en">' + U.t('Your stamp is unlocked — write about today. 印章已解鎖，去寫寫今天吧') + '</div></div>' +
-      '<div class="ns-actions"><a class="ns-btn" href="#/memories/day/' + day.day + '">' + ic('note', 16) + '<span>' + U.t('Journal 寫日記') + '</span></a></div></section>';
+      '<div class="ns-actions">' + '<button class="ns-btn pass" data-pass aria-label="' + U.t('Show MyPass 打開 MyPass') + '">' + ic('lock', 16) + '<span>Pass</span></button>' +'<a class="ns-btn" href="#/memories/day/' + day.day + '">' + ic('note', 16) + '<span>' + U.t('Journal 寫日記') + '</span></a></div></section>';
     var it = ns.item, nav = App.navUrl(it), code = it.code || '';
     return '<section class="next-stop card-dark" aria-label="' + esc(ns.label) + '"><div class="ns-main">' +
       '<span class="label">NEXT · ' + esc(ns.label) + (has(it.time) ? ' · ' + esc(it.time) : '') + '</span>' +
       '<div class="name">' + esc(U.L(it.zh, it.en)) + '</div>' + (code ? '<div class="en">' + U.t('Group code 團體代碼') + ' ' + esc(code) + '</div>' : '') +
       (ns.late ? '<div class="warn">' + U.t('Past the planned time — tap Done when finished. 已過預定時間，完成了記得按完成') + '</div>' : '') + '</div>' +
       '<div class="ns-actions">' +
+        '<button class="ns-btn pass" data-pass aria-label="' + U.t('Show MyPass 打開 MyPass') + '">' + ic('lock', 16) + '<span>Pass</span></button>' +
         (nav ? '<a class="ns-btn" href="' + esc(nav) + '" target="_blank" rel="noopener" aria-label="' + U.t('Directions 導航到') + ' ' + esc(it.zh) + '">' + ic('nav', 16) + '<span>' + U.t('Map 導航') + '</span></a>' : '') +
         (App.isToday(day) ? '<button class="ns-btn light" data-done="' + it.id + '" aria-label="' + U.t('Done 完成：') + esc(it.zh) + '">' + ic('check', 16) + '<span>' + U.t('Done 完成') + '</span></button>' : '') +
       '</div></section>';
@@ -74,7 +75,8 @@
         (it.custom ? '<span class="pill lav added-pill">' + ic('plus', 12) + U.t('Added 自己加的') + '</span>' : (it.edited ? '<span class="pill lav added-pill">' + ic('edit', 12) + U.t('Edited 已修改') + '</span>' : '')) +
         ((has(it.note) || has(it.noteEn)) ? '<div class="tl-note">' + bi(it.note, it.noteEn) + '</div>' : '') +
         guide(it) +
-        ((code || it.tbd || it.suggest || map || it.link) ? '<div class="tl-foot">' +
+        ((code || it.tbd || it.suggest || map || it.link || it.type === 'bus') ? '<div class="tl-foot">' +
+          (it.type === 'bus' ? '<button class="pass-chip" data-pass>' + ic('lock', 13) + 'MyPass</button>' : '') +
           (code ? '<span class="lock-chip filled">' + ic('bus', 13) + U.t('Group code 團體代碼') + ' ' + esc(code) + '</span>' : '') +
           (it.suggest ? '<span class="pill yellow">' + U.t('Suggested time 建議時間') + '</span>' : '') +
           (it.tbd ? '<span class="tbd">' + U.t('TBC 待確認') + '</span>' : '') +
@@ -189,7 +191,8 @@
       if (on) strip.scrollLeft = Math.max(0, on.offsetLeft - strip.clientWidth / 2 + on.clientWidth / 2);
       root.addEventListener('click', function (e) {
         var b = e.target.closest('button'); if (!b) return;
-        if (b.dataset.day) { App.selectDay(Number(b.dataset.day)); App.rerender(); }
+        if (b.hasAttribute('data-pass')) PrivPhotos.openPass();
+        else if (b.dataset.day) { App.selectDay(Number(b.dataset.day)); App.rerender(); }
         else if (b.dataset.done) {
           var now = App.toggleDone(b.dataset.done);
           var day = T.days[App.selectedDay()];

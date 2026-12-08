@@ -167,7 +167,15 @@
       });
     });
   }
-  window.PrivPhotos = { show: showPrivPhotos, has: function (key) { return !!(S.get('privPhotos', {})[key] || []).length; } };
+  /* 一鍵打開 MyPass（上車前給領隊掃）：有截圖就直接放大；只有文字就顯示代碼；都沒有就帶去 My Bookings 上傳 */
+  function openPass() {
+    if ((S.get('privPhotos', {}).mypass || []).length) return showPrivPhotos('mypass', 0);
+    var code = App.priv('mypass');
+    if (code) return U.openSheet('MyPass', '<div class="pass-code">' + esc(code).replace(/\n/g, '<br>') + '</div>', { wide: true });
+    U.toast(U.t('Upload your MyPass first 請先上傳 MyPass 截圖'));
+    location.hash = '#/tools/bookings';
+  }
+  window.PrivPhotos = { show: showPrivPhotos, openPass: openPass, has: function (key) { return !!(S.get('privPhotos', {})[key] || []).length; } };
   function uploadPriv(key, files) {
     files = Array.prototype.slice.call(files || []); if (!files.length) return;
     U.toast(U.t('Processing photo… 照片處理中…'));
