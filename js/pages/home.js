@@ -64,7 +64,7 @@
 
   function item(it, i, ns, day, total) {
     var done = App.isDone(it.id), isNext = ns && ns.item && ns.item.id === it.id && App.isToday(day);
-    var code = it.code || '', map = App.mapUrl(it);
+    var code = it.code || '', map = it.maps ? '' : App.mapUrl(it);   // 有 maps（多個地點）就各自一顆地圖鈕
     return '<li class="tl-item' + (done ? ' is-done' : '') + (isNext ? ' is-next' : '') + (it.type === 'airport' ? ' is-airport' : '') + '">' +
       '<div class="tl-rail"><span class="tl-time">' + (has(it.time) ? esc(it.time) : '<span class="ic-round" style="width:28px;height:28px">' + ic(TYPE_ICON[it.type] || 'pin', 14) + '</span>') + '</span><span class="tl-line"></span></div>' +
       '<article class="tl-card"><div class="tl-top"><div class="tl-main">' +
@@ -75,12 +75,13 @@
         (it.custom ? '<span class="pill lav added-pill">' + ic('plus', 12) + U.t('Added 自己加的') + '</span>' : (it.edited ? '<span class="pill lav added-pill">' + ic('edit', 12) + U.t('Edited 已修改') + '</span>' : '')) +
         ((has(it.note) || has(it.noteEn)) ? '<div class="tl-note">' + bi(it.note, it.noteEn) + '</div>' : '') +
         guide(it) +
-        ((code || it.tbd || it.suggest || map || it.link || it.type === 'bus') ? '<div class="tl-foot">' +
+        ((code || it.tbd || it.suggest || map || it.maps || it.link || it.type === 'bus') ? '<div class="tl-foot">' +
           (it.type === 'bus' ? '<button class="pass-chip" data-pass>' + ic('lock', 13) + 'MyPass</button>' : '') +
           (code ? '<span class="lock-chip filled">' + ic('bus', 13) + U.t('Group code 團體代碼') + ' ' + esc(code) + '</span>' : '') +
           (it.suggest ? '<span class="pill yellow">' + U.t('Suggested time 建議時間') + '</span>' : '') +
           (it.tbd ? '<span class="tbd">' + U.t('TBC 待確認') + '</span>' : '') +
           (it.link ? '<a class="map-link" href="' + esc(it.link.href) + '">' + ic('note', 13) + esc(U.L(it.link.zh, it.link.en)) + '</a>' : '') +
+          (it.maps ? it.maps.map(function (m) { return '<a class="map-link" href="' + esc(U.mapsUrl(m.q)) + '" target="_blank" rel="noopener">' + ic('pin', 13) + esc(U.L(m.zh, m.en)) + '</a>'; }).join('') : '') +
           (map ? '<a class="map-link" href="' + esc(map) + '" target="_blank" rel="noopener">' + ic('pin', 13) + U.t('Map 地圖') + '</a>' : '') +
         '</div>' : '') +
         (editing ? '<div class="tl-edit">' +

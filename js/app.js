@@ -178,6 +178,7 @@ window.App = (function () {
   /* ---------- 地點 ---------- */
   var AIRPORT = 'Suvarnabhumi Airport';
   function placeQuery(it) {
+    if (it && !it.place && it.maps && it.maps.length) return it.maps[0].q;   // 多個地點：導航到第一站
     if (!it || !it.place) return '';
     if (it.place === 'hotel') return T.hotel.mapQuery;
     if (it.place === 'venue') return T.venue.mapQuery;

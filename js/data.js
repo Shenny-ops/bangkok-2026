@@ -215,6 +215,7 @@ window.TRIP = {
       itinerary: [
         { id: 'd4-1', time: '07:00', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'KAN-9-MPK-1', place: 'hotel' },
         { id: 'd4-2', time: '', type: 'event', en: 'Day trip', zh: '北碧府一日行程',
+          maps: [{ zh: '桂河大橋', en: 'River Kwai Bridge', q: 'Bridge on the River Kwai, Kanchanaburi' }, { zh: 'Mallika City', en: 'Mallika City', q: 'Mallika City R.E.124, Kanchanaburi' }],
           note: '桂河大橋 → Mallika City（午餐泰式自助餐）→ 泰服體驗（自由參加）。整天沒有冷氣，做好防曬。',
           noteEn: 'River Kwai Bridge → Mallika City (Thai buffet lunch) → Thai costume (optional). No air-conditioning all day, so protect yourself from the sun.',
           guide: [
@@ -284,8 +285,8 @@ window.TRIP = {
     { day: 10, date: '2026-12-15', wd: 'Tue', weekday: '週二', en: 'Damnoen Saduak', official: 'Damnoen Saduak: Thailand’s Vibrant Floating Markets', zh: '丹嫩沙朵：泰國最熱鬧的水上市場', stamp: '水上市場', stampEn: 'Floating Market',
       itinerary: [
         { id: 'd10-1', time: '07:30', type: 'bus', en: 'Pick-up at Mövenpick', zh: '飯店上車', note: '上車地點：Mövenpick 大廳（47 Sukhumvit Rd）', noteEn: 'Pick-up: Mövenpick lobby (47 Sukhumvit Rd)', code: 'DMS-15-MPK-1', place: 'hotel' },
-        { id: 'd10-1b', time: '08:30', type: 'bus', en: 'Rest stop · Mae Klong', zh: '休息站（美功 Mae Klong）', note: '大約時間。可以上廁所、買點東西。', noteEn: 'Approximate time. Restroom and snacks.' },
-        { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場',
+        { id: 'd10-1b', time: '08:30', type: 'bus', en: 'Rest stop · Mae Klong', zh: '休息站（美功 Mae Klong）', note: '大約時間。可以上廁所、買點東西。', noteEn: 'Approximate time. Restroom and snacks.', place: 'Mae Klong, Samut Songkhram' },
+        { id: 'd10-2', time: '', type: 'event', en: 'Floating market', zh: '水上市場', place: 'Damnoen Saduak Floating Market',
           note: '水上市場（步行組或乘船組）→ 購物自由時間 → Kwan Damnoen 午餐（泰式自助餐，有冷氣）。',
           noteEn: 'Floating market (walking or boat group) → shopping & free time → lunch at Kwan Damnoen (Thai buffet, air-conditioned).',
           guide: [
